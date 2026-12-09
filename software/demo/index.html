@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214c3b"><meta name="description" content="Cat Feeder controls and feeding history">
+  <title>Cat Feeder · Interactive Demo</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2232%22%20fill%3D%22%23214c3b%22%2F%3E%3Cpath%20d%3D%22M30%2069V31l23%2016h22l23-16v38c0%2029-68%2029-68%200Z%22%20fill%3D%22%23f0f3eb%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%23214c3b%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%23214c3b%22%2F%3E%3Cpath%20d%3D%22m58%2080%206%206%206-6%22%20stroke%3D%22%23214c3b%22%20fill%3D%22none%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E%0A">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VqDRrDF5A2kwwf4zBDLcn4lX1MzXaUko8vpdSACvKW8='; style-src 'sha256-HupZBRwAhw3owYCYrnhdM+KdIZZcMKz9X9JNtaOHS98='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#22392f;background:#f6f7f2;font-synthesis:none;--green:#214c3b;--muted:#718077;--line:#e3e8df;--surface:#fff}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer;background:var(--green);color:white;border:1px solid var(--green);padding:13px 20px;border-radius:9px;font-weight:600}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c8a35e;outline-offset:3px}button.quiet{border:0;color:var(--muted);background:transparent;padding:8px}button.secondary{background:white;color:var(--green);border-color:#cad5ca}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}aside{padding:38px 24px;background:#f0f3eb;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.7px}.brand-icon{background:var(--green);color:white;width:32px;height:32px;border-radius:11px;display:grid;place-items:center}.nav-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;color:var(--muted)}.nav-label{margin:65px 10px 18px}nav{display:grid;gap:8px}nav button{background:transparent;border:0;color:#597063;text-align:left;font-size:14px;padding:14px;border-radius:8px;overflow-wrap:anywhere}nav button.selected{background:white;box-shadow:0 2px 8px #20302a06;color:var(--green)}.aside-bottom{margin-top:auto;padding:40px 7px 5px;font-size:12px;line-height:1.7}.aside-bottom p{color:var(--muted);font-size:11px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#85a27d;margin-right:5px}main{padding:32px clamp(20px,4vw,72px) 22px;max-width:1500px;width:100%}header{display:flex;align-items:center;justify-content:space-between;min-height:35px;border-bottom:1px solid var(--line);padding-bottom:22px}.heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:43px 0 28px}h1{font-size:clamp(29px,3vw,41px);font-weight:560;letter-spacing:-1.8px;margin:9px 0}h2{font-size:21px;font-weight:550;letter-spacing:-.6px;margin:9px 0 15px}p{color:#718077;font-size:13px;line-height:1.7;margin:8px 0 14px}.heading p{margin:0}.badge{background:#e6eee3;color:#365c3d;padding:8px 13px;font-size:11px;border-radius:20px;white-space:nowrap}.badge.offline{background:#eee9df;color:#8d663a}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:20px 0}.metric{font-size:26px;letter-spacing:-.9px;margin-top:18px;text-transform:capitalize}.muted{font-size:11px;color:var(--muted)}.metrics p{margin:8px 0 0}.workspace{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin-top:24px}.feed-card{background:#f1f5ec}.feed-card p{max-width:340px}label{display:block;font-size:12px;font-weight:600;margin:16px 0 9px}input{border:1px solid #ccd6ca;border-radius:8px;padding:12px;background:white;max-width:100%;min-width:0;width:100%;color:inherit}.portion-control{display:flex;max-width:210px}.portion-control input{border-radius:0;text-align:center;appearance:textfield;font-size:22px;padding:8px;width:100px;border-left:0;border-right:0}.portion-control input::-webkit-inner-spin-button{appearance:none}.stepper{background:white;color:var(--green);border-color:#ccd6ca;font-size:22px;padding:5px 15px;border-radius:8px 0 0 8px}.stepper:last-child{border-radius:0 8px 8px 0}#volume{margin:10px 0 22px}#feed-button{min-width:210px;display:flex;justify-content:space-between;gap:25px}#feed-hint{font-size:10px;margin:16px 0 0}.timeline{display:flex;justify-content:space-between;margin:35px 0;padding:15px 0;border-top:2px solid #dce5d5;font-size:10px;color:var(--muted);gap:10px}.note{padding:17px;border-radius:8px;background:#f6f7f2;font-size:11px;color:var(--muted);line-height:1.7}.history-card{margin-top:24px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-title h2{margin-bottom:6px}ol{list-style:none;margin:16px 0 0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #edf0e9;padding:15px 0;font-size:12px}li time{color:var(--muted);font-size:10px;white-space:nowrap}li small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.notifications{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}.notifications h2{font-size:17px;margin:8px 0}.notifications p{font-size:11px;margin:0}.notifications button{white-space:nowrap;font-size:12px}.simulation{padding:12px 17px;border:1px solid #d9cda3;background:#faf6e8;border-radius:8px;color:#7d6b38;font-size:11px;line-height:1.5}.alert{padding:16px;background:#faeae7;border-radius:8px;color:#9d403a;font-size:13px}.login{max-width:560px;margin:70px auto}.login h1{font-size:34px}.login button{margin-top:18px;width:100%}#message{font-size:13px;color:#9d403a;line-height:1.6;padding:12px 0;min-height:44px}footer{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#879084;margin:20px 0}footer span{text-align:right}#reconcile{margin:16px 0}#resolve{margin:14px 0}[hidden]{display:none!important}@media(max-width:900px){.shell{grid-template-columns:190px minmax(0,1fr)}aside{padding:32px 17px}.brand{font-size:18px}.workspace{grid-template-columns:1fr}.metrics{gap:10px}.metrics .card{padding:18px}.metric{font-size:21px}.notifications{align-items:flex-start;flex-direction:column}}@media(max-width:600px){.shell{display:block}aside{padding:20px;border-right:0;border-bottom:1px solid var(--line)}.nav-label,.aside-bottom{display:none}nav{display:flex;overflow-x:auto;margin-top:14px}nav button{white-space:nowrap;padding:10px;font-size:12px}main{padding:20px}header .eyebrow{font-size:8px}.heading{margin:27px 0 20px;align-items:flex-start}.heading h1{font-size:30px}.heading p{font-size:11px}.badge{font-size:9px;padding:7px 10px}.metrics{grid-template-columns:1fr 1fr 1fr;gap:7px}.metrics .card{padding:15px 10px}.metrics .eyebrow{font-size:8px;letter-spacing:1px}.metric{font-size:18px}.metrics p{font-size:9px}.card{padding:21px}li{gap:12px}li time{font-size:9px}.login{margin:35px auto}.login h1{font-size:30px}footer{font-size:9px}.section-title>.muted{font-size:9px}}
+.settings-card{margin-top:24px}.settings-card summary{cursor:pointer;font-weight:600;font-size:15px}.settings-card summary span{display:inline-block;margin-left:15px;font-size:11px;color:var(--muted);font-weight:400}.settings-card fieldset{border:0;padding:0;margin:0;min-width:0}.settings-card h2{margin-top:26px;font-size:18px}.settings-card select{font:inherit;max-width:100%;border:1px solid #ccd6ca;border-radius:8px;padding:12px;color:inherit;background:white}.settings-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:10px 0 16px}.settings-row label{font-size:11px}.settings-row button{padding:11px;font-size:11px}.settings-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.settings-card>p{margin-top:18px}.settings-card form>fieldset>input{max-width:320px}@media(max-width:600px){.settings-row{grid-template-columns:1fr 1fr}.settings-row button{grid-column:1/-1;justify-self:start}.settings-card summary span{display:block;margin:10px 0 0}}
+.simulation select{font:inherit;padding:8px 12px;border:1px solid #d9cda3;border-radius:8px;background:white;color:inherit;margin-top:4px}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside><a class="brand" href="#" aria-label="Cat Feeder home"><span class="brand-icon">◡</span> Cat Feeder</a>
+      <div class="nav-label">YOUR FEEDERS</div><nav id="devices" aria-label="Feeders"></nav>
+      <div class="aside-bottom"><span class="dot"></span> Local-first feeding<p>Your feeder keeps its local schedule when the cloud is offline.</p></div>
+    </aside>
+    <main><div class="simulation"><strong>INTERACTIVE DEMO</strong> · Fictional feeder. No food, cloud messages, or phone notifications. Changes reset when you reload.<label for="demo-condition">Try a scenario</label><select id="demo-condition"><option value="online">Online</option><option value="offline">Offline</option><option value="fault">Rotor fault</option></select></div>
+      <header><span class="eyebrow">CAT FEEDER · PHASE 1 MVP</span><button id="logout" class="quiet" hidden>Sign out</button></header>
+      <section id="login" class="login card">
+        <div class="eyebrow">WELCOME HOME</div><h1>A little more peace of mind.</h1>
+        <p>Check on your feeder, request a portion, and follow its feeding history.</p>
+        <form id="login-form"><label for="owner-token">Owner access token</label><input id="owner-token" type="password" autocomplete="current-password" required minlength="32">
+          <button type="submit">Connect</button></form><p class="muted">Use the private owner token created during server setup. It stays in this tab’s session.</p>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="heading"><div><div class="eyebrow">YOUR DAILY ROUTINE</div><h1 id="device-name">Your feeders</h1><p id="subtitle">Select a feeder to get started.</p></div><span id="connection" class="badge">Not connected</span></div>
+        <div id="empty" class="card" hidden><h2>No feeders yet</h2><p>Connect a provisioned device, or start the local simulator using the setup guide.</p></div>
+        <div id="device-content" hidden>
+          <div id="simulation" class="simulation" hidden>SIMULATOR · Commands and outcomes here are simulated. No physical food is dispensed.</div>
+          <div class="metrics">
+            <article class="card"><div class="eyebrow">CONNECTION</div><div id="online" class="metric">—</div><p id="last-seen" class="muted">Waiting for a heartbeat</p></article>
+            <article class="card"><div class="eyebrow">ROTOR</div><div id="rotor" class="metric">—</div><p class="muted">Reported by the feeder</p></article>
+            <article class="card"><div class="eyebrow">LID</div><div id="lid" class="metric">—</div><p class="muted">Reported position</p></article>
+          </div>
+          <div id="fault" class="alert" role="alert" hidden></div>
+          <div class="workspace">
+            <section class="card feed-card"><div class="eyebrow">A LITTLE EXTRA</div><h2>Serve a portion</h2><p>One portion is 1/32 cup. Food volume varies with kibble and calibration.</p>
+              <form id="feed-form"><label for="portions">Portions</label><div class="portion-control"><button type="button" class="stepper" id="less" aria-label="Fewer portions">−</button><input id="portions" type="number" min="1" max="16" value="1" required><button type="button" class="stepper" id="more" aria-label="More portions">+</button></div>
+                <div id="volume" class="muted">About 7.4 mL</div><button id="feed-button" type="submit">Request feed <span aria-hidden="true">→</span></button></form>
+              <p id="feed-hint" class="muted">A request is complete only after the feeder confirms its motor cycle.</p>
+            </section>
+            <section class="card current-card"><div class="eyebrow">LATEST REQUEST</div><h2 id="command-state">Nothing pending</h2><p id="command-detail">Your next feeding request will appear here.</p>
+              <div class="timeline"><span>Requested</span><span>Accepted</span><span>Completed</span></div>
+              <div id="reconcile" hidden><p>An uncertain feed will never retry automatically. Check the physical feeder and food before clearing it.</p><label for="reconcile-note">What did you check?</label><input id="reconcile-note" maxlength="200"><button id="resolve" class="secondary">I checked the feeder</button></div>
+              <div class="note">A completed motor cycle does not measure the amount of food delivered.</div>
+            </section>
+          </div>
+          <details class="card settings-card" id="settings-panel"><summary>Schedule &amp; cat access <span id="settings-sync">Waiting for settings</span></summary>
+            <p id="settings-help">Settings saved here need a device acknowledgement before they are applied.</p>
+            <form id="settings-form"><fieldset id="settings-fields" disabled>
+              <label for="time-zone">Feeder time zone (IANA name)</label><input id="time-zone" maxlength="64" placeholder="America/Chicago" required>
+              <h2>Daily meals</h2><p>Up to eight meals, 1–16 portions each. Remove all meals to disable scheduled feeding.</p>
+              <div id="meal-rows"></div><button id="add-meal" class="secondary" type="button">Add meal</button>
+              <h2>Cat access</h2><label for="access-policy">Who may use the bowl?</label><select id="access-policy"><option value="allow_all">All cats</option><option value="allow_list">Only listed cats</option></select>
+              <p>Choose “Only listed cats” to restrict access. Chip numbers must be the full 15-digit ISO number; add at least one cat. Saving “All cats” clears the restriction list.</p>
+              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat</button>
+              <p id="settings-scope">Changes replace the feeder's schedule and cat list together.</p>
+              <div class="settings-actions"><button id="save-settings" type="submit">Save settings</button><button id="reload-settings" class="secondary" type="button">Reload settings</button></div>
+            </fieldset></form>
+          </details>
+          <section class="card history-card"><div class="section-title"><div><div class="eyebrow">THE DAILY RECORD</div><h2>Activity</h2></div><span class="muted">Latest 100 events</span></div><ol id="history"></ol><p id="no-history" class="muted">No events yet.</p></section>
+        </div>
+        <section class="card notifications"><div><div class="eyebrow">STAY IN THE KNOW</div><h2>Notifications</h2><p id="push-status">Feed outcomes, device faults, and offline alerts. Off until you enable them.</p></div><button id="push" class="secondary">Enable notifications</button></section>
+      </section>
+      <div id="message" role="status" aria-live="polite"></div>
+      <footer>Cat Feeder <span>Local controls keep working independently of this app.</span></footer>
+    </main>
+  </div>
+<script>(() => {
+class ApiError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+const fail = (status, message) => { throw new ApiError(status, message); };
+
+function validateSettings(settings) {
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) fail(400, 'Settings are required');
+  if (Object.keys(settings).some(k => !['timeZone', 'schedule', 'accessPolicy', 'cats'].includes(k))) fail(400, 'Unsupported setting');
+  if (typeof settings.timeZone !== 'string' || settings.timeZone.length > 64) fail(400, 'Use a valid IANA time zone');
+  try { new Intl.DateTimeFormat('en', { timeZone: settings.timeZone }); } catch { fail(400, 'Use a valid IANA time zone'); }
+  if (!Array.isArray(settings.schedule) || settings.schedule.length > 8) fail(400, 'Use at most eight meals');
+  const times = new Set();
+  const schedule = settings.schedule.map(slot => {
+    if (!slot || typeof slot.time !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time) || !Number.isInteger(slot.portions) || slot.portions < 1 || slot.portions > 16) fail(400, 'Each meal needs HH:MM and 1–16 portions');
+    if (times.has(slot.time)) fail(400, 'Meal times must be unique');
+    times.add(slot.time); return { time: slot.time, portions: slot.portions };
+  }).sort((a, b) => a.time.localeCompare(b.time));
+  if (!['allow_all', 'allow_list'].includes(settings.accessPolicy)) fail(400, 'Invalid access policy');
+  if (!Array.isArray(settings.cats) || settings.cats.length > 8) fail(400, 'Use at most eight cats');
+  const chips = new Set();
+  const cats = settings.cats.map(cat => {
+    if (!cat || typeof cat.name !== 'string' || !cat.name.trim() || cat.name.length > 40 ||
+        typeof cat.chip !== 'string' || !/^\d{15}$/.test(cat.chip) || Number(cat.chip.slice(0, 3)) === 0 ||
+        BigInt(cat.chip.slice(3)) < 1n || BigInt(cat.chip.slice(3)) >= (1n << 38n)) fail(400, 'Each cat needs a name and a valid 15-digit ISO microchip number');
+    if (chips.has(cat.chip)) fail(400, 'Microchip numbers must be unique');
+    chips.add(cat.chip); return { name: cat.name.trim(), chip: cat.chip };
+  });
+  if (settings.accessPolicy === 'allow_list' && cats.length === 0) fail(400, 'Add at least one cat before restricting access');
+  if (settings.accessPolicy === 'allow_all' && cats.length > 0) fail(400, 'Remove the cat list or choose restricted access');
+  return { timeZone: settings.timeZone, schedule, accessPolicy: settings.accessPolicy, cats };
+}
+const simulatorDefaults = () => ({ timeZone: 'America/Chicago',
+  schedule: [{ time: '07:00', portions: 4 }, { time: '18:00', portions: 4 }], accessPolicy: 'allow_all', cats: [] });
+
+// Release scope is a code-reviewed decision, never inferred from a test result.
+// Later phases are intentionally unavailable until the owner explicitly unlocks them.
+const deepFreeze = value => {
+  for (const child of Object.values(value)) if (child && typeof child === 'object') deepFreeze(child);
+  return Object.freeze(value);
+};
+const release = deepFreeze({
+  activePhase: 1,
+  phases: [
+    { id: 1, name: 'Minimum viable feeder', state: 'active' },
+    { id: 2, name: 'Other feeder capabilities', state: 'locked' },
+    { id: 3, name: 'Unmet owner needs', state: 'locked' },
+  ],
+  features: [
+    { id: 'feeding', phase: 1 }, { id: 'schedules', phase: 1 },
+    { id: 'cat-access', phase: 1 }, { id: 'status-history', phase: 1 },
+    { id: 'fault-recovery', phase: 1 }, { id: 'notifications', phase: 1 }, { id: 'setup', phase: 1 },
+  ],
+});
+function featureEnabled(id) {
+  const feature = release.features.find(f => f.id === id);
+  return Boolean(feature && feature.phase <= release.activePhase &&
+    ['active', 'validated'].includes(release.phases.find(p => p.id === feature.phase)?.state));
+}
+
+// All state is fictional, memory-only, and isolated from the real API.
+function createDemo() {
+  const id = '00000000-0000-4000-8000-000000000001';
+  let condition = 'online', desiredRevision = 0, reportedRevision = 0, applyAt = 0;
+  let reported = { timeZone: 'America/Chicago', schedule: [{ time: '07:00', portions: 4 }, { time: '18:00', portions: 4 }],
+    accessPolicy: 'allow_list', cats: [{ name: 'Miso', chip: '985141000123456' }] };
+  let desired = null;
+  const commands = [], events = [];
+  const copy = value => JSON.parse(JSON.stringify(value));
+  function event(type, commandId, payload = {}) {
+    events.unshift({ id: crypto.randomUUID(), device_id: id, type, command_id: commandId, payload, created_at: Date.now() });
+  }
+  function update() {
+    for (const c of commands) {
+      if (c.state === 'queued' && c.expires_at <= Date.now()) { c.state = 'expired'; event('feed.expired', c.id); }
+      if (c.state === 'queued' && condition === 'online' && Date.now() - c.created_at >= 800) {
+        c.state = 'accepted'; c.accepted_at = Date.now(); event('feed.accepted', c.id, { portions: c.portions });
+      }
+      if (c.state === 'accepted' && condition === 'fault') {
+        c.state = 'failed'; event('feed.failed', c.id, { detail: 'Simulated rotor fault. No hardware moved.' });
+      }
+      if (c.state === 'accepted' && condition === 'online' && Date.now() - c.accepted_at >= 1800) {
+        c.state = 'completed'; event('feed.completed', c.id, { portions: c.portions, detail: 'Demo motor cycle only. No food was dispensed.' });
+      }
+      if (c.state === 'accepted' && Date.now() - c.accepted_at >= 120_000) { c.state = 'uncertain'; event('feed.uncertain', c.id); }
+    }
+    if (applyAt && condition === 'online' && !commands.some(c => ['queued', 'accepted'].includes(c.state)) && Date.now() >= applyAt) {
+      reported = copy(desired); reportedRevision = desiredRevision; applyAt = 0; event('settings.applied', null);
+    }
+  }
+  const configuration = () => ({ desired: copy(desired), desiredRevision, reported: copy(reported), reportedRevision,
+    synced: desired !== null && reportedRevision === desiredRevision });
+  return {
+    setCondition(value) {
+      if (!['online', 'offline', 'fault'].includes(value)) return;
+      if (value !== condition && value !== 'online') event(value === 'fault' ? 'device.fault' : 'device.offline', null, value === 'fault' ? { fault: 'Simulated rotor fault' } : {});
+      condition = value; update();
+    },
+    async api(path, data, method) {
+      update();
+      if (path === '/devices' && method === 'GET') return { devices: [{ id, name: 'Kitchen feeder', simulated: true,
+        online: condition !== 'offline', lastSeen: Date.now() - (condition === 'offline' ? 90_001 : 0), status: {
+          rotor: condition === 'fault' ? 'fault' : commands.some(c => c.state === 'accepted') ? 'moving' : 'idle',
+          lid: 'open', fault: condition === 'fault' ? 'Simulated rotor fault. Restore online to continue the demo.' : null } }] };
+      if (path === `/devices/${id}/history` && method === 'GET') return copy({ commands, events });
+      if (path === `/devices/${id}/configuration`) {
+        if (method === 'GET') return configuration();
+        if (method === 'PUT') {
+          if (data.baseRevision !== desiredRevision) fail(409, 'Settings changed; reload before saving.');
+          const validated = validateSettings(data.settings);
+          if (desired && JSON.stringify(desired) === JSON.stringify(validated)) return configuration();
+          desired = validated; desiredRevision++; applyAt = Date.now() + 1000;
+          event('settings.requested', null); return configuration();
+        }
+      }
+      if (path === `/devices/${id}/commands` && method === 'POST') {
+        const prior = commands.find(c => c.id === data.id);
+        if (prior) { if (prior.portions !== data.portions) fail(409, 'Command ID conflict'); return copy(prior); }
+        if (condition !== 'online') fail(409, 'Restore the demo feeder online before requesting a feed.');
+        if (!Number.isInteger(data.portions) || data.portions < 1 || data.portions > 16) fail(400, 'Choose 1–16 portions.');
+        if (commands.some(c => ['queued', 'accepted', 'uncertain'].includes(c.state))) fail(409, 'A feed is pending.');
+        const c = { id: data.id, portions: data.portions, state: 'queued', created_at: Date.now(), expires_at: Date.now() + 120_000, accepted_at: null };
+        commands.unshift(c); event('feed.requested', c.id, { portions: c.portions }); return copy(c);
+      }
+      if (path.endsWith('/reconcile') && method === 'POST') {
+        const c = commands.find(c => path === `/devices/${id}/commands/${c.id}/reconcile`);
+        if (!c || c.state !== 'uncertain' || data.confirmed !== true || !data.note?.trim()) fail(400, 'Record a check of the simulated feeder.');
+        c.state = 'reconciled'; event('feed.reconciled', c.id, { note: data.note }); return { ok: true };
+      }
+      if (path === '/release') return release;
+      if (path === '/push/key') return { publicKey: null };
+      fail(404, 'This action is not part of the demo.');
+    },
+  };
+}
+
+globalThis.catFeederDemo = createDemo();
+(async () => {
+const $ = id => document.getElementById(id);
+const demo = globalThis.catFeederDemo || null;
+let owner = demo ? 'demo' : sessionStorage.getItem('owner') || '';
+let selected = null, current = null, latest = null, connected = false, loading = false, submitting = false;
+let requestId = null, feedbackCommandId = null;
+let settingsSnapshot = null, settingsDevice = null, settingsDirty = false, settingsSaving = false;
+let settingsFeedbackRevision = null;
+const labels = { 'feed.requested': 'Feed requested', 'feed.accepted': 'Feeder accepted request', 'feed.completed': 'Motor cycle completed', 'feed.failed': 'Feed failed', 'feed.expired': 'Request expired', 'feed.uncertain': 'Feed outcome uncertain', 'feed.reconciled': 'Feeder checked', 'device.fault': 'Device fault', 'device.offline': 'Feeder went offline' };
+const message = text => { $('message').textContent = text; };
+Object.assign(labels, { 'settings.requested': 'Settings saved', 'settings.applied': 'Device acknowledged settings' });
+async function api(path, data, method = data === undefined ? 'GET' : 'POST') {
+  if (demo) return demo.api(path, data, method);
+  const response = await fetch(`/api${path}`, { method, headers: { Authorization: `Bearer ${owner}`, ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) },
+    body: data === undefined ? undefined : JSON.stringify(data), signal: AbortSignal.timeout(10_000) });
+  const result = await response.json();
+  if (!response.ok) { const error = new Error(result.error || 'Request failed'); error.status = response.status; throw error; }
+  return result;
+}
+function locked() {
+  return !connected || !current?.online || Boolean(current?.status.fault) || submitting || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
+}
+function updateButton() { $('feed-button').disabled = locked(); }
+function showLogin() {
+  $('login').hidden = false; $('dashboard').hidden = true; $('logout').hidden = true;
+}
+function showDashboard() {
+  $('login').hidden = true; $('dashboard').hidden = false; $('logout').hidden = false;
+}
+function renderHistory(events) {
+  $('history').replaceChildren(); $('no-history').hidden = events.length > 0;
+  for (const event of events) {
+    const li = document.createElement('li'), detail = document.createElement('div'), time = document.createElement('time');
+    detail.textContent = labels[event.type] || event.type;
+    const small = document.createElement('small');
+    small.textContent = event.payload.detail || event.payload.fault || event.payload.note ||
+      (event.payload.portions ? `${event.payload.portions} portion(s) · ${(event.payload.portions / 32).toFixed(3)} cup nominal` : '');
+    detail.append(small); time.dateTime = new Date(event.created_at).toISOString();
+    time.textContent = new Date(event.created_at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    li.append(detail, time); $('history').append(li);
+  }
+}
+async function refresh() {
+  if (!owner || loading) return;
+  loading = true;
+  try {
+    const { devices } = await api('/devices');
+    if (!owner) return;
+    connected = true; showDashboard();
+    if (!devices.some(d => d.id === selected)) selected = devices[0]?.id || null;
+    $('devices').replaceChildren();
+    for (const d of devices) {
+      const button = document.createElement('button'); button.textContent = d.name;
+      button.className = d.id === selected ? 'selected' : '';
+      button.onclick = () => {
+        if ((settingsDirty || settingsSaving) && selected !== d.id) { message('Save or reload your settings before switching feeders.'); return; }
+        selected = d.id; requestId = null; refresh();
+      };
+      $('devices').append(button);
+    }
+    current = devices.find(d => d.id === selected) || null;
+    $('empty').hidden = Boolean(current); $('device-content').hidden = !current;
+    $('device-name').textContent = current?.name || 'Your feeders';
+    $('connection').textContent = current ? (current.online ? '● Connected' : '○ Offline') : 'No feeders';
+    $('connection').className = `badge ${current?.online ? '' : 'offline'}`;
+    if (!current) return;
+    const id = current.id;
+    const [history, configuration] = await Promise.all([api(`/devices/${id}/history`), api(`/devices/${id}/configuration`)]);
+    if (selected !== id || !owner) return;
+    $('subtitle').textContent = current.simulated ? 'A safe place to test your feeding routine.' : 'A little more peace of mind, wherever you are.';
+    $('simulation').hidden = !current.simulated;
+    $('online').textContent = current.online ? 'Online' : 'Offline';
+    $('last-seen').textContent = current.lastSeen ? `Last seen ${new Date(current.lastSeen).toLocaleTimeString()}` : 'No heartbeat yet';
+    $('rotor').textContent = current.status.rotor || 'Unknown'; $('lid').textContent = current.status.lid || 'Unknown';
+    $('fault').hidden = !current.status.fault; $('fault').textContent = current.status.fault || '';
+    latest = history.commands[0] || null;
+    if (history.commands.some(c => c.id === requestId)) requestId = null;
+    if (latest?.id === feedbackCommandId && !['queued', 'accepted'].includes(latest.state)) {
+      message(''); feedbackCommandId = null;
+    }
+    $('command-state').textContent = latest ? latest.state.charAt(0).toUpperCase() + latest.state.slice(1) : 'Nothing pending';
+    const descriptions = { queued: 'Waiting for the feeder to accept. Expires after two minutes.', accepted: 'Accepted by the feeder. Waiting for its motor-cycle result.', completed: 'The feeder reported its motor cycle completed. Food volume is not measured.', failed: 'The feeder reported a failure. Check the activity log.', expired: 'The feeder did not accept in time. This request will not execute.', uncertain: 'No result received. Do not assume this feed succeeded or retry it.', reconciled: 'The feeder was checked. This command will not execute again.' };
+    $('command-detail').textContent = latest ? `${latest.portions} portion(s). ${descriptions[latest.state] || ''}` : 'Your next feeding request will appear here.';
+    $('reconcile').hidden = latest?.state !== 'uncertain';
+    renderHistory(history.events);
+    renderSettings(configuration, id);
+  } catch (error) {
+    connected = false;
+    if (error.status === 401) { owner = ''; sessionStorage.removeItem('owner'); showLogin(); }
+    $('connection').textContent = 'Connection lost'; $('connection').className = 'badge offline';
+    message(error.message);
+  } finally { loading = false; updateButton(); }
+}
+$('login-form').onsubmit = async event => { event.preventDefault(); owner = $('owner-token').value.trim(); $('owner-token').value = ''; sessionStorage.setItem('owner', owner); message(''); await refresh(); await pushState(); };
+$('logout').onclick = () => {
+  if (demo) { location.reload(); return; }
+  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; sessionStorage.removeItem('owner'); showLogin(); message('');
+};
+$('less').onclick = () => { $('portions').value = Math.max(1, Number($('portions').value) - 1); volume(); };
+$('more').onclick = () => { $('portions').value = Math.min(16, Number($('portions').value) + 1); volume(); };
+function volume() { requestId = null; const n = Number($('portions').value); $('volume').textContent = `About ${(n * 7.393).toFixed(1)} mL · ${n}/32 cup`; }
+$('portions').oninput = volume;
+$('feed-form').onsubmit = async event => {
+  event.preventDefault(); if (locked()) return;
+  const portions = Number($('portions').value);
+  if (!Number.isInteger(portions) || portions < 1 || portions > 16) { message('Choose 1–16 portions.'); return; }
+  requestId ||= crypto.randomUUID(); submitting = true; updateButton();
+  try {
+    await api(`/devices/${selected}/commands`, { id: requestId, portions }); feedbackCommandId = requestId; requestId = null;
+    message('Feed requested. Waiting for the feeder to accept.');
+  } catch (error) { message(error.message); }
+  finally { submitting = false; await refresh(); }
+};
+$('resolve').onclick = async () => {
+  if (latest?.state !== 'uncertain') return;
+  const note = $('reconcile-note').value.trim();
+  if (!note) { message('Describe the physical check before clearing this request.'); return; }
+  try { await api(`/devices/${selected}/commands/${latest.id}/reconcile`, { confirmed: true, note }); $('reconcile-note').value = ''; message('Feeder check recorded.'); await refresh(); }
+  catch (error) { message(error.message); }
+};
+function keyBytes(text) { return Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)); }
+function updateSettingsControls() {
+  $('add-meal').disabled = $('meal-rows').children.length >= 8;
+  $('add-cat').disabled = $('cat-rows').children.length >= 8 || $('access-policy').value === 'allow_all';
+  $('cat-rows').hidden = $('access-policy').value === 'allow_all';
+  // Hidden cat fields must not block saving an all-cats policy.
+  for (const input of $('cat-rows').querySelectorAll('input')) input.disabled = $('access-policy').value === 'allow_all';
+}
+function markSettingsDirty() { settingsDirty = true; updateSettingsControls(); }
+function addSettingsRow(kind, values = {}) {
+  const row = document.createElement('div'); row.className = 'settings-row';
+  const fields = kind === 'meal' ? [['time', 'Meal time', 'time'], ['portions', 'Portions per meal', 'number']] : [['name', 'Cat name', 'text'], ['chip', 'Microchip number', 'text']];
+  for (const [key, title, type] of fields) {
+    const label = document.createElement('label'), input = document.createElement('input');
+    label.textContent = title; input.type = type; input.dataset.key = key; input.required = true;
+    input.value = values[key] ?? (key === 'portions' ? 1 : '');
+    if (key === 'portions') { input.min = 1; input.max = 16; input.step = 1; }
+    if (key === 'name') input.maxLength = 40;
+    if (key === 'chip') { input.pattern = '[0-9]{15}'; input.maxLength = 15; input.inputMode = 'numeric'; }
+    label.append(input); row.append(label);
+  }
+  const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Remove';
+  remove.setAttribute('aria-label', kind === 'meal' ? 'Remove meal' : 'Remove cat');
+  remove.onclick = () => { row.remove(); markSettingsDirty(); }; row.append(remove);
+  $(kind === 'meal' ? 'meal-rows' : 'cat-rows').append(row); updateSettingsControls();
+}
+function renderSettings(data, id) {
+  if (data.synced && data.desiredRevision === settingsFeedbackRevision) { message(''); settingsFeedbackRevision = null; }
+  const changedDevice = settingsDevice !== id;
+  if (changedDevice) { settingsDirty = false; settingsDevice = id; }
+  const known = data.desired || data.reported;
+  $('settings-fields').disabled = !known || settingsSaving;
+  $('settings-sync').textContent = !data.reported ? 'Waiting for device settings' : data.desired ? (data.synced ? 'Applied on device' : 'Saved · awaiting device') : 'Device settings received';
+  $('settings-help').textContent = !known ? 'The feeder must report its current settings before you can edit them.' :
+    current?.simulated ? 'Simulator settings are stored and acknowledged locally. This does not validate physical feeding or RFID access.' : 'Save a change, then wait for the feeder to acknowledge it. Offline devices keep their last applied settings.';
+  if (settingsDirty || settingsSaving) {
+    if (data.desiredRevision !== settingsSnapshot?.desiredRevision) $('settings-sync').textContent = 'Changed elsewhere · reload before saving';
+    return;
+  }
+  if (!changedDevice && JSON.stringify(settingsSnapshot) === JSON.stringify(data)) return;
+  settingsSnapshot = data;
+  $('meal-rows').replaceChildren(); $('cat-rows').replaceChildren();
+  if (!known) { $('time-zone').value = ''; return; }
+  $('time-zone').value = known.timeZone; $('access-policy').value = known.accessPolicy;
+  for (const slot of known.schedule) addSettingsRow('meal', slot);
+  for (const cat of known.cats) addSettingsRow('cat', cat);
+  updateSettingsControls();
+}
+$('settings-form').oninput = markSettingsDirty;
+$('access-policy').onchange = markSettingsDirty;
+$('add-meal').onclick = () => { addSettingsRow('meal'); markSettingsDirty(); };
+$('add-cat').onclick = () => { addSettingsRow('cat'); markSettingsDirty(); };
+$('reload-settings').onclick = async () => {
+  try { const data = await api(`/devices/${selected}/configuration`); settingsDirty = false; renderSettings(data, selected); message('Settings reloaded.'); }
+  catch (error) { message(error.message); }
+};
+$('settings-form').onsubmit = async event => {
+  event.preventDefault(); if (!settingsSnapshot || settingsSaving) return;
+  const collect = parent => [...$(parent).children].map(row => Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key, input.dataset.key === 'portions' ? Number(input.value) : input.value.trim()])));
+  const data = { baseRevision: settingsSnapshot.desiredRevision, settings: {
+    timeZone: $('time-zone').value.trim(), schedule: collect('meal-rows'), accessPolicy: $('access-policy').value,
+    cats: $('access-policy').value === 'allow_all' ? [] : collect('cat-rows'),
+  } };
+  settingsSaving = true; $('settings-fields').disabled = true;
+  try {
+    const result = await api(`/devices/${selected}/configuration`, data, 'PUT');
+    settingsFeedbackRevision = result.synced ? null : result.desiredRevision;
+    settingsSaving = false; settingsDirty = false; renderSettings(result, selected);
+    message(result.synced ? '' : 'Settings saved. Waiting for the device acknowledgement.');
+  } catch (error) { message(error.message); }
+  finally { settingsSaving = false; $('settings-fields').disabled = !settingsSnapshot?.reported; }
+};
+let registration;
+async function pushState() {
+  if (!owner) return;
+  if (demo) { $('push-status').textContent = 'Demo only. No real notifications are sent.'; $('push').disabled = true; return; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.isSecureContext) {
+    $('push-status').textContent = 'Web push needs a supported browser and HTTPS (or localhost).'; $('push').disabled = true; return;
+  }
+  try {
+    registration = await navigator.serviceWorker.register('/sw.js');
+    const sub = await registration.pushManager.getSubscription();
+    const { publicKey } = await api('/push/key');
+    $('push').disabled = !publicKey;
+    $('push').textContent = sub ? 'Disable notifications' : 'Enable notifications';
+    $('push-status').textContent = !publicKey ? 'Push service is not configured on this server yet.' : sub ? 'Enabled for this browser. Delivery depends on your browser and network.' : 'Feed outcomes, faults and offline alerts. Off until you enable them.';
+    if (sub && publicKey) await api('/push/subscriptions', sub.toJSON());
+  } catch (error) { $('push-status').textContent = error.message; }
+}
+$('push').onclick = async () => {
+  $('push').disabled = true;
+  try {
+    registration = await navigator.serviceWorker.ready;
+    let sub = await registration.pushManager.getSubscription();
+    if (sub) {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint));
+      const id = [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, '0')).join('');
+      await api(`/push/subscriptions/${id}`, undefined, 'DELETE');
+      if (!await sub.unsubscribe()) throw new Error('Browser could not remove the subscription');
+    } else {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') throw new Error('Notifications were not permitted. You can change this in browser settings.');
+      const { publicKey } = await api('/push/key');
+      sub = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) });
+      await api('/push/subscriptions', sub.toJSON());
+    }
+    message(''); await pushState();
+  } catch (error) { message(error.message); }
+  finally { $('push').disabled = false; }
+};
+if (demo) {
+  $('logout').textContent = 'Reset demo';
+  $('demo-condition').onchange = event => { demo.setCondition(event.target.value); refresh(); };
+}
+if (owner) { await refresh(); await pushState(); } else showLogin();
+setInterval(refresh, 3000);
+
+})();
+})();</script></body></html>

@@ -30,6 +30,13 @@ export function createApp({ store, ownerToken, vapidPublicKey = null }) {
     const json = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
     try {
       const path = new URL(req.url, 'http://localhost').pathname;
+      if (path === '/demo' && req.method === 'GET') {
+        const html = await readFile(new URL('../demo/index.html', import.meta.url), 'utf8');
+        const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+        if (!policy) throw new Error('Demo security policy missing; rebuild the demo');
+        res.setHeader('Content-Security-Policy', `${policy}; frame-ancestors 'none'`);
+        res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); return;
+      }
       if (req.method === 'GET' && files[path]) {
         const [file, mime] = files[path];
         res.writeHead(200, { 'Content-Type': mime }); res.end(await readFile(web + file)); return;

@@ -1,5 +1,9 @@
 # Cat Feeder software
 
+For a no-login interactive demo, see [demo/README.md](demo/README.md).
+The running app also serves it at `/demo`; it uses fictional browser-only data
+and does not connect to the feeder or real API.
+
 A working local prototype: responsive browser app, authenticated HTTP service,
 SQLite command/event storage, durable notification outbox, and a simulated
 feeder. Node.js 24+ is required. No cloud account is needed for local development.

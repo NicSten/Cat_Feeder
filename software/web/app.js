@@ -1,12 +1,15 @@
 const $ = id => document.getElementById(id);
-let owner = sessionStorage.getItem('owner') || '';
+const demo = globalThis.catFeederDemo || null;
+let owner = demo ? 'demo' : sessionStorage.getItem('owner') || '';
 let selected = null, current = null, latest = null, connected = false, loading = false, submitting = false;
 let requestId = null, feedbackCommandId = null;
 let settingsSnapshot = null, settingsDevice = null, settingsDirty = false, settingsSaving = false;
+let settingsFeedbackRevision = null;
 const labels = { 'feed.requested': 'Feed requested', 'feed.accepted': 'Feeder accepted request', 'feed.completed': 'Motor cycle completed', 'feed.failed': 'Feed failed', 'feed.expired': 'Request expired', 'feed.uncertain': 'Feed outcome uncertain', 'feed.reconciled': 'Feeder checked', 'device.fault': 'Device fault', 'device.offline': 'Feeder went offline' };
 const message = text => { $('message').textContent = text; };
 Object.assign(labels, { 'settings.requested': 'Settings saved', 'settings.applied': 'Device acknowledged settings' });
 async function api(path, data, method = data === undefined ? 'GET' : 'POST') {
+  if (demo) return demo.api(path, data, method);
   const response = await fetch(`/api${path}`, { method, headers: { Authorization: `Bearer ${owner}`, ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) },
     body: data === undefined ? undefined : JSON.stringify(data), signal: AbortSignal.timeout(10_000) });
   const result = await response.json();
@@ -88,7 +91,10 @@ async function refresh() {
   } finally { loading = false; updateButton(); }
 }
 $('login-form').onsubmit = async event => { event.preventDefault(); owner = $('owner-token').value.trim(); $('owner-token').value = ''; sessionStorage.setItem('owner', owner); message(''); await refresh(); await pushState(); };
-$('logout').onclick = () => { owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; sessionStorage.removeItem('owner'); showLogin(); message(''); };
+$('logout').onclick = () => {
+  if (demo) { location.reload(); return; }
+  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; sessionStorage.removeItem('owner'); showLogin(); message('');
+};
 $('less').onclick = () => { $('portions').value = Math.max(1, Number($('portions').value) - 1); volume(); };
 $('more').onclick = () => { $('portions').value = Math.min(16, Number($('portions').value) + 1); volume(); };
 function volume() { requestId = null; const n = Number($('portions').value); $('volume').textContent = `About ${(n * 7.393).toFixed(1)} mL · ${n}/32 cup`; }
@@ -138,6 +144,7 @@ function addSettingsRow(kind, values = {}) {
   $(kind === 'meal' ? 'meal-rows' : 'cat-rows').append(row); updateSettingsControls();
 }
 function renderSettings(data, id) {
+  if (data.synced && data.desiredRevision === settingsFeedbackRevision) { message(''); settingsFeedbackRevision = null; }
   const changedDevice = settingsDevice !== id;
   if (changedDevice) { settingsDirty = false; settingsDevice = id; }
   const known = data.desired || data.reported;
@@ -176,14 +183,16 @@ $('settings-form').onsubmit = async event => {
   settingsSaving = true; $('settings-fields').disabled = true;
   try {
     const result = await api(`/devices/${selected}/configuration`, data, 'PUT');
+    settingsFeedbackRevision = result.synced ? null : result.desiredRevision;
     settingsSaving = false; settingsDirty = false; renderSettings(result, selected);
-    message('Settings saved. Waiting for the device acknowledgement.');
+    message(result.synced ? '' : 'Settings saved. Waiting for the device acknowledgement.');
   } catch (error) { message(error.message); }
   finally { settingsSaving = false; $('settings-fields').disabled = !settingsSnapshot?.reported; }
 };
 let registration;
 async function pushState() {
   if (!owner) return;
+  if (demo) { $('push-status').textContent = 'Demo only. No real notifications are sent.'; $('push').disabled = true; return; }
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.isSecureContext) {
     $('push-status').textContent = 'Web push needs a supported browser and HTTPS (or localhost).'; $('push').disabled = true; return;
   }
@@ -218,5 +227,9 @@ $('push').onclick = async () => {
   } catch (error) { message(error.message); }
   finally { $('push').disabled = false; }
 };
+if (demo) {
+  $('logout').textContent = 'Reset demo';
+  $('demo-condition').onchange = event => { demo.setCondition(event.target.value); refresh(); };
+}
 if (owner) { await refresh(); await pushState(); } else showLogin();
 setInterval(refresh, 3000);

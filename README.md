@@ -15,3 +15,6 @@ Generated outputs (STL/STEP/renders) are not committed; rebuild them with `pytho
 Development setup, test commands, current software scope and remaining work are
 documented in [the repository handoff](docs/DEVELOPMENT_HANDOFF.md). GitHub is
 the source of truth; software development does not require an AI chat history.
+
+Try the [self-contained app demo](software/demo/README.md) without installing a
+server or connecting a physical feeder.
