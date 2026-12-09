@@ -10,6 +10,10 @@
 #include "rotor.h"
 #include "lid.h"
 #include "fdxb.h"
+#include "settings.h"
+#include "control.h"
+#include "schedule.h"
+#include "access.h"
 
 #if !defined(FEEDER_NO_WIFI)
 #  if __has_include("secrets.h")
@@ -27,47 +31,56 @@ FdxbParser rfidParser;
 Preferences prefs;
 HardwareSerial RfidSerial(2);
 
-struct Slot { uint8_t hh, mm, portions; };
-Slot sched[MAX_SCHEDULE]; int nSched = 0;
+ScheduleSlot sched[MAX_SCHEDULE]; int nSched = 0;
 uint64_t tags[MAX_TAGS]; int nTags = 0;   // key = country<<38 | id
 bool learnNext = false;
-int lastFiredMinute = -1;
+ScheduleGate scheduleGate;
 
-uint32_t lastAllowedMs = 0, lastForeignMs = 0;
-bool foreignPresent = false;
-int queuedPortions = 0;
+CatAccess catAccess;
+FeedQueue feedQueue;
+bool hallMonitoring = false;
+uint32_t hallStartedMs = 0, hallPrintedMs = 0;
 
 static uint64_t tagKey(const FdxbTag& t) { return ((uint64_t)t.country << 38) | t.id; }
 
 // ------------------------------------------------------------------ persistence
 void saveAll() {
-  prefs.putBytes("sched", sched, sizeof(Slot) * nSched); prefs.putInt("nsched", nSched);
+  prefs.putBytes("sched", sched, sizeof(ScheduleSlot) * nSched); prefs.putInt("nsched", nSched);
   prefs.putBytes("tags", tags, sizeof(uint64_t) * nTags); prefs.putInt("ntags", nTags);
   prefs.putLong("spp", rotor.stepsPerPortion());
 }
 void loadAll() {
-  nSched = prefs.getInt("nsched", -1);
-  if (nSched < 0) {               // first boot defaults: 7:00 and 18:00, 4 portions (1/8 cup) each
-    nSched = 2; sched[0] = {7, 0, 4}; sched[1] = {18, 0, 4};
-  } else prefs.getBytes("sched", sched, sizeof(Slot) * nSched);
-  nTags = prefs.getInt("ntags", 0);
-  if (nTags) prefs.getBytes("tags", tags, sizeof(uint64_t) * nTags);
-  rotor.setStepsPerPortion(prefs.getLong("spp", DEFAULT_STEPS_PER_PORTION));
+  // First boot or corrupt storage: 7:00 and 18:00, 4 portions each.
+  sched[0] = {7, 0, 4}; sched[1] = {18, 0, 4};
+  nSched = loadRecords(prefs, "nsched", "sched", sched, 2);
+  for (int i = 0; i < nSched; ++i) {
+    if (!validScheduleSlot(sched[i])) {
+      sched[0] = {7, 0, 4}; sched[1] = {18, 0, 4}; nSched = 2;
+      Serial.println("[settings] invalid schedule; using defaults");
+      break;
+    }
+  }
+  nTags = loadRecords(prefs, "ntags", "tags", tags, 0);
+  const long spp = prefs.getLong("spp", DEFAULT_STEPS_PER_PORTION);
+  rotor.setStepsPerPortion(spp > 100 && spp < 2000 ? spp : DEFAULT_STEPS_PER_PORTION);
 }
 
 // ------------------------------------------------------------------ feeding
 void requestFeed(int portions, const char* why) {
-  portions = constrain(portions, 1, MAX_PORTIONS_PER_CMD);
-  queuedPortions += portions;
+  if (rotor.state() == Rotor::FAULT) { Serial.println("[feed] rejected: rotor fault; home first"); return; }
+  if (!feedQueue.enqueue(portions)) { Serial.println("[feed] rejected: invalid portions or queue full"); return; }
   Serial.printf("[feed] %d portion(s) queued (%s)\n", portions, why);
 }
 
 void serviceFeedQueue() {
-  if (queuedPortions == 0 || rotor.busy() || lid.moving()) return;
-  if (rotor.state() == Rotor::FAULT) return;          // needs "home" from the console or button
+  if (rotor.state() == Rotor::FAULT) {
+    if (feedQueue.clear()) Serial.println("[feed] pending portions cancelled after rotor fault");
+    return;  // Explicit recovery must not replay stale requests.
+  }
+  if (feedQueue.pending() == 0 || rotor.busy() || lid.moving()) return;
   if (!rotor.homed()) { rotor.home(); return; }
-  int n = min(queuedPortions, MAX_PORTIONS_PER_CMD);
-  if (rotor.dispense(n)) queuedPortions -= n;
+  int n = feedQueue.pending();
+  if (rotor.dispense(n)) feedQueue.consume(n);
 }
 
 // ------------------------------------------------------------------ RFID + lid logic
@@ -85,7 +98,7 @@ void serviceRfid() {
     }
     bool allowed = nTags == 0;                         // empty list = everyone allowed
     for (int i = 0; i < nTags; i++) allowed |= tags[i] == k;
-    if (allowed) lastAllowedMs = millis(); else lastForeignMs = millis();
+    catAccess.observe(allowed, millis());
     Serial.printf("[rfid] %s %s\n", s, allowed ? "allowed" : "NOT allowed");
   }
 }
@@ -94,11 +107,8 @@ void serviceLidLogic() {
   if (lid.mode == Lid::FORCE_OPEN) { lid.open(); return; }
   if (lid.mode == Lid::FORCE_CLOSED) { lid.close(); return; }
   if (lid.mode == Lid::MANUAL) return;
-  uint32_t now = millis();
-  bool foreignRecent = lastForeignMs && now - lastForeignMs < LID_REOPEN_MS;
-  bool allowedRecent = lastAllowedMs && now - lastAllowedMs < LID_GRACE_MS;
-  if (foreignRecent && !allowedRecent) { if (!lid.isClosed()) Serial.println("[lid] closing"); lid.close(); }
-  else if (!foreignRecent) { if (lid.isClosed()) Serial.println("[lid] opening"); lid.open(); }
+  if (nTags != 0 && catAccess.shouldClose(millis())) { if (!lid.isClosed()) Serial.println("[lid] closing"); lid.close(); }
+  else { if (lid.isClosed()) Serial.println("[lid] opening"); lid.open(); }
 }
 
 // ------------------------------------------------------------------ time / schedule
@@ -106,9 +116,14 @@ void serviceSchedule() {
 #if !defined(FEEDER_NO_WIFI)
   struct tm tm;
   if (!getLocalTime(&tm, 0)) return;                 // not synced yet
-  int minuteOfDay = tm.tm_hour * 60 + tm.tm_min;
-  if (minuteOfDay == lastFiredMinute) return;
-  lastFiredMinute = minuteOfDay;
+  if (!scheduleGate.enter(tm.tm_year + 1900, tm.tm_yday, tm.tm_hour, tm.tm_min)) return;
+  bool due = false;
+  for (int i = 0; i < nSched; ++i) due |= sched[i].hh == tm.tm_hour && sched[i].mm == tm.tm_min;
+  if (!due) return;
+  if (!claimScheduledMinute(prefs, scheduleGate.minuteKey())) {
+    Serial.println("[schedule] skipped: already claimed or persistence failed");
+    return;
+  }
   for (int i = 0; i < nSched; i++)
     if (sched[i].hh == tm.tm_hour && sched[i].mm == tm.tm_min) requestFeed(sched[i].portions, "schedule");
 #endif
@@ -142,7 +157,7 @@ void printStatus() {
   Serial.printf("rotor: %s homed=%d pos=%ld hall=%s steps/portion=%ld %s\n", rotor.stateName(), rotor.homed(),
                 rotor.position(), rotor.hallActive() ? "MAGNET" : "-", rotor.stepsPerPortion(), rotor.lastFault());
   Serial.printf("lid: %s mode=%d  rfid bad frames=%lu  queued=%d\n", lid.isClosed() ? "closed" : "open", lid.mode,
-                (unsigned long)rfidParser.badFrames(), queuedPortions);
+                (unsigned long)rfidParser.badFrames(), feedQueue.pending());
 #if !defined(FEEDER_NO_WIFI)
   struct tm tm; char buf[32] = "not synced";
   if (getLocalTime(&tm, 0)) strftime(buf, sizeof buf, "%Y-%m-%d %H:%M:%S", &tm);
@@ -181,19 +196,44 @@ void handleLine(String l) {
   if (cmd == "help") help();
   else if (cmd == "status") printStatus();
   else if (cmd == "home") Serial.println(rotor.home() ? "homing" : "busy");
-  else if (cmd == "feed") requestFeed(max(1, (int)arg.toInt()), "console");
-  else if (cmd == "jog") Serial.println(rotor.jog(arg.toInt()) ? "jogging" : "busy");
-  else if (cmd == "spp") { long v = arg.toInt(); if (v > 100 && v < 2000) { rotor.setStepsPerPortion(v); saveAll(); } Serial.printf("steps/portion=%ld\n", rotor.stepsPerPortion()); }
-  else if (cmd == "hall") { uint32_t t0 = millis(); while (millis() - t0 < 10000) { Serial.println(rotor.hallActive() ? "MAGNET" : "-"); delay(200); } }
-  else if (cmd == "lid") { lid.mode = arg == "open" ? Lid::FORCE_OPEN : arg == "close" ? Lid::FORCE_CLOSED : Lid::AUTO; Serial.printf("lid mode %d\n", lid.mode); }
-  else if (cmd == "servo") { lid.mode = Lid::MANUAL; lid.setAngle(arg.toInt()); Serial.printf("servo -> %ld deg (manual; 'lid auto' to resume)\n", arg.toInt()); }
+  else if (cmd == "feed") {
+    long n;
+    if (parseInteger(arg.c_str(), 1, MAX_PORTIONS_PER_CMD, n)) requestFeed(static_cast<int>(n), "console");
+    else Serial.println("usage: feed N (1..16)");
+  }
+  else if (cmd == "jog") {
+    long steps;
+    if (!parseInteger(arg.c_str(), -HALFSTEPS_PER_REV, HALFSTEPS_PER_REV, steps) || steps == 0)
+      Serial.println("usage: jog N (nonzero, at most one revolution)");
+    else Serial.println(rotor.jog(steps) ? "jogging" : "busy");
+  }
+  else if (cmd == "spp") {
+    long v;
+    if (parseInteger(arg.c_str(), 101, 1999, v) && !rotor.busy() && feedQueue.pending() == 0) {
+      rotor.setStepsPerPortion(v); saveAll(); Serial.printf("steps/portion=%ld\n", v);
+    } else Serial.println("usage: spp N (101..1999; rotor and queue must be idle)");
+  }
+  else if (cmd == "hall") { hallMonitoring = true; hallStartedMs = millis(); hallPrintedMs = hallStartedMs - 200; }
+  else if (cmd == "lid") {
+    if (arg == "open") lid.mode = Lid::FORCE_OPEN;
+    else if (arg == "close") lid.mode = Lid::FORCE_CLOSED;
+    else if (arg == "auto") lid.mode = Lid::AUTO;
+    else { Serial.println("usage: lid open|close|auto"); return; }
+    Serial.printf("lid mode %d\n", lid.mode);
+  }
+  else if (cmd == "servo") {
+    long deg;
+    if (!parseInteger(arg.c_str(), 0, 180, deg)) { Serial.println("usage: servo DEG (0..180)"); return; }
+    lid.mode = Lid::MANUAL; lid.setAngle(static_cast<int>(deg));
+    Serial.printf("servo -> %ld deg (manual; 'lid auto' to resume)\n", deg);
+  }
   else if (cmd == "learn") { learnNext = true; Serial.println("present the chip to the reader..."); }
   else if (cmd == "forget") { nTags = 0; saveAll(); Serial.println("allow-list cleared"); }
   else if (cmd == "sched") {
-    int h, m, n;
+    ScheduleSlot slot;
     if (arg == "clear") { nSched = 0; saveAll(); Serial.println("schedule cleared"); }
-    else if (sscanf(arg.c_str(), "add %d:%d %d", &h, &m, &n) == 3 && nSched < MAX_SCHEDULE && h < 24 && m < 60 && n > 0) {
-      sched[nSched++] = {(uint8_t)h, (uint8_t)m, (uint8_t)min(n, MAX_PORTIONS_PER_CMD)}; saveAll(); Serial.println("added");
+    else if (parseSchedule(arg.c_str(), slot) && nSched < MAX_SCHEDULE) {
+      sched[nSched++] = slot; saveAll(); Serial.println("added");
     } else Serial.println("usage: sched add HH:MM N | sched clear");
   }
   else if (cmd == "reboot") ESP.restart();
@@ -202,10 +242,26 @@ void handleLine(String l) {
 
 void serviceConsole() {
   static String line;
+  static bool overflow = false;
   while (Serial.available()) {
     char c = Serial.read();
-    if (c == '\n' || c == '\r') { handleLine(line); line = ""; }
+    if (c == '\n' || c == '\r') {
+      if (overflow) Serial.println("command rejected: line too long");
+      else handleLine(line);
+      line = ""; overflow = false;
+    }
     else if (line.length() < 80) line += c;
+    else overflow = true;
+  }
+}
+
+void serviceHallMonitor() {
+  if (!hallMonitoring) return;
+  const uint32_t now = millis();
+  if (now - hallStartedMs >= 10000) { hallMonitoring = false; return; }
+  if (now - hallPrintedMs >= 200) {
+    hallPrintedMs = now;
+    Serial.println(rotor.hallActive() ? "MAGNET" : "-");
   }
 }
 
@@ -237,8 +293,10 @@ void loop() {
   lid.update();
   rotor.setPaused(lid.moving());        // never run the stepper and servo together (peak current)
   rotor.update();
+  // Observe faults and discard pending work before a button can start recovery.
+  serviceFeedQueue();
   serviceButton();
   serviceSchedule();
-  serviceFeedQueue();
   serviceLed();
+  serviceHallMonitor();
 }

@@ -1,0 +1,21 @@
+{
+  "name": "cat-feeder-software",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "simulate": "node tools/simulator.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

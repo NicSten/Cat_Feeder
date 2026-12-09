@@ -19,6 +19,8 @@ jobs:
         with:
           path: ~/.platformio
           key: pio-${{ hashFiles('firmware/feeder/platformio.ini') }}
+      - name: Firmware control and settings regression tests (host)
+        run: bash tests/host/run.sh
       - run: pip install platformio
       - name: Unit tests (host)
         run: pio test -e native
