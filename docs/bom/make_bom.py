@@ -184,7 +184,8 @@ L.append("| --- | --- | --- | --- |")
 L.append(f"| Printed parts ({len(PRINTED)} parts + spare rotor, ≈{total_g/1000:.1f} kg filament) | {len(PRINTED)} | {money(printed_cost)} | {money(spool_cost)} |")
 L.append(f"| Hardware | {len(HARDWARE)} | {money(hw_cost)} | {money(hw_buy)} |")
 L.append(f"| Electronics | {len(ELECTRONICS)} | {money(el_cost)} | {money(el_buy)} |")
-L.append(f"| **Total** | | **{money(total_build)}** | **{money(total_outlay)}** |\n")
+L.append(f"| **Total** | | **{money(total_build)}** | **{money(total_outlay)}** |")
+L.append("| Budget build (see [Cutting the cost](#cutting-the-cost)) | | **@@BB@@** | **@@BO@@** |\n")
 L.append("- **Est. cost this build** is the share of each pack the feeder uses. **Cash outlay** is what you pay "
          "if you own nothing and buy the smallest sensible pack or spool of everything. Prices are rough USD street "
          "prices (late 2026), not quotes; anything already in your parts bin comes off the outlay.")
@@ -242,6 +243,36 @@ table(ELECTRONICS, "3. Electronics",
       "Same parts and reference designators as CF-E-001 and the build manual (rev B). Many passives come in "
       "assortments, so their pack outlay is carried on the assortment line.")
 
+# ---------------------------------------------------------------------------------------------- savings
+# (change, outlay saved, per-build saved, caveat)
+SAVINGS = [
+    ("Budget PETG multi-packs (~$14–16/kg) for charcoal, hidden and oat parts instead of $18–22/kg brands",
+     3 * (18 - 14) + 2 * (22 - 16), (fil_by_mat.get(("PETG", "Charcoal"), 0) * 4 + fil_by_mat.get(("PETG", "Any"), 0) * 4
+                                    + fil_by_mat.get(("Matte PETG or ASA", "Oat"), 0) * 6) / 1000,
+     "Keep a food-safe natural PETG for the hopper, housing, rotor and chute"),
+    ("Skip the TPU spool: get a sample coil or print the 1 g wiper at a friend's / makerspace", 10, 0,
+     "The wiper must stay flexible; don't print it in PETG"),
+    ("Reuse a phone charger (5 V 3 A USB-C) and cable", 12, 12, "Must be 3 A; a 2 A charger browns out when the servo moves"),
+    ("Arduino starter kit you already own: passives, perfboard, jumpers/headers, wire, button, LEDs", 15 + 6 + 10 + 10 + 4, 6.4,
+     "Most kits also include a 28BYJ-48 + ULN2003 (another $4)"),
+    ("Silica gel packets saved from packaging; glue and heat-shrink from the drawer", 5 + 6 + 8, 3.0, ""),
+    ("ESP32 DevKitC clone instead of genuine Espressif", 3, 3, "Pick a WROOM-32 clone with the same 55 × 28 mm footprint"),
+    ("5 V FDX-B reader variant (if offered) and drop the MT3608 boost", 5, 1.4, "Only if the listing clearly says 5 V"),
+]
+L.append("## Cutting the cost\n")
+L.append("Nothing below changes the design. The per-build figure is already modest; most of the cash outlay is whole "
+         "spools and packs you only partly use.\n")
+L.append("| Change | Saves (outlay) | Saves (per build) | Caveat |")
+L.append("| --- | --- | --- | --- |")
+s_out = s_build = 0.0
+for (chg, so, sb, cav) in SAVINGS:
+    s_out += so; s_build += sb
+    L.append(f"| {chg} | {money(so)} | {money(sb)} | {cav} |")
+L.append(f"| **Budget build** | **{money(total_outlay - s_out)} outlay** | **{money(total_build - s_build)} per build** | |\n")
+L.append("Not recommended: lowering infill or walls on the base (it is the ballast, and stability already misses the "
+         "20 N target), sand instead of steel shot for the same reason, SG90 instead of MG90S (the lid needs the "
+         "metal gears), or dropping the PTC fuse and Schottky (cheap protection for the USB port and the board).\n")
+
 L.append("## Open points\n")
 L.append("- **RFID reader supply** decides whether U4 (MT3608) and C3/L1 are needed. Check the listing before ordering.")
 L.append("- **Antenna coil:** the coil-frame groove assumes a loop wound around the window (≈150 × 101 mm). Match the "
@@ -250,7 +281,9 @@ L.append("- **Light-bar diffuser** and **lid bumper strip** are recommended but 
 L.append("- **Bowl:** measure before printing; `bowl_d_top`, `bowl_d_bot` and `bowl_h` in `feeder.py` re-fit the base.")
 L.append("- **Stability:** the 20 N push test still fails (see `mechanical/README.md`). Budget for a base board or wall "
          "strap if your cat climbs.")
-open(os.path.join(DOCS, "BOM.md"), "w").write("\n".join(L) + "\n")
+md = "\n".join(L) + "\n"
+md = md.replace("@@BB@@", money(total_build - s_build)).replace("@@BO@@", money(total_outlay - s_out))
+open(os.path.join(DOCS, "BOM.md"), "w").write(md)
 print(f"printed {total_g} g {money(printed_cost)}; hardware {money(hw_cost)}/{money(hw_buy)}; "
       f"electronics {money(el_cost)}/{money(el_buy)}; total {money(total_build)} / outlay {money(total_outlay)}")
 for s in spool_lines:
