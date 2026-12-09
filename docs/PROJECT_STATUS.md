@@ -1,6 +1,6 @@
 # Cat Feeder: Project Status
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-09_
 
 ## Goal
 An automatic dry-food cat feeder:
@@ -18,8 +18,8 @@ An automatic dry-food cat feeder:
 | 4. BOM | **Done** | "Cat Feeder BOM" Claude Sheet: 54 lines, prices still blank |
 | 5. Order parts | Not started | Fill in prices and tick "Have it" in the BOM sheet |
 | 6. Print + fit check | Not started | Print rotor + housing + flap first to test portioning before the big parts |
-| 7. Electronics / wiring | Not started | ESP32, ULN2003 + 28BYJ-48, MG90S, A3144, FDX-B reader, USB-C 5 V |
-| 8. Firmware | Not started | Rotor homing, portion counting, RFID allow-list, lid control, schedule, Wi-Fi/app |
+| 7. Electronics / wiring | **Designed (MVP)** | Wiring CF-E-001, placement CF-E-002, BOM + bring-up in `docs/electronics-build-manual.md`. Not yet built |
+| 8. Firmware | **Starter done** | `firmware/feeder`: homing, portions, RFID allow-list, lid, NTP schedule, console. Compiles in CI; untested on hardware. App = phase 2 |
 | 9. Calibration + testing | Not started | Weigh 32 portions, tune steps/portion; RFID read range; lid safety |
 
 ## Key design numbers
@@ -37,6 +37,7 @@ An automatic dry-food cat feeder:
 - [ ] Portion accuracy will be ±10–15% with irregular kibble. Calibrate by weight.
 
 ## Change log
+- 2026-12-09: MVP electronics added: 9 V boost for the FDX-B reader, diode level shift on RFID TX, SS14 back-feed diode, PTC fuse. CAD still needs button/LED holes in the base_rear rear wall.
 - 2026-12-08: v1 design generated. Then fixed:
   - teardrop hole direction
   - housing printed outer-face down; hall sensor moved to a separate bracket
