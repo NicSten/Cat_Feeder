@@ -1,6 +1,6 @@
 # Industrial design review: v1 → product
 
-_2026-12-09. Scope: exterior form, CMF, touchpoints and manufacturability. The mechanism, clearances and internal dimensions are treated as fixed._
+_2026-12-09. **Status: Concept A is built into the CAD as v2 (see below).** Scope: exterior form, CMF, touchpoints and manufacturability. The mechanism, clearances and internal dimensions are treated as fixed._
 
 ![Current vs concepts](renders/comparison.png)
 
@@ -80,4 +80,24 @@ All concepts wrap the **unchanged v1 mechanism**. An OpenCascade boolean check (
 ## Files
 - `concepts/concept.py`: concept skins built from `mechanical/source/feeder.py` coordinates.
 - `concepts/check_occ.py`: containment check (mechanism parts vs. new envelopes) → `concepts/containment.json`.
+- `concepts/open_concept.py`: Concept C meshes (writes `concepts/out/open/`).
 - `concepts/brender.py` + `concepts/scenes/*.json`: Blender/Cycles studio renders (`pip install bpy cadquery trimesh shapely`).
+
+## 7. v2: Concept A in the real CAD
+
+![v2 front](renders/v2_front.png)
+![v2 rear](renders/v2_rear.png)
+
+Built in `mechanical/source/feeder.py` (parts 01, 02, 20 reshaped; 22–25 new). Every check passes: 0 static interferences, 0 lid-sweep hits and pocket 7.394 mL, and all 25 parts fit the bed without supports. Calls I made, open for review:
+
+- **Hood width 218 with the servo left where it is.** The skin wall is thinned to 1.2 mm behind the servo body (0.2 mm air gap to the keep-out), so I didn't have to touch `servo_standoff_top`. The skin prints as two halves on their side faces, so bed width isn't a limit.
+- **45° soft bevels instead of R8 fillets** on the hood side edges. Those edges sit on the bed, where a fillet would overhang.
+- **Column corner R28, not R34.** At R34 the hopper's square corners poke through.
+- **The column lower sleeve has no screws.** It sits in a plinth groove so it lifts off and you can reach the chute for cleaning.
+- **The hood skin halves are glued** at the centre seam and screwed to the plinth from below (6 × M3).
+
+## 8. Concept C: open sides (render only)
+
+![C](renders/C_front.png)
+
+Same v2 body, but large smoked-clear windows in the hood sides and a ring-and-spoke inner side wall, so the cat can see out to both sides while eating and the space feels less like a tunnel. The panels keep paws out of the lid sweep. Building it means redesigning the inner hood side walls (`05`, `06`), which carry the lid pivot and the servo. Script: `concepts/open_concept.py`.

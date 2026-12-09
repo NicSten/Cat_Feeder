@@ -1,6 +1,8 @@
 # Microchip Cat Feeder: Parametric 3D Model
 
-ESP32 + USB-C · 1/32-cup portions · 134.2 kHz FDX-B RFID lid lock · 21 printed parts · no supports.
+ESP32 + USB-C · 1/32-cup portions · 134.2 kHz FDX-B RFID lid lock · 25 printed parts · no supports.
+
+**v2 (2026-12-09): "Arch & Column" exterior.** Cosmetic skins wrap the unchanged v1 mechanism: rounded plinth, a two-piece arch hood skin concentric with the lid pivot, a two-piece column around the tower and hopper, and a flush cap. See `design/DESIGN_REVIEW.md` for the reasoning.
 
 Everything is generated from `feeder.py` (CadQuery). To change something, edit the `P = dict(...)` parameter block, then run:
 
@@ -27,22 +29,24 @@ python3 render.py out     # renders
 | Feeding window | 140 × 91 mm, tilted 31°. The antenna loop runs around it (≈150 × 101 mm coil centreline) |
 | Bowl | Standard stainless bowl, Ø115 top / Ø90 base / 40 deep (parameters) |
 | Lid | Pivots about the bowl-rim axis and rotates 68°. It closes from the top-rear, downward over the front |
-| Overall size | 210 W × 306 D × ~415 H mm |
-| Largest print | Base front, 210 × 219 × 30. Every part fits a 220 × 220 × 250 bed |
+| Overall size | **218 W × 338 D × 417.5 H mm** (v1: 210 × 306 × 415) |
+| Largest print | Base front, 218 × 219 × 30. Column lower sleeve, 160 × 168 × 228 tall. Every part fits a 220 × 220 × 250 bed |
+| CMF (as rendered) | Oat matte PETG/ASA skins, charcoal plinth/cap/bezel, natural food-safe PETG hopper |
 
 ## How it works
 Kibble flows from the hopper through a 36.8 × 34.2 mm throat into the rotor. The rotor turns, and as it does the top of the rotor moves toward the cat. A TPU wiper strikes off the overfill at the front edge of the inlet. Each pocket then dumps through the bottom outlet onto a 45° trough, which passes through the back of the hood and drops kibble into the rear of the bowl.
 
-The cat puts its head through the window. The antenna coil sits in a groove in the gold frame around that window. When the wrong chip is read, the servo rotates the curved lid forward and down over the bowl. Fully closed, the bowl is sealed: the fixed canopy covers 0–118°, the lid covers 114–180°, and the lid's side plates fill the side gaps. When the lid opens, it nests inside the canopy.
+The cat puts its head through the window. The antenna coil sits in a groove in the charcoal bezel (coil frame) around that window. When the wrong chip is read, the servo rotates the curved lid forward and down over the bowl. Fully closed, the bowl is sealed: the fixed canopy covers 0–118°, the lid covers 114–180°, and the lid's side plates fill the side gaps. When the lid opens, it nests inside the canopy.
 
 The servo drives the lid through a **magnetic breakaway coupling**: two 6 × 3 mm magnet pairs plus a 3 mm dowel. If a cat forces the lid, the coupling slips instead of stripping the servo or pinching the cat.
 
 ## Bill of materials (purchased)
 | Qty | Item | Used in |
 |---|---|---|
-| 39 | M3 heat-set insert, Ø4.0 hole × 6 deep (e.g. Ruthex M3×5.7) | base front 9, base rear 4, tower 4, housing 12, hood 10 (full BOM: Cat Feeder BOM sheet) |
+| 45 | M3 heat-set insert, Ø4.0 hole × 6 deep (e.g. Ruthex M3×5.7) | base front 9, base rear 4, tower 4, housing 12, hood 10, hood skin 6 (v2) (full BOM: Cat Feeder BOM sheet) |
 | 4 | M2 heat-set insert (Ø3.2 × 4) | ESP32 standoffs. USB-C board uses 2 more |
-| ~40 | M3 SHCS, 8–25 mm (lengths noted below) | all joints |
+| ~46 | M3 SHCS, 8–25 mm (lengths noted below) | all joints (v2 adds 6 × M3×12 for the hood skin) |
+| 1 | 12 mm momentary push button + 5 mm LED | feed button + status LED in the plinth rear wall (v2 holes) |
 | 1 | M5 × 20 screw + nyloc + 2 washers | left lid pivot |
 | 1 | 3 × 10 mm steel dowel | lid / coupler centring |
 | 5 | 6 × 3 mm N52 disc magnets | lid coupling (4, opposite poles facing), homing flag (1) |
@@ -79,8 +83,11 @@ The servo drives the lid through a **magnetic breakaway coupling**: two 6 × 3 m
 | 17 | flag_axle | PETG | flag on bed | 0.12 | 4 | 100 % |
 | 18 | wiper_flap | **TPU 95A** | flat | 0.2 | — | 100 % |
 | 19 | hopper | **PETG, food-safe** | **upside down** (top rim on bed) | 0.24 | 2 (=2.4 mm) | 15 % |
-| 20 | hopper_lid | PETG | top face on bed | 0.2 | 3 | 20 % |
+| 20 | hopper_lid (cap) | PETG | top face on bed (45° chamfer) | 0.2 | 3 | 20 % |
 | 21 | hall_bracket | PETG | mounting face on bed | 0.16 | 4 | 100 % |
+| 22/23 | hood_skin L/R | PETG or ASA, matte | outer side face on bed (45° bevel at the bed edge) | 0.16 | 3 | 15 % |
+| 24 | column_lower | PETG or ASA, matte | upside down (top edge on bed) | 0.2 | 3 | — (shell) |
+| 25 | column_upper | PETG or ASA, matte | upside down (top ring on bed) | 0.2 | 3 | — (shell) |
 
 Food-contact parts are the hopper, housing, rotor, chute and wiper. Use a food-safe PETG and a stainless or brass nozzle (not standard brass if lead is a concern). Hand-wash only: FDM layer lines trap oils, so swap the rotor/chute every year or so. The cat actually eats from the **stainless bowl**, not from printed plastic.
 
@@ -91,27 +98,29 @@ Food-contact parts are the hopper, housing, rotor, chute and wiper. Use a food-s
 4. **Metering:** put the rotor in housing_right, fit housing_left, and fasten 4 × M3×25 through from the left. Push the flag_axle through the left wall into the rotor D-socket. Fit the hall_bracket (2 × M3×10). Drop the TPU flap into its slot. Bolt the stepper to the right face (2 × M3×8).
 5. **Tower:** bolt the housing under the deck (4 × M3×10 from above), then fasten the tower to base_rear (4 × M3×12 from inside the bay).
 6. **Hood:** wind the coil in the coil_frame groove, press on the coil_cover, and bolt the frame to the hood_shell ledges (4 × M3×12). Put the bowl in its recess. Fit the lid (M5 pivot on the left). Seat the coupler with its magnets attracting the lid hub. Fit hood_side_right (6 × M3×12) and the servo. Screw the hood tabs to the base (4 × M3×10).
-7. **Last:** slide the chute down through the hood's rear opening until it rests under the housing outlet, then set the hopper on the deck and fit the lid.
+7. **Chute:** slide the chute down through the hood's rear opening until it rests under the housing outlet.
+8. **Skins (v2):** glue the two hood_skin halves along the centre seam (CA or 2-part epoxy), lower the skin over the hood, and fasten it with 6 × M3×12 from below into its tab inserts. Drop column_lower over the tower into the plinth groove (no screws). Set the hopper on the deck, slide column_upper down over it until its lip sits in column_lower, then fit the cap.
+9. **Cleaning access:** cap → column_upper → hopper → column_lower all lift off without tools, which exposes the chute through the tower front, as in v1.
 
 ## Verification results
 | Check | Result |
 |---|---|
-| Solid validity | All 21 parts are valid single solids, and every STL is watertight |
+| Solid validity | All 25 parts are valid single solids, and every STL is watertight |
 | Pocket volume | 7.394 mL vs 7.393 mL target (bisection on the real filleted solid) |
 | Static interference (all part pairs + keep-outs) | **0** |
 | Lid sweep (9 positions, closed → open) vs every part | **0** |
 | Rotor sweep (7 positions over 60°) vs housing, tower, hopper | **0** |
 | Rotor vs TPU wiper | 6–9 mm³ engagement at 10–20° (intended wipe, 0.8 mm) |
 | Bed fit (220 × 220 × 250) | All parts fit |
-| Overhangs > 45° | ≈0 on every part. Horizontal holes are teardrops |
-| Bridges | All ≤ 12.5 mm real span (feet pockets, 8 mm cable channels, Ø6.5 counterbores). The script reports 16.6 mm on base_front, but that is an L-shaped 8 mm channel junction measured as one region. On the hopper it reports 34 mm, which is a 1.9 mm² meshing sliver, not a real bridge |
+| Overhangs > 45° | ≈0 on every part. Horizontal holes are teardrops. column_upper reports 33 mm², which is the rounded top of the 22 mm level slot in a 2.4 mm wall |
+| Bridges | All ≤ 12.5 mm real span (feet pockets, 8 mm cable channels, Ø6.5 counterbores). The script reports 16.6 mm on base_front, but that is an L-shaped 8 mm channel junction measured as one region. On the hopper it reports 34 mm, which is a 1.9 mm² meshing sliver, not a real bridge. v2: base_rear reports 120 mm, which is the 2.9 mm-wide column groove on its bed face (real span 2.9 mm). column_upper reports 155 mm over 11 mm², which is a loft sliver |
 
 ## Deviations from the original prompt (and why)
 - **6 pockets, not 8.** With 8 pockets, a 36 mm rotor gives a 16 mm pocket mouth, which is too narrow for 12 mm kibble and causes jamming. With 6 pockets the mouth is 22 mm.
 - **Chute at 45°, not ≥50°.** 50° would add about 30 mm of tower height. Dry kibble's angle of repose is about 30–35°, so 45° on smooth PETG still slides reliably.
 - **No 608 bearing.** At this speed, PETG running in a printed PETG bushing is fine.
 - **Twist-lock hopper lid → press-fit lid** with a gasket cord and a locating lip.
-- **Stability target not met.** The 20 N push-at-top requirement fails. Estimated tip forces at the hopper top (2 L of kibble, ballast empty): **~7 N sideways, ~8 N rearward, ~13 N forward.** Filling the ballast channels with steel shot adds about 2 N. For a cat that climbs, screw the base to a board or mat, or add a wall strap. Lowering the tower would mean a shallower chute.
+- **Stability target not met.** The 20 N push-at-top requirement fails. Estimated tip forces at the hopper top (2 L of kibble, ballast empty): v1 **~7 N sideways, ~8 N rearward, ~13 N forward**; v2 **~8.6 N sideways, ~11 N rearward, ~18 N forward** (heavier, longer plinth). Filling the ballast channels with steel shot adds about 2 N. For a cat that climbs, screw the base to a board or mat, or add a wall strap. Lowering the tower would mean a shallower chute.
 
 ## Risks to watch
 - **Portion accuracy.** Kibble is irregular, so expect ±10–15 % per portion. Calibrate by weight in firmware: dispense 32 portions and weigh them.

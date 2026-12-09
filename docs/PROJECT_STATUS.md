@@ -12,10 +12,10 @@ An automatic dry-food cat feeder:
 ## Where we're at
 | Phase | Status | Notes |
 |---|---|---|
-| 1. Mechanical design | **Done (v1)** | 21 printed parts. Parametric CadQuery source in `source/feeder.py` |
-| 2. Design verification | **Done (v1)** | 0 part interferences (static, lid sweep, rotor sweep). Pocket = 7.394 mL. All parts fit a 220×220×250 bed with no supports |
-| 3. FreeCAD model | **Done** | `Cat Feeder Assembly.FCStd` (rebuild with `build_assembly.FCMacro`) |
-| 4. BOM | **Done** | "Cat Feeder BOM" Claude Sheet: 54 lines, prices still blank |
+| 1. Mechanical design | **Done (v2 exterior)** | 25 printed parts. v2 "Arch & Column" skins around the unchanged v1 mechanism. Parametric CadQuery source in `mechanical/source/feeder.py`. Review + renders in `design/` |
+| 2. Design verification | **Done (v2)** | 0 part interferences (static, lid sweep, rotor sweep). Pocket = 7.394 mL. All 25 parts fit a 220×220×250 bed with no supports |
+| 3. FreeCAD model | **Needs refresh (v1)** | `Cat Feeder Assembly.FCStd` on Nic's PC is v1. Re-export STEP from v2 and rerun `build_assembly.FCMacro` |
+| 4. BOM | **Needs update (v2)** | "Cat Feeder BOM" Claude Sheet: 54 lines, prices blank. v2 adds 4 printed skins, 6 M3 inserts + 6 M3×12, ~1 kg more filament, a 12 mm button + 5 mm LED |
 | 5. Order parts | Not started | Fill in prices and tick "Have it" in the BOM sheet |
 | 6. Print + fit check | Not started | Print rotor + housing + flap first to test portioning before the big parts |
 | 7. Electronics / wiring | **Designed (MVP)** | Wiring CF-E-001, placement CF-E-002, BOM + bring-up in `docs/electronics-build-manual.md`. Not yet built |
@@ -25,18 +25,25 @@ An automatic dry-food cat feeder:
 ## Key design numbers
 - Rotor: 6 pockets, Ø48.3 × 36 mm, **60° = one 1/32-cup portion (7.39 mL)**
 - Rotor axis at (Y 150, Z 228). Lid axis at the bowl rim (Z 70), bowl centre.
-- Hopper 2.0 L. Overall 210 W × 306 D × ~415 H mm. About 1.75 kg PETG.
+- Hopper 2.0 L. Overall **218 W × 338 D × 417.5 H mm** (v2). About 2.8 kg filament (v1 was 1.75 kg).
 - Feeding window 140 × 91 mm. Coil loop ≈150 × 101 mm.
 - Lid: rotates 68°, closes from the top-rear, downward over the front. Driven by an MG90S through a magnetic breakaway coupler.
 
 ## Open issues / decisions
-- [ ] **Tip stability:** about 7 N side push at the top tips it over (target was 20 N). Options: fill the ballast, screw the base to a board, or use a shorter/wider hopper (~340 mm tall).
+- [ ] **Tip stability:** v2 ≈8.6 N side / 11 N rear / 18 N forward push at the top (v1 ≈7 N side; target 20 N). Options: fill the ballast, screw the base to a board, or use a shorter/wider hopper (~340 mm tall).
 - [ ] **RFID coil:** the module's coil probably needs rewinding to fit the frame groove. Match the module's specified inductance.
 - [ ] **Servo stack:** `servo_standoff_top = 88` assumes a trimmed horn. Measure the real one.
 - [ ] **Lid pinch at end of stroke:** close slowly, close only after the tag has been lost for more than 1 s, and consider a soft TPU strip on the edge.
 - [ ] Portion accuracy will be ±10–15% with irregular kibble. Calibrate by weight.
+- [ ] **v2 to verify on the first print:** hood-skin centre seam (glued butt joint, consider adding internal splice tabs), servo body to skin wall clearance is 0.2 mm + a 1.2 mm thinned pocket (check with the real servo), light-bar slot needs a light pipe/LED (electronics), column lower sits in the groove by gravity only.
+- [ ] **Open-sides variant (Concept C render):** see-through hood sides need the inner hood side walls redesigned as a ring-and-spoke frame. Not in CAD.
 
 ## Change log
+- 2026-12-09: **v2 exterior ("Arch & Column", Concept A from `design/DESIGN_REVIEW.md`).** Mechanism, internal dimensions and food-path parts unchanged.
+  - Base → rounded plinth 218 × 338 (R42 corners, 45° shadow-gap chamfer), bay extended to y 232, feet moved inboard, **Ø12 feed-button + Ø5 LED holes in the rear wall** (CF-E-002), groove for the column.
+  - New parts: hood skin L/R (arch concentric with the lid pivot, encloses servo + coupler + chute, light-bar slot above the window, 6 × M3 from below), column lower (tool-free, lifts off for chute cleaning), column upper (around the unchanged hopper, food-level slot).
+  - Hopper lid → flush cap over the column with a rear finger scoop (seal, lip and desiccant cage unchanged).
+  - Coil frame/cover now charcoal (CMF only).
 - 2026-12-09: MVP electronics added: 9 V boost for the FDX-B reader, diode level shift on RFID TX, SS14 back-feed diode, PTC fuse. CAD still needs button/LED holes in the base_rear rear wall.
 - 2026-12-08: v1 design generated. Then fixed:
   - teardrop hole direction

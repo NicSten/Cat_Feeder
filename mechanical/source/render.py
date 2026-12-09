@@ -74,12 +74,13 @@ off = {"20_hopper_lid": (0, 0, 190), "19_hopper": (0, 0, 120), "13_tower": (0, 6
        "09_lid_shell_OPEN": (0, -40, 70), "10_lid_side_right_OPEN": (60, -40, 70),
        "11_servo_coupler": (130, -40, 0), "07_coil_frame": (0, -130, 0), "08_coil_cover": (0, -160, 0),
        "01_base_front": (0, -40, -70), "02_base_rear": (0, 60, -70), "03_base_rear_cover": (0, 60, -110),
-       "04_rfid_cover": (0, -40, -110)}
+       "04_rfid_cover": (0, -40, -110), "22_hood_skin_left": (-230, -60, 0), "23_hood_skin_right": (230, -60, 0),
+       "24_column_lower": (0, 230, 0), "25_column_upper": (0, 230, 150)}
 off = {k: np.array(v, float) for k, v in off.items()}
 fig = plt.figure(figsize=(11, 11), dpi=130)
 ax = fig.add_subplot(111, projection="3d")
 draw(ax, [n for n in parts if n not in lid] + [f"{n}_OPEN" for n in lid], offsets=off, elev=18, azim=-130)
-ax.set_title("Exploded view (21 printed parts)", fontsize=13)
+ax.set_title(f"Exploded view ({len(parts)} printed parts)", fontsize=13)
 fig.tight_layout(); fig.savefig(f"{OUT}/renders/04_exploded.png", bbox_inches="tight"); plt.close(fig)
 print("exploded")
 
