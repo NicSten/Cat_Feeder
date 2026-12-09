@@ -4,3 +4,11 @@ __pycache__/
 .pio/
 .vscode/
 firmware/**/secrets.h
+node_modules/
+software/.data/
+software/test-results/
+.venv/
+.cache/
+.env
+.env.*
+!.env.example

@@ -19,10 +19,14 @@ jobs:
         with:
           path: ~/.platformio
           key: pio-${{ hashFiles('firmware/feeder/platformio.ini') }}
+      - name: Firmware control and settings regression tests (host)
+        run: bash tests/host/run.sh
       - run: pip install platformio
       - name: Unit tests (host)
         run: pio test -e native
-      - name: Build without Wi-Fi secrets
+      - name: Build bench firmware (no Wi-Fi secrets)
         run: pio run -e esp32dev_nowifi
-      - name: Build with Wi-Fi (example secrets)
-        run: cp include/secrets.h.example include/secrets.h && pio run -e esp32dev
+      - name: Build every deployment phase (example secrets)
+        run: |
+          cp include/secrets.h.example include/secrets.h
+          for phase in phase1 phase2 phase3; do pio run -e "$phase"; done

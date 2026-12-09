@@ -9,7 +9,7 @@ class Rotor {
   bool home();                         // start homing
   bool dispense(int portions);         // start a move of N portions
   void stop();
-  void setPaused(bool p) { paused_ = p; }   // used to never run with the servo
+  void setPaused(bool p);              // releases coils while the servo moves
   void setStepsPerPortion(long s) { stepsPerPortion_ = s; }
   long stepsPerPortion() const { return stepsPerPortion_; }
   bool jog(long steps);                // raw move, for bring-up

@@ -26,6 +26,9 @@ bool FdxbParser::decode(const uint8_t* f, FdxbTag& tag) {
   if (x != f[27] || (uint8_t)~x != f[28]) return false;
   uint64_t id, cc;
   if (!lsdHex(f + 1, 10, id) || !lsdHex(f + 11, 4, cc)) return false;
+  // ISO 11784 fields are 38-bit national ID + 10-bit country. Reject values
+  // that would otherwise overlap when packed into the allow-list key.
+  if (id >= (1ULL << 38) || cc >= (1ULL << 10)) return false;
   tag.id = id;
   tag.country = (uint16_t)cc;
   tag.animal = f[16] == '1';

@@ -1,4 +1,6 @@
 #pragma once
+#include <stdint.h>
+// Pins and tuning. Which features are compiled in is decided by phases.h.
 // ---------------------------------------------------------------------------
 // Pin map: must match drawing CF-E-001 (electronics/drawings)
 // ---------------------------------------------------------------------------
@@ -45,6 +47,7 @@ constexpr unsigned long SERVO_DETACH_MS = 800;  // stop driving the servo after 
 constexpr const char* TZ_INFO = "CST6CDT,M3.2.0,M11.1.0";   // America/Chicago
 constexpr const char* NTP_1 = "pool.ntp.org";
 constexpr const char* NTP_2 = "time.nist.gov";
+constexpr int MAX_SCHEDULE = 8;
 constexpr int MAX_TAGS     = 8;
 
 // ---------------------------------------------------------------------------
@@ -57,5 +60,5 @@ constexpr bool RFID_IGNORE_WHILE_MOVING = true;
 constexpr const char* HOSTNAME = "catfeeder";
 
 // Front light bar (WS2812B behind the hood slot). Set LIGHTBAR_PIXELS to 0 if not fitted.
-constexpr int     LIGHTBAR_PIXELS     = 2;
+#define LIGHTBAR_PIXELS 2                       // a macro so phases.h can test it with #if
 constexpr uint8_t LIGHTBAR_BRIGHTNESS = 40;     // of 255; keep it gentle for cats at night

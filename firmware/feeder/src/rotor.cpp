@@ -21,6 +21,11 @@ void Rotor::stepOnce(int dir) {
 
 void Rotor::coilsOff() { for (int p : pins_) digitalWrite(p, LOW); }   // 28BYJ holds by gearbox friction
 
+void Rotor::setPaused(bool paused) {
+  if (paused && !paused_) coilsOff();  // Pausing steps alone leaves motor current on.
+  paused_ = paused;
+}
+
 bool Rotor::home() {
   if (busy()) return false;
   state_ = HOMING; homeTravel_ = 0; homed_ = false; fault_ = "";
