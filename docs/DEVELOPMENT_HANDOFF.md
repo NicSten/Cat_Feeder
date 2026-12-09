@@ -65,9 +65,12 @@ See `software/README.md` for binding, HTTPS, VAPID configuration and operation.
   schedule/cat settings, browser app, simulator and notification retry outbox.
 - Later phases remain locked in code and documented separately.
 
-The upstream LAN firmware web page and RFID motor-noise guard are retained when
-reconciling firmware work. The LAN page is a separate local control surface, not
-an authenticated Internet-facing service. Never port-forward it publicly.
+This work is published separately on `codex/phase-1-mvp`, based on commit
+`12a3eaa`. Newer work on `main`, including the LAN firmware web page and RFID
+motor-noise guard, has not been merged into this branch. The attempted local
+merge was cancelled at the owner's request. Reconcile overlapping firmware
+changes in a future review before merging; do not replace `main` with this
+branch or force-push it. Nothing in this branch authorizes a merge to `main`.
 
 ## What is not finished
 
