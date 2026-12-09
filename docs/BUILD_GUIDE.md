@@ -24,7 +24,7 @@ This is the one guide to follow from an empty desk to a feeder your cat eats fro
 - 3D printer with at least a 220 × 220 × 250 mm build volume, a hardened or stainless nozzle for food-safe PETG, and TPU capability (only for one 1 g part).
 - Soldering iron, plus a heat-set insert tip (M3 and M2) or a spare conical tip.
 - Multimeter. A bench power supply with current limit (5.0 V, up to 2.5 A) is strongly recommended for bring-up.
-- Hex keys 2.5 mm (M3) and 1.5 mm (M2), a 8 mm spanner for the M5 nyloc, flush cutters, wire strippers, crimper if you use Dupont or JST-XH.
+- Hex keys 2.5 mm (M3) and 1.5 mm (M2), an 8 mm spanner for the M5 nyloc, flush cutters, wire strippers, crimper if you use Dupont or JST-XH.
 - Computer with VS Code + PlatformIO, and a micro-USB data cable for the ESP32.
 - 5-minute epoxy or CA glue, heat-shrink, cable ties, double-sided foam tape, masking tape.
 
