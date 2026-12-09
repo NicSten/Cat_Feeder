@@ -12,6 +12,7 @@
 #include "lid.h"
 #include "fdxb.h"
 #include "policy.h"
+#include <Adafruit_NeoPixel.h>
 
 #if !defined(FEEDER_NO_WIFI)
 #  if __has_include("secrets.h")
@@ -29,6 +30,7 @@ Rotor rotor;
 Lid lid;
 FdxbParser rfidParser;
 Preferences prefs;
+Adafruit_NeoPixel lightbar(LIGHTBAR_PIXELS, PIN_LIGHTBAR, NEO_GRB + NEO_KHZ800);
 HardwareSerial RfidSerial(2);
 
 Schedule sched;
@@ -143,6 +145,22 @@ void serviceLed() {
 #endif
   else on = (t % 3000) < 60;                                        // heartbeat = OK
   digitalWrite(PIN_LED, on);
+}
+
+// Front light bar: red = lid closed for a foreign chip, green = allowed chip just read,
+// blue = dispensing, amber blink = fault, off otherwise.
+void serviceLightbar() {
+  if (LIGHTBAR_PIXELS == 0) return;
+  static uint32_t last = 0xFFFFFFFF;
+  uint32_t t = millis(), c = 0;
+  if (rotor.state() == Rotor::FAULT) c = (t / 400) % 2 ? lightbar.Color(255, 120, 0) : 0;
+  else if (lid.isClosed() && lid.mode == Lid::AUTO) c = lightbar.Color(255, 0, 0);
+  else if (rotor.busy()) c = lightbar.Color(0, 60, 255);
+  else if (lastAllowedMs && t - lastAllowedMs < 2000) c = lightbar.Color(0, 255, 40);
+  if (c == last) return;
+  last = c;
+  lightbar.fill(c);
+  lightbar.show();
 }
 
 // ------------------------------------------------------------------ console
@@ -289,6 +307,7 @@ void setup() {
   Serial.println("\n== Cat Feeder MVP ==  type 'help'");
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   pinMode(PIN_LED, OUTPUT);
+  lightbar.begin(); lightbar.setBrightness(LIGHTBAR_BRIGHTNESS); lightbar.clear(); lightbar.show();
   prefs.begin("feeder", false);
   rotor.begin(PIN_STEP_IN1, PIN_STEP_IN2, PIN_STEP_IN3, PIN_STEP_IN4, PIN_HALL);
   loadAll();
@@ -316,6 +335,7 @@ void loop() {
   serviceSchedule();
   serviceFeedQueue();
   serviceLed();
+  serviceLightbar();
 #if !defined(FEEDER_NO_WIFI)
   web.handleClient();
 #endif
