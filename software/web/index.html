@@ -50,8 +50,15 @@
               <h2>Daily meals</h2><p>Up to eight meals, 1–16 portions each. Remove all meals to disable scheduled feeding.</p>
               <div id="meal-rows"></div><button id="add-meal" class="secondary" type="button">Add meal</button>
               <h2>Cat access</h2><label for="access-policy">Who may use the bowl?</label><select id="access-policy"><option value="allow_all">All cats</option><option value="allow_list">Only listed cats</option></select>
+              <section class="scan-card" aria-label="Scan cat setup">
+                <h2>Add your cat</h2><p>Tap Scan cat, then let one cat put its head into the feeder opening. Keep other cats away until the chip is detected. Feeding pauses until you save or cancel the scan.</p>
+                <button id="scan-cat" type="button">Scan cat</button>
+                <p id="scan-status" role="status" aria-live="polite">The feeder's RFID reader detects the chip; your phone does not scan it.</p>
+                <div id="scan-naming" hidden><p id="scan-chip"></p><label for="scan-name">Name this cat</label><input id="scan-name" maxlength="40" autocomplete="off"><p>Saving adds this cat to the allowed list and enables listed-cats-only access.</p><button id="save-scanned-cat" type="button">Save cat</button></div>
+                <button id="cancel-scan" type="button" class="secondary" hidden>Cancel scan</button>
+              </section>
               <p>Choose “Only listed cats” to restrict access. Chip numbers must be the full 15-digit ISO number; add at least one cat. Saving “All cats” clears the restriction list.</p>
-              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat</button>
+              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat manually</button>
               <p id="settings-scope">Changes replace the feeder's schedule and cat list together.</p>
               <div class="settings-actions"><button id="save-settings" type="submit">Save settings</button><button id="reload-settings" class="secondary" type="button">Reload settings</button></div>
             </fieldset></form>

@@ -1,4 +1,8 @@
 import { fail } from './errors.js';
+export function validChip(chip) {
+  return typeof chip === 'string' && /^\d{15}$/.test(chip) && Number(chip.slice(0, 3)) > 0 &&
+    BigInt(chip.slice(3)) > 0n && BigInt(chip.slice(3)) < (1n << 38n);
+}
 export function validateSettings(settings) {
   if (!settings || typeof settings !== 'object' || Array.isArray(settings)) fail(400, 'Settings are required');
   if (Object.keys(settings).some(k => !['timeZone', 'schedule', 'accessPolicy', 'cats'].includes(k))) fail(400, 'Unsupported setting');
@@ -16,8 +20,7 @@ export function validateSettings(settings) {
   const chips = new Set();
   const cats = settings.cats.map(cat => {
     if (!cat || typeof cat.name !== 'string' || !cat.name.trim() || cat.name.length > 40 ||
-        typeof cat.chip !== 'string' || !/^\d{15}$/.test(cat.chip) || Number(cat.chip.slice(0, 3)) === 0 ||
-        BigInt(cat.chip.slice(3)) < 1n || BigInt(cat.chip.slice(3)) >= (1n << 38n)) fail(400, 'Each cat needs a name and a valid 15-digit ISO microchip number');
+        !validChip(cat.chip)) fail(400, 'Each cat needs a name and a valid 15-digit ISO microchip number');
     if (chips.has(cat.chip)) fail(400, 'Microchip numbers must be unique');
     chips.add(cat.chip); return { name: cat.name.trim(), chip: cat.chip };
   });

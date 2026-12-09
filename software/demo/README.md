@@ -43,3 +43,16 @@ permits only the embedded script/style hashes. Tests check it at desktop and
 mobile sizes and verify it keeps working after its network is disconnected.
 `npm test` checks that the committed file matches its source; rebuild after UI
 changes. This demo is a browser app, not an installed iOS/Android app.
+
+## Scan and name a cat
+
+Open **Schedule & cat access → Scan cat**. In the demo, a fictional chip appears
+after about two seconds. Enter the cat's name and choose **Save cat**. This adds
+the named cat to the listed-cats-only settings; it does not grant access merely
+because a chip was detected. Cancel leaves the cat list unchanged. Scanning the
+same sample cat again shows that it is already listed.
+
+On real hardware the feeder's RFID reader performs the scan, not your phone.
+Let one cat put its head at the feeder opening. The physical reader/app link
+still needs the ESP32 cloud adapter and bench checks. This demo cannot scan a
+real animal or a photo of its chip paperwork.

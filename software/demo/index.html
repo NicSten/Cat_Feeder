@@ -4,9 +4,10 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#214c3b"><meta name="description" content="Cat Feeder controls and feeding history">
   <title>Cat Feeder · Interactive Demo</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2232%22%20fill%3D%22%23214c3b%22%2F%3E%3Cpath%20d%3D%22M30%2069V31l23%2016h22l23-16v38c0%2029-68%2029-68%200Z%22%20fill%3D%22%23f0f3eb%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%23214c3b%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%23214c3b%22%2F%3E%3Cpath%20d%3D%22m58%2080%206%206%206-6%22%20stroke%3D%22%23214c3b%22%20fill%3D%22none%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E%0A">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VqDRrDF5A2kwwf4zBDLcn4lX1MzXaUko8vpdSACvKW8='; style-src 'sha256-HupZBRwAhw3owYCYrnhdM+KdIZZcMKz9X9JNtaOHS98='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#22392f;background:#f6f7f2;font-synthesis:none;--green:#214c3b;--muted:#718077;--line:#e3e8df;--surface:#fff}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer;background:var(--green);color:white;border:1px solid var(--green);padding:13px 20px;border-radius:9px;font-weight:600}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c8a35e;outline-offset:3px}button.quiet{border:0;color:var(--muted);background:transparent;padding:8px}button.secondary{background:white;color:var(--green);border-color:#cad5ca}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}aside{padding:38px 24px;background:#f0f3eb;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.7px}.brand-icon{background:var(--green);color:white;width:32px;height:32px;border-radius:11px;display:grid;place-items:center}.nav-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;color:var(--muted)}.nav-label{margin:65px 10px 18px}nav{display:grid;gap:8px}nav button{background:transparent;border:0;color:#597063;text-align:left;font-size:14px;padding:14px;border-radius:8px;overflow-wrap:anywhere}nav button.selected{background:white;box-shadow:0 2px 8px #20302a06;color:var(--green)}.aside-bottom{margin-top:auto;padding:40px 7px 5px;font-size:12px;line-height:1.7}.aside-bottom p{color:var(--muted);font-size:11px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#85a27d;margin-right:5px}main{padding:32px clamp(20px,4vw,72px) 22px;max-width:1500px;width:100%}header{display:flex;align-items:center;justify-content:space-between;min-height:35px;border-bottom:1px solid var(--line);padding-bottom:22px}.heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:43px 0 28px}h1{font-size:clamp(29px,3vw,41px);font-weight:560;letter-spacing:-1.8px;margin:9px 0}h2{font-size:21px;font-weight:550;letter-spacing:-.6px;margin:9px 0 15px}p{color:#718077;font-size:13px;line-height:1.7;margin:8px 0 14px}.heading p{margin:0}.badge{background:#e6eee3;color:#365c3d;padding:8px 13px;font-size:11px;border-radius:20px;white-space:nowrap}.badge.offline{background:#eee9df;color:#8d663a}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:20px 0}.metric{font-size:26px;letter-spacing:-.9px;margin-top:18px;text-transform:capitalize}.muted{font-size:11px;color:var(--muted)}.metrics p{margin:8px 0 0}.workspace{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin-top:24px}.feed-card{background:#f1f5ec}.feed-card p{max-width:340px}label{display:block;font-size:12px;font-weight:600;margin:16px 0 9px}input{border:1px solid #ccd6ca;border-radius:8px;padding:12px;background:white;max-width:100%;min-width:0;width:100%;color:inherit}.portion-control{display:flex;max-width:210px}.portion-control input{border-radius:0;text-align:center;appearance:textfield;font-size:22px;padding:8px;width:100px;border-left:0;border-right:0}.portion-control input::-webkit-inner-spin-button{appearance:none}.stepper{background:white;color:var(--green);border-color:#ccd6ca;font-size:22px;padding:5px 15px;border-radius:8px 0 0 8px}.stepper:last-child{border-radius:0 8px 8px 0}#volume{margin:10px 0 22px}#feed-button{min-width:210px;display:flex;justify-content:space-between;gap:25px}#feed-hint{font-size:10px;margin:16px 0 0}.timeline{display:flex;justify-content:space-between;margin:35px 0;padding:15px 0;border-top:2px solid #dce5d5;font-size:10px;color:var(--muted);gap:10px}.note{padding:17px;border-radius:8px;background:#f6f7f2;font-size:11px;color:var(--muted);line-height:1.7}.history-card{margin-top:24px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-title h2{margin-bottom:6px}ol{list-style:none;margin:16px 0 0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #edf0e9;padding:15px 0;font-size:12px}li time{color:var(--muted);font-size:10px;white-space:nowrap}li small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.notifications{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}.notifications h2{font-size:17px;margin:8px 0}.notifications p{font-size:11px;margin:0}.notifications button{white-space:nowrap;font-size:12px}.simulation{padding:12px 17px;border:1px solid #d9cda3;background:#faf6e8;border-radius:8px;color:#7d6b38;font-size:11px;line-height:1.5}.alert{padding:16px;background:#faeae7;border-radius:8px;color:#9d403a;font-size:13px}.login{max-width:560px;margin:70px auto}.login h1{font-size:34px}.login button{margin-top:18px;width:100%}#message{font-size:13px;color:#9d403a;line-height:1.6;padding:12px 0;min-height:44px}footer{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#879084;margin:20px 0}footer span{text-align:right}#reconcile{margin:16px 0}#resolve{margin:14px 0}[hidden]{display:none!important}@media(max-width:900px){.shell{grid-template-columns:190px minmax(0,1fr)}aside{padding:32px 17px}.brand{font-size:18px}.workspace{grid-template-columns:1fr}.metrics{gap:10px}.metrics .card{padding:18px}.metric{font-size:21px}.notifications{align-items:flex-start;flex-direction:column}}@media(max-width:600px){.shell{display:block}aside{padding:20px;border-right:0;border-bottom:1px solid var(--line)}.nav-label,.aside-bottom{display:none}nav{display:flex;overflow-x:auto;margin-top:14px}nav button{white-space:nowrap;padding:10px;font-size:12px}main{padding:20px}header .eyebrow{font-size:8px}.heading{margin:27px 0 20px;align-items:flex-start}.heading h1{font-size:30px}.heading p{font-size:11px}.badge{font-size:9px;padding:7px 10px}.metrics{grid-template-columns:1fr 1fr 1fr;gap:7px}.metrics .card{padding:15px 10px}.metrics .eyebrow{font-size:8px;letter-spacing:1px}.metric{font-size:18px}.metrics p{font-size:9px}.card{padding:21px}li{gap:12px}li time{font-size:9px}.login{margin:35px auto}.login h1{font-size:30px}footer{font-size:9px}.section-title>.muted{font-size:9px}}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dbvUPQWgpnNAWnWF+AfLIYZ57KJDkbp7p0RYRD5NahA='; style-src 'sha256-pUPkk4gxbbtFvmzY54ZF6CsgqAFFWM4xMfUCbbB6rCo='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#22392f;background:#f6f7f2;font-synthesis:none;--green:#214c3b;--muted:#718077;--line:#e3e8df;--surface:#fff}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer;background:var(--green);color:white;border:1px solid var(--green);padding:13px 20px;border-radius:9px;font-weight:600}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c8a35e;outline-offset:3px}button.quiet{border:0;color:var(--muted);background:transparent;padding:8px}button.secondary{background:white;color:var(--green);border-color:#cad5ca}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}aside{padding:38px 24px;background:#f0f3eb;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.7px}.brand-icon{background:var(--green);color:white;width:32px;height:32px;border-radius:11px;display:grid;place-items:center}.nav-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;color:var(--muted)}.nav-label{margin:65px 10px 18px}nav{display:grid;gap:8px}nav button{background:transparent;border:0;color:#597063;text-align:left;font-size:14px;padding:14px;border-radius:8px;overflow-wrap:anywhere}nav button.selected{background:white;box-shadow:0 2px 8px #20302a06;color:var(--green)}.aside-bottom{margin-top:auto;padding:40px 7px 5px;font-size:12px;line-height:1.7}.aside-bottom p{color:var(--muted);font-size:11px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#85a27d;margin-right:5px}main{padding:32px clamp(20px,4vw,72px) 22px;max-width:1500px;width:100%}header{display:flex;align-items:center;justify-content:space-between;min-height:35px;border-bottom:1px solid var(--line);padding-bottom:22px}.heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:43px 0 28px}h1{font-size:clamp(29px,3vw,41px);font-weight:560;letter-spacing:-1.8px;margin:9px 0}h2{font-size:21px;font-weight:550;letter-spacing:-.6px;margin:9px 0 15px}p{color:#718077;font-size:13px;line-height:1.7;margin:8px 0 14px}.heading p{margin:0}.badge{background:#e6eee3;color:#365c3d;padding:8px 13px;font-size:11px;border-radius:20px;white-space:nowrap}.badge.offline{background:#eee9df;color:#8d663a}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:20px 0}.metric{font-size:26px;letter-spacing:-.9px;margin-top:18px;text-transform:capitalize}.muted{font-size:11px;color:var(--muted)}.metrics p{margin:8px 0 0}.workspace{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin-top:24px}.feed-card{background:#f1f5ec}.feed-card p{max-width:340px}label{display:block;font-size:12px;font-weight:600;margin:16px 0 9px}input{border:1px solid #ccd6ca;border-radius:8px;padding:12px;background:white;max-width:100%;min-width:0;width:100%;color:inherit}.portion-control{display:flex;max-width:210px}.portion-control input{border-radius:0;text-align:center;appearance:textfield;font-size:22px;padding:8px;width:100px;border-left:0;border-right:0}.portion-control input::-webkit-inner-spin-button{appearance:none}.stepper{background:white;color:var(--green);border-color:#ccd6ca;font-size:22px;padding:5px 15px;border-radius:8px 0 0 8px}.stepper:last-child{border-radius:0 8px 8px 0}#volume{margin:10px 0 22px}#feed-button{min-width:210px;display:flex;justify-content:space-between;gap:25px}#feed-hint{font-size:10px;margin:16px 0 0}.timeline{display:flex;justify-content:space-between;margin:35px 0;padding:15px 0;border-top:2px solid #dce5d5;font-size:10px;color:var(--muted);gap:10px}.note{padding:17px;border-radius:8px;background:#f6f7f2;font-size:11px;color:var(--muted);line-height:1.7}.history-card{margin-top:24px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-title h2{margin-bottom:6px}ol{list-style:none;margin:16px 0 0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #edf0e9;padding:15px 0;font-size:12px}li time{color:var(--muted);font-size:10px;white-space:nowrap}li small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.notifications{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}.notifications h2{font-size:17px;margin:8px 0}.notifications p{font-size:11px;margin:0}.notifications button{white-space:nowrap;font-size:12px}.simulation{padding:12px 17px;border:1px solid #d9cda3;background:#faf6e8;border-radius:8px;color:#7d6b38;font-size:11px;line-height:1.5}.alert{padding:16px;background:#faeae7;border-radius:8px;color:#9d403a;font-size:13px}.login{max-width:560px;margin:70px auto}.login h1{font-size:34px}.login button{margin-top:18px;width:100%}#message{font-size:13px;color:#9d403a;line-height:1.6;padding:12px 0;min-height:44px}footer{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#879084;margin:20px 0}footer span{text-align:right}#reconcile{margin:16px 0}#resolve{margin:14px 0}[hidden]{display:none!important}@media(max-width:900px){.shell{grid-template-columns:190px minmax(0,1fr)}aside{padding:32px 17px}.brand{font-size:18px}.workspace{grid-template-columns:1fr}.metrics{gap:10px}.metrics .card{padding:18px}.metric{font-size:21px}.notifications{align-items:flex-start;flex-direction:column}}@media(max-width:600px){.shell{display:block}aside{padding:20px;border-right:0;border-bottom:1px solid var(--line)}.nav-label,.aside-bottom{display:none}nav{display:flex;overflow-x:auto;margin-top:14px}nav button{white-space:nowrap;padding:10px;font-size:12px}main{padding:20px}header .eyebrow{font-size:8px}.heading{margin:27px 0 20px;align-items:flex-start}.heading h1{font-size:30px}.heading p{font-size:11px}.badge{font-size:9px;padding:7px 10px}.metrics{grid-template-columns:1fr 1fr 1fr;gap:7px}.metrics .card{padding:15px 10px}.metrics .eyebrow{font-size:8px;letter-spacing:1px}.metric{font-size:18px}.metrics p{font-size:9px}.card{padding:21px}li{gap:12px}li time{font-size:9px}.login{margin:35px auto}.login h1{font-size:30px}footer{font-size:9px}.section-title>.muted{font-size:9px}}
 .settings-card{margin-top:24px}.settings-card summary{cursor:pointer;font-weight:600;font-size:15px}.settings-card summary span{display:inline-block;margin-left:15px;font-size:11px;color:var(--muted);font-weight:400}.settings-card fieldset{border:0;padding:0;margin:0;min-width:0}.settings-card h2{margin-top:26px;font-size:18px}.settings-card select{font:inherit;max-width:100%;border:1px solid #ccd6ca;border-radius:8px;padding:12px;color:inherit;background:white}.settings-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:10px 0 16px}.settings-row label{font-size:11px}.settings-row button{padding:11px;font-size:11px}.settings-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.settings-card>p{margin-top:18px}.settings-card form>fieldset>input{max-width:320px}@media(max-width:600px){.settings-row{grid-template-columns:1fr 1fr}.settings-row button{grid-column:1/-1;justify-self:start}.settings-card summary span{display:block;margin:10px 0 0}}
 .simulation select{font:inherit;padding:8px 12px;border:1px solid #d9cda3;border-radius:8px;background:white;color:inherit;margin-top:4px}
+.scan-card{margin:20px 0;padding:20px;border:1px solid #d7e2cd;background:#f4f7ef;border-radius:10px}.scan-card h2{margin-top:0}.scan-card button{margin:8px 8px 0 0}.scan-card input{max-width:320px}.scan-card p{font-size:12px}
 </style>
 </head>
 <body>
@@ -53,8 +54,15 @@
               <h2>Daily meals</h2><p>Up to eight meals, 1–16 portions each. Remove all meals to disable scheduled feeding.</p>
               <div id="meal-rows"></div><button id="add-meal" class="secondary" type="button">Add meal</button>
               <h2>Cat access</h2><label for="access-policy">Who may use the bowl?</label><select id="access-policy"><option value="allow_all">All cats</option><option value="allow_list">Only listed cats</option></select>
+              <section class="scan-card" aria-label="Scan cat setup">
+                <h2>Add your cat</h2><p>Tap Scan cat, then let one cat put its head into the feeder opening. Keep other cats away until the chip is detected. Feeding pauses until you save or cancel the scan.</p>
+                <button id="scan-cat" type="button">Scan cat</button>
+                <p id="scan-status" role="status" aria-live="polite">The feeder's RFID reader detects the chip; your phone does not scan it.</p>
+                <div id="scan-naming" hidden><p id="scan-chip"></p><label for="scan-name">Name this cat</label><input id="scan-name" maxlength="40" autocomplete="off"><p>Saving adds this cat to the allowed list and enables listed-cats-only access.</p><button id="save-scanned-cat" type="button">Save cat</button></div>
+                <button id="cancel-scan" type="button" class="secondary" hidden>Cancel scan</button>
+              </section>
               <p>Choose “Only listed cats” to restrict access. Chip numbers must be the full 15-digit ISO number; add at least one cat. Saving “All cats” clears the restriction list.</p>
-              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat</button>
+              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat manually</button>
               <p id="settings-scope">Changes replace the feeder's schedule and cat list together.</p>
               <div class="settings-actions"><button id="save-settings" type="submit">Save settings</button><button id="reload-settings" class="secondary" type="button">Reload settings</button></div>
             </fieldset></form>
@@ -73,6 +81,10 @@ class ApiError extends Error {
 }
 const fail = (status, message) => { throw new ApiError(status, message); };
 
+function validChip(chip) {
+  return typeof chip === 'string' && /^\d{15}$/.test(chip) && Number(chip.slice(0, 3)) > 0 &&
+    BigInt(chip.slice(3)) > 0n && BigInt(chip.slice(3)) < (1n << 38n);
+}
 function validateSettings(settings) {
   if (!settings || typeof settings !== 'object' || Array.isArray(settings)) fail(400, 'Settings are required');
   if (Object.keys(settings).some(k => !['timeZone', 'schedule', 'accessPolicy', 'cats'].includes(k))) fail(400, 'Unsupported setting');
@@ -90,8 +102,7 @@ function validateSettings(settings) {
   const chips = new Set();
   const cats = settings.cats.map(cat => {
     if (!cat || typeof cat.name !== 'string' || !cat.name.trim() || cat.name.length > 40 ||
-        typeof cat.chip !== 'string' || !/^\d{15}$/.test(cat.chip) || Number(cat.chip.slice(0, 3)) === 0 ||
-        BigInt(cat.chip.slice(3)) < 1n || BigInt(cat.chip.slice(3)) >= (1n << 38n)) fail(400, 'Each cat needs a name and a valid 15-digit ISO microchip number');
+        !validChip(cat.chip)) fail(400, 'Each cat needs a name and a valid 15-digit ISO microchip number');
     if (chips.has(cat.chip)) fail(400, 'Microchip numbers must be unique');
     chips.add(cat.chip); return { name: cat.name.trim(), chip: cat.chip };
   });
@@ -134,12 +145,17 @@ function createDemo() {
   let reported = { timeZone: 'America/Chicago', schedule: [{ time: '07:00', portions: 4 }, { time: '18:00', portions: 4 }],
     accessPolicy: 'allow_list', cats: [{ name: 'Miso', chip: '985141000123456' }] };
   let desired = null;
+  let scan = null;
   const commands = [], events = [];
   const copy = value => JSON.parse(JSON.stringify(value));
   function event(type, commandId, payload = {}) {
     events.unshift({ id: crypto.randomUUID(), device_id: id, type, command_id: commandId, payload, created_at: Date.now() });
   }
   function update() {
+    if (scan && ['waiting', 'detected'].includes(scan.state) && scan.expires_at <= Date.now()) scan.state = 'expired';
+    if (scan?.state === 'waiting' && condition === 'online' && Date.now() - scan.created_at >= 2000) {
+      scan.state = 'detected'; scan.chip = '985141000654321'; scan.expires_at = Date.now() + 600_000;
+    }
     for (const c of commands) {
       if (c.state === 'queued' && c.expires_at <= Date.now()) { c.state = 'expired'; event('feed.expired', c.id); }
       if (c.state === 'queued' && condition === 'online' && Date.now() - c.created_at >= 800) {
@@ -170,7 +186,28 @@ function createDemo() {
       if (path === '/devices' && method === 'GET') return { devices: [{ id, name: 'Kitchen feeder', simulated: true,
         online: condition !== 'offline', lastSeen: Date.now() - (condition === 'offline' ? 90_001 : 0), status: {
           rotor: condition === 'fault' ? 'fault' : commands.some(c => c.state === 'accepted') ? 'moving' : 'idle',
-          lid: 'open', fault: condition === 'fault' ? 'Simulated rotor fault. Restore online to continue the demo.' : null } }] };
+          lid: 'open', fault: condition === 'fault' ? 'Simulated rotor fault. Restore online to continue the demo.' : null, capabilities: { rfidScan: true } } }] };
+      if (path === `/devices/${id}/scans`) {
+        if (method === 'GET') return copy({ scan });
+        if (method === 'POST') {
+          if (scan && ['waiting', 'detected'].includes(scan.state)) return copy(scan);
+          if (condition !== 'online' || commands.some(c => ['queued', 'accepted', 'uncertain'].includes(c.state))) fail(409, 'Wait until the demo feeder is online and idle.');
+          if ((desired || reported).cats.length >= 8) fail(409, 'The feeder already has eight cats');
+          scan = { id: crypto.randomUUID(), state: 'waiting', chip: null, created_at: Date.now(), expires_at: Date.now() + 60_000 };
+          return copy(scan);
+        }
+      }
+      if (scan && path === `/devices/${id}/scans/${scan.id}` && method === 'DELETE') {
+        if (scan.state === 'saved') fail(409, 'This cat is already saved');
+        scan.state = 'cancelled'; return copy(scan);
+      }
+      if (scan && path === `/devices/${id}/scans/${scan.id}/enroll` && method === 'POST') {
+        if (scan.state !== 'detected') fail(409, 'Scan a cat before saving its name');
+        if (data.baseRevision !== desiredRevision) fail(409, 'Settings changed; reload before saving.');
+        const validated = validateSettings({ ...data.settings, accessPolicy: 'allow_list', cats: [...data.settings.cats, { name: data.name, chip: scan.chip }] });
+        desired = validated; desiredRevision++; applyAt = Date.now() + 1000; scan.state = 'saved';
+        event('settings.requested', null); return { scan: copy(scan), configuration: configuration() };
+      }
       if (path === `/devices/${id}/history` && method === 'GET') return copy({ commands, events });
       if (path === `/devices/${id}/configuration`) {
         if (method === 'GET') return configuration();
@@ -186,6 +223,7 @@ function createDemo() {
         const prior = commands.find(c => c.id === data.id);
         if (prior) { if (prior.portions !== data.portions) fail(409, 'Command ID conflict'); return copy(prior); }
         if (condition !== 'online') fail(409, 'Restore the demo feeder online before requesting a feed.');
+        if (scan && ['waiting', 'detected'].includes(scan.state)) fail(409, 'Finish or cancel the cat scan first');
         if (!Number.isInteger(data.portions) || data.portions < 1 || data.portions > 16) fail(400, 'Choose 1–16 portions.');
         if (commands.some(c => ['queued', 'accepted', 'uncertain'].includes(c.state))) fail(409, 'A feed is pending.');
         const c = { id: data.id, portions: data.portions, state: 'queued', created_at: Date.now(), expires_at: Date.now() + 120_000, accepted_at: null };
@@ -212,6 +250,7 @@ let selected = null, current = null, latest = null, connected = false, loading =
 let requestId = null, feedbackCommandId = null;
 let settingsSnapshot = null, settingsDevice = null, settingsDirty = false, settingsSaving = false;
 let settingsFeedbackRevision = null;
+let scanSession = null, scanBusy = false, renderedScanId = null;
 const labels = { 'feed.requested': 'Feed requested', 'feed.accepted': 'Feeder accepted request', 'feed.completed': 'Motor cycle completed', 'feed.failed': 'Feed failed', 'feed.expired': 'Request expired', 'feed.uncertain': 'Feed outcome uncertain', 'feed.reconciled': 'Feeder checked', 'device.fault': 'Device fault', 'device.offline': 'Feeder went offline' };
 const message = text => { $('message').textContent = text; };
 Object.assign(labels, { 'settings.requested': 'Settings saved', 'settings.applied': 'Device acknowledged settings' });
@@ -224,7 +263,7 @@ async function api(path, data, method = data === undefined ? 'GET' : 'POST') {
   return result;
 }
 function locked() {
-  return !connected || !current?.online || Boolean(current?.status.fault) || submitting || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
+  return !connected || !current?.online || Boolean(current?.status.fault) || submitting || scanBusy || ['waiting', 'detected'].includes(scanSession?.state) || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
 }
 function updateButton() { $('feed-button').disabled = locked(); }
 function showLogin() {
@@ -259,7 +298,7 @@ async function refresh() {
       const button = document.createElement('button'); button.textContent = d.name;
       button.className = d.id === selected ? 'selected' : '';
       button.onclick = () => {
-        if ((settingsDirty || settingsSaving) && selected !== d.id) { message('Save or reload your settings before switching feeders.'); return; }
+        if ((settingsDirty || settingsSaving || scanBusy || ['waiting', 'detected'].includes(scanSession?.state)) && selected !== d.id) { message('Save or cancel your setup before switching feeders.'); return; }
         selected = d.id; requestId = null; refresh();
       };
       $('devices').append(button);
@@ -271,7 +310,7 @@ async function refresh() {
     $('connection').className = `badge ${current?.online ? '' : 'offline'}`;
     if (!current) return;
     const id = current.id;
-    const [history, configuration] = await Promise.all([api(`/devices/${id}/history`), api(`/devices/${id}/configuration`)]);
+    const [history, configuration, scans] = await Promise.all([api(`/devices/${id}/history`), api(`/devices/${id}/configuration`), api(`/devices/${id}/scans`)]);
     if (selected !== id || !owner) return;
     $('subtitle').textContent = current.simulated ? 'A safe place to test your feeding routine.' : 'A little more peace of mind, wherever you are.';
     $('simulation').hidden = !current.simulated;
@@ -290,6 +329,7 @@ async function refresh() {
     $('reconcile').hidden = latest?.state !== 'uncertain';
     renderHistory(history.events);
     renderSettings(configuration, id);
+    if (!scanBusy) renderScan(scans.scan);
   } catch (error) {
     connected = false;
     if (error.status === 401) { owner = ''; sessionStorage.removeItem('owner'); showLogin(); }
@@ -300,7 +340,7 @@ async function refresh() {
 $('login-form').onsubmit = async event => { event.preventDefault(); owner = $('owner-token').value.trim(); $('owner-token').value = ''; sessionStorage.setItem('owner', owner); message(''); await refresh(); await pushState(); };
 $('logout').onclick = () => {
   if (demo) { location.reload(); return; }
-  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; sessionStorage.removeItem('owner'); showLogin(); message('');
+  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; scanSession = null; renderedScanId = null; sessionStorage.removeItem('owner'); showLogin(); message('');
 };
 $('less').onclick = () => { $('portions').value = Math.max(1, Number($('portions').value) - 1); volume(); };
 $('more').onclick = () => { $('portions').value = Math.min(16, Number($('portions').value) + 1); volume(); };
@@ -372,7 +412,58 @@ function renderSettings(data, id) {
   for (const cat of known.cats) addSettingsRow('cat', cat);
   updateSettingsControls();
 }
-$('settings-form').oninput = markSettingsDirty;
+function readSettingsDraft() {
+  const collect = parent => [...$(parent).children].map(row => Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key, input.dataset.key === 'portions' ? Number(input.value) : input.value.trim()])));
+  return { timeZone: $('time-zone').value.trim(), schedule: collect('meal-rows'), accessPolicy: $('access-policy').value,
+    cats: $('access-policy').value === 'allow_all' ? [] : collect('cat-rows') };
+}
+function renderScan(scan = scanSession) {
+  scanSession = scan;
+  const active = ['waiting', 'detected'].includes(scan?.state);
+  const cats = readSettingsDraft().cats;
+  const existing = scan?.chip && cats.find(cat => cat.chip === scan.chip);
+  const supported = current?.status.capabilities?.rfidScan === true;
+  $('scan-cat').disabled = scanBusy || active || !supported || !connected || !current?.online || Boolean(current?.status.fault) || current?.status.rotor !== 'idle' || cats.length >= 8 || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
+  $('save-settings').disabled = active || scanBusy;
+  $('cancel-scan').hidden = !active; $('cancel-scan').disabled = scanBusy;
+  $('scan-naming').hidden = scan?.state !== 'detected' || Boolean(existing);
+  $('save-scanned-cat').disabled = scanBusy;
+  if (renderedScanId !== scan?.id) { $('scan-name').value = ''; renderedScanId = scan?.id || null; }
+  const states = { waiting: 'Scanning… let one cat put its head in the feeder opening. Waiting up to 60 seconds.',
+    detected: existing ? `This chip is already listed as ${existing.name}. Cancel to scan another cat.` : 'Chip detected. You can let the cat move away, then enter its name.',
+    cancelled: 'Scan cancelled. No cat was added.', expired: 'Scan expired. Tap Scan cat to try again.', saved: 'Cat saved. Check the settings acknowledgement below.' };
+  $('scan-status').textContent = !supported ? 'Scanning will be available when the connected feeder reports RFID scan support.' :
+    states[scan?.state] || (current?.simulated ? 'Demo scan: a fictional sample chip will appear after you tap Scan cat.' : 'The feeder’s RFID reader detects the chip; your phone does not scan it.');
+  $('scan-chip').textContent = scan?.chip ? `Detected microchip: ${scan.chip}` : '';
+  updateButton();
+}
+$('scan-cat').onclick = async () => {
+  scanBusy = true; renderScan();
+  try { renderScan(await api(`/devices/${selected}/scans`, {})); message(''); }
+  catch (error) { message(error.message); }
+  finally { scanBusy = false; renderScan(); }
+};
+$('cancel-scan').onclick = async () => {
+  if (!scanSession) return;
+  scanBusy = true; renderScan();
+  try { renderScan(await api(`/devices/${selected}/scans/${scanSession.id}`, undefined, 'DELETE')); }
+  catch (error) { message(error.message); }
+  finally { scanBusy = false; renderScan(); }
+};
+$('save-scanned-cat').onclick = async () => {
+  const name = $('scan-name').value.trim();
+  if (!name) { message('Enter your cat’s name.'); $('scan-name').focus(); return; }
+  if (scanSession?.state !== 'detected' || !$('settings-form').reportValidity()) return;
+  scanBusy = true; settingsSaving = true; $('settings-fields').disabled = true;
+  try {
+    const result = await api(`/devices/${selected}/scans/${scanSession.id}/enroll`, { name, baseRevision: settingsSnapshot.desiredRevision, settings: readSettingsDraft() });
+    settingsDirty = false; settingsSaving = false; settingsFeedbackRevision = result.configuration.desiredRevision;
+    renderSettings(result.configuration, selected); renderScan(result.scan); message('Cat saved. Waiting for the feeder to apply its settings.');
+  } catch (error) { message(error.message); }
+  finally { scanBusy = false; settingsSaving = false; $('settings-fields').disabled = !settingsSnapshot?.reported; renderScan(); }
+};
+$('scan-name').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); $('save-scanned-cat').click(); } };
+$('settings-form').oninput = event => { if (event.target.id !== 'scan-name') markSettingsDirty(); };
 $('access-policy').onchange = markSettingsDirty;
 $('add-meal').onclick = () => { addSettingsRow('meal'); markSettingsDirty(); };
 $('add-cat').onclick = () => { addSettingsRow('cat'); markSettingsDirty(); };
@@ -381,12 +472,8 @@ $('reload-settings').onclick = async () => {
   catch (error) { message(error.message); }
 };
 $('settings-form').onsubmit = async event => {
-  event.preventDefault(); if (!settingsSnapshot || settingsSaving) return;
-  const collect = parent => [...$(parent).children].map(row => Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key, input.dataset.key === 'portions' ? Number(input.value) : input.value.trim()])));
-  const data = { baseRevision: settingsSnapshot.desiredRevision, settings: {
-    timeZone: $('time-zone').value.trim(), schedule: collect('meal-rows'), accessPolicy: $('access-policy').value,
-    cats: $('access-policy').value === 'allow_all' ? [] : collect('cat-rows'),
-  } };
+  event.preventDefault(); if (!settingsSnapshot || settingsSaving || scanBusy || ['waiting', 'detected'].includes(scanSession?.state)) return;
+  const data = { baseRevision: settingsSnapshot.desiredRevision, settings: readSettingsDraft() };
   settingsSaving = true; $('settings-fields').disabled = true;
   try {
     const result = await api(`/devices/${selected}/configuration`, data, 'PUT');

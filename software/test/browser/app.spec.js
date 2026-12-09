@@ -27,7 +27,7 @@ test('login, actual simulator protocol, feed outcome, and responsive layout', as
     await page.getByLabel('Meal time', { exact: true }).first().fill('08:30');
     await page.getByLabel('Portions per meal', { exact: true }).first().fill('3');
     await page.getByLabel('Who may use the bowl?').selectOption('allow_list');
-    await page.getByRole('button', { name: 'Add cat', exact: true }).click();
+    await page.getByRole('button', { name: 'Add cat manually', exact: true }).click();
     await page.getByLabel('Cat name', { exact: true }).fill('Miso');
     await page.getByLabel('Microchip number', { exact: true }).fill('985141000123456');
     // A normal status poll must preserve an unsaved draft.
@@ -36,6 +36,12 @@ test('login, actual simulator protocol, feed outcome, and responsive layout', as
     await page.getByRole('button', { name: 'Save settings', exact: true }).click();
     await expect(page.locator('#settings-sync')).toHaveText('Applied on device', { timeout: 15_000 });
     await expect(page.getByLabel('Cat name', { exact: true })).toHaveValue('Miso');
+    await page.getByRole('button', { name: 'Scan cat', exact: true }).click();
+    await expect(page.getByLabel('Name this cat', { exact: true })).toBeVisible({ timeout: 10_000 });
+    await page.getByLabel('Name this cat', { exact: true }).fill('Pepper');
+    await page.getByRole('button', { name: 'Save cat', exact: true }).click();
+    await expect(page.locator('#settings-sync')).toHaveText('Applied on device', { timeout: 15_000 });
+    await expect(page.getByLabel('Cat name', { exact: true }).last()).toHaveValue('Pepper');
     await page.locator('#settings-panel summary').click();
     await page.getByLabel('Portions', { exact: true }).fill('2');
     await page.locator('#feed-button').click();

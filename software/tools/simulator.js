@@ -45,7 +45,11 @@ while (!stop) {
       journal.configuration = { revision: configuration.desiredRevision, settings: configuration.desired };
       save(journal); // Acknowledge only after the local settings file was saved.
     }
-    await request('/heartbeat', { rotor: 'idle', lid: 'open', fault: null, configuration: journal.configuration });
+    await request('/heartbeat', { rotor: 'idle', lid: 'open', fault: null, configuration: journal.configuration, capabilities: { rfidScan: true } });
+    const { scan } = await request('/scans');
+    if (scan?.state === 'waiting' && Date.now() - scan.created_at >= 2000 && !args.includes('--no-scan')) {
+      await request(`/scans/${scan.id}/result`, { chip: '985141000654321' });
+    }
     if (journal.pending) {
       try { await sendResult(); }
       catch (error) {

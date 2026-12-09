@@ -58,3 +58,12 @@ reader/lid behavior still needs bench validation.
 
 App, cloud, and electronics integration scope is tracked in
 [`docs/SOFTWARE_PLAN.md`](../../docs/SOFTWARE_PLAN.md).
+
+`scan` starts a capture-only RFID setup session (60 seconds to detect, then up
+to ten minutes for name confirmation). `scan status` prints the detected chip;
+`scan cancel` ends it without enrollment. Old buffered input/partial frames are
+discarded when arming. The lid is held open and feed/home/jog actions are blocked
+while setup is active; a scheduled meal claimed during setup may be skipped.
+The old `learn` command still enrolls immediately and is not the app scan flow.
+The HTTPS adapter must connect the app scan session and name confirmation to
+this workflow; that physical integration remains unimplemented/unvalidated.

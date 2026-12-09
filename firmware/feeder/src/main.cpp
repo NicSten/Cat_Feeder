@@ -14,6 +14,7 @@
 #include "control.h"
 #include "schedule.h"
 #include "access.h"
+#include "rfid_scan.h"
 
 #if !defined(FEEDER_NO_WIFI)
 #  if __has_include("secrets.h")
@@ -37,6 +38,7 @@ bool learnNext = false;
 ScheduleGate scheduleGate;
 
 CatAccess catAccess;
+RfidScan rfidScan;
 FeedQueue feedQueue;
 bool hallMonitoring = false;
 uint32_t hallStartedMs = 0, hallPrintedMs = 0;
@@ -67,12 +69,14 @@ void loadAll() {
 
 // ------------------------------------------------------------------ feeding
 void requestFeed(int portions, const char* why) {
+  if (rfidScan.active(millis())) { Serial.println("[feed] rejected: finish or cancel cat scan first"); return; }
   if (rotor.state() == Rotor::FAULT) { Serial.println("[feed] rejected: rotor fault; home first"); return; }
   if (!feedQueue.enqueue(portions)) { Serial.println("[feed] rejected: invalid portions or queue full"); return; }
   Serial.printf("[feed] %d portion(s) queued (%s)\n", portions, why);
 }
 
 void serviceFeedQueue() {
+  if (rfidScan.active(millis())) return;
   if (rotor.state() == Rotor::FAULT) {
     if (feedQueue.clear()) Serial.println("[feed] pending portions cancelled after rotor fault");
     return;  // Explicit recovery must not replay stale requests.
@@ -89,6 +93,7 @@ void serviceRfid() {
   while (RfidSerial.available()) {
     if (!rfidParser.push(RfidSerial.read(), t)) continue;
     char s[24]; t.format(s, sizeof s);
+    if (rfidScan.observe(t, millis())) Serial.printf("[scan] detected %s; not enrolled (confirm name in app)\n", s);
     uint64_t k = tagKey(t);
     if (learnNext) {
       bool dup = false; for (int i = 0; i < nTags; i++) dup |= tags[i] == k;
@@ -104,6 +109,7 @@ void serviceRfid() {
 }
 
 void serviceLidLogic() {
+  if (rfidScan.active(millis())) { lid.open(); return; } // Hold access open during explicit setup.
   if (lid.mode == Lid::FORCE_OPEN) { lid.open(); return; }
   if (lid.mode == Lid::FORCE_CLOSED) { lid.close(); return; }
   if (lid.mode == Lid::MANUAL) return;
@@ -135,7 +141,11 @@ void serviceButton() {
   bool b = digitalRead(PIN_BUTTON);
   uint32_t now = millis();
   if (b == LOW && last == HIGH) { downMs = now; longDone = false; }
-  if (b == LOW && !longDone && now - downMs > 2000) { longDone = true; Serial.println("[btn] long press: home"); rotor.home(); }
+  if (b == LOW && !longDone && now - downMs > 2000) {
+    longDone = true;
+    if (rfidScan.active(now)) Serial.println("[btn] cancel cat scan before homing");
+    else { Serial.println("[btn] long press: home"); rotor.home(); }
+  }
   if (b == HIGH && last == LOW && !longDone && now - downMs > 40) requestFeed(1, "button");
   last = b;
 }
@@ -182,6 +192,7 @@ void help() {
     "  lid open|close|auto    force lid or return to RFID control\n"
     "  servo DEG              move servo to an angle (find open/closed angles)\n"
     "  learn                  next chip read is added to the allow-list\n"
+    "  scan [status|cancel]   capture a chip without enrolling it\n"
     "  forget                 clear the allow-list (everyone allowed)\n"
     "  sched add HH:MM N      add a feeding time\n"
     "  sched clear            remove all feeding times\n"
@@ -195,13 +206,17 @@ void handleLine(String l) {
   String cmd = sp < 0 ? l : l.substring(0, sp), arg = sp < 0 ? "" : l.substring(sp + 1);
   if (cmd == "help") help();
   else if (cmd == "status") printStatus();
-  else if (cmd == "home") Serial.println(rotor.home() ? "homing" : "busy");
+  else if (cmd == "home") {
+    if (rfidScan.active(millis())) Serial.println("cancel cat scan before homing");
+    else Serial.println(rotor.home() ? "homing" : "busy");
+  }
   else if (cmd == "feed") {
     long n;
     if (parseInteger(arg.c_str(), 1, MAX_PORTIONS_PER_CMD, n)) requestFeed(static_cast<int>(n), "console");
     else Serial.println("usage: feed N (1..16)");
   }
   else if (cmd == "jog") {
+    if (rfidScan.active(millis())) { Serial.println("cancel cat scan before jogging"); return; }
     long steps;
     if (!parseInteger(arg.c_str(), -HALFSTEPS_PER_REV, HALFSTEPS_PER_REV, steps) || steps == 0)
       Serial.println("usage: jog N (nonzero, at most one revolution)");
@@ -227,7 +242,27 @@ void handleLine(String l) {
     lid.mode = Lid::MANUAL; lid.setAngle(static_cast<int>(deg));
     Serial.printf("servo -> %ld deg (manual; 'lid auto' to resume)\n", deg);
   }
-  else if (cmd == "learn") { learnNext = true; Serial.println("present the chip to the reader..."); }
+  else if (cmd == "scan") {
+    if (arg == "cancel") { rfidScan.cancel(); Serial.println("[scan] cancelled; no cat added"); }
+    else if (arg == "status") {
+      rfidScan.update(millis());
+      if (rfidScan.state() == RfidScan::DETECTED) { char s[24]; rfidScan.tag().format(s, sizeof s); Serial.printf("[scan] detected %s (not enrolled)\n", s); }
+      else Serial.printf("[scan] state=%d\n", static_cast<int>(rfidScan.state()));
+    } else if (arg.length()) Serial.println("usage: scan [status|cancel]");
+    else if (rotor.busy() || rotor.state() == Rotor::FAULT || feedQueue.pending() || lid.mode != Lid::AUTO) Serial.println("[scan] wait for idle rotor and lid auto mode");
+    else {
+      learnNext = false;
+      if (rfidScan.start(millis())) {
+        while (RfidSerial.available()) RfidSerial.read();
+        rfidParser.discardPartialFrame();
+        Serial.println("[scan] place one cat at the opening; waiting 60 seconds");
+      } else Serial.println("[scan] already active");
+    }
+  }
+  else if (cmd == "learn") {
+    if (rfidScan.active(millis())) Serial.println("cancel the capture-only scan before using legacy learn");
+    else { learnNext = true; Serial.println("present the chip to the reader..."); }
+  }
   else if (cmd == "forget") { nTags = 0; saveAll(); Serial.println("allow-list cleared"); }
   else if (cmd == "sched") {
     ScheduleSlot slot;

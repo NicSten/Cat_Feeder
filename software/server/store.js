@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { validateSettings } from './configuration.js';
+import { validateSettings, validChip } from './configuration.js';
 import { fail } from './errors.js';
 export { ApiError, fail } from './errors.js';
 export const token = () => randomBytes(32).toString('base64url');
@@ -27,7 +27,9 @@ export class Store {
         state TEXT NOT NULL DEFAULT 'pending',attempts INTEGER NOT NULL DEFAULT 0,next_at INTEGER NOT NULL,last_error TEXT,
         PRIMARY KEY(event_id,subscription_id));
       CREATE TABLE IF NOT EXISTS configuration(device_id TEXT PRIMARY KEY REFERENCES devices(id),
-        desired_revision INTEGER NOT NULL DEFAULT 0,desired TEXT,reported_revision INTEGER,reported TEXT);`);
+        desired_revision INTEGER NOT NULL DEFAULT 0,desired TEXT,reported_revision INTEGER,reported TEXT);
+      CREATE TABLE IF NOT EXISTS scans(id TEXT PRIMARY KEY,device_id TEXT NOT NULL REFERENCES devices(id),
+        state TEXT NOT NULL,chip TEXT,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL);`);
   }
   close() { this.db.close(); }
   get(sql, ...args) { return this.db.prepare(sql).get(...args); }
@@ -72,7 +74,8 @@ export class Store {
     const configuration = data.configuration === undefined ? null : this.validateReportedConfiguration(deviceId, data.configuration);
     return this.transaction(() => {
       const d = this.device(deviceId), prior = JSON.parse(d.status);
-      const status = { rotor: data.rotor, lid: data.lid, fault: data.fault };
+      const status = { rotor: data.rotor, lid: data.lid, fault: data.fault,
+        capabilities: data.capabilities === undefined ? prior.capabilities || {} : { rfidScan: data.capabilities?.rfidScan === true } };
       this.run('UPDATE devices SET last_seen=?,status=?,offline_notified=0 WHERE id=?', this.now(), JSON.stringify(status), deviceId);
       if (data.fault && data.fault !== prior.fault) this.event(deviceId, 'device.fault', null, { fault: data.fault });
       if (configuration) this.reportConfiguration(deviceId, configuration);
@@ -86,10 +89,10 @@ export class Store {
       reportedRevision: row?.reported_revision ?? null, reported: row?.reported ? JSON.parse(row.reported) : null,
       synced: Boolean(row?.desired && row.reported_revision === row.desired_revision && row.reported === row.desired) };
   }
-  saveConfiguration(deviceId, data) {
+  saveConfiguration(deviceId, data, inTransaction = false) {
     if (!Number.isSafeInteger(data?.baseRevision) || data.baseRevision < 0) fail(400, 'A base revision is required');
     const settings = validateSettings(data.settings);
-    return this.transaction(() => {
+    const save = () => {
       const current = this.configuration(deviceId);
       if (current.desiredRevision !== data.baseRevision) fail(409, 'Settings changed elsewhere. Reload before saving');
       // Require an actual baseline before creating a replacement configuration.
@@ -100,7 +103,8 @@ export class Store {
         ON CONFLICT(device_id) DO UPDATE SET desired_revision=excluded.desired_revision,desired=excluded.desired`, deviceId, revision, JSON.stringify(settings));
       this.event(deviceId, 'settings.requested', null, { revision });
       return this.configuration(deviceId);
-    });
+    };
+    return inTransaction ? save() : this.transaction(save);
   }
   validateReportedConfiguration(deviceId, data) {
     if (!Number.isSafeInteger(data?.revision) || data.revision < 0) fail(400, 'Invalid reported settings revision');
@@ -127,11 +131,69 @@ export class Store {
       }
       if (device.last_seen === null || this.now() - device.last_seen >= 90_000) fail(409, 'Feeder is offline');
       if (JSON.parse(device.status).fault) fail(409, 'Clear the feeder fault first');
+      if (this.currentScan(deviceId)?.state.match(/^(waiting|detected)$/)) fail(409, 'Finish or cancel the cat scan first');
       if (this.all('SELECT state FROM commands WHERE device_id=?', deviceId).some(c => active.includes(c.state))) fail(409, 'A feed is pending or needs reconciliation');
       const now = this.now();
       this.run('INSERT INTO commands VALUES(?,?,?,?,?,?,NULL)', data.id, deviceId, data.portions, 'queued', now, now + 120_000);
       this.event(deviceId, 'feed.requested', data.id, { portions: data.portions });
       return this.get('SELECT * FROM commands WHERE id=?', data.id);
+    });
+  }
+  currentScan(deviceId) {
+    this.device(deviceId);
+    this.run("UPDATE scans SET state='expired' WHERE device_id=? AND state IN ('waiting','detected') AND expires_at<=?", deviceId, this.now());
+    return this.get('SELECT * FROM scans WHERE device_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1', deviceId) || null;
+  }
+  startScan(deviceId) {
+    return this.transaction(() => {
+      const d = this.device(deviceId), status = JSON.parse(d.status), current = this.currentScan(deviceId);
+      if (current && ['waiting', 'detected'].includes(current.state)) return current;
+      if (d.last_seen === null || this.now() - d.last_seen >= 90_000) fail(409, 'Connect the feeder before scanning');
+      if (!status.capabilities?.rfidScan) fail(409, 'This feeder has not reported RFID scan support');
+      if (status.fault || status.rotor !== 'idle' || this.all('SELECT state FROM commands WHERE device_id=?', deviceId).some(c => active.includes(c.state))) fail(409, 'Wait until the feeder is idle and clear faults before scanning');
+      const config = this.configuration(deviceId), settings = config.desired || config.reported;
+      if (!settings) fail(409, 'Wait for the feeder settings before scanning');
+      if (settings.cats.length >= 8) fail(409, 'The feeder already has eight cats');
+      const id = randomUUID();
+      this.run('INSERT INTO scans VALUES(?,?,?,?,?,?)', id, deviceId, 'waiting', null, this.now(), this.now() + 60_000);
+      return this.currentScan(deviceId);
+    });
+  }
+  scanResult(deviceId, id, data) {
+    if (!validChip(data?.chip)) fail(400, 'Reader must report a valid ISO microchip');
+    return this.transaction(() => {
+      this.currentScan(deviceId);
+      const scan = this.get('SELECT * FROM scans WHERE device_id=? AND id=?', deviceId, id);
+      if (!scan) fail(404, 'Scan not found');
+      if (['detected', 'saved'].includes(scan.state) && scan.chip === data.chip) return scan;
+      if (scan.state !== 'waiting') fail(409, 'Scan is no longer waiting for a chip');
+      this.run("UPDATE scans SET state='detected',chip=?,expires_at=? WHERE id=?", data.chip, this.now() + 600_000, id);
+      return this.currentScan(deviceId);
+    });
+  }
+  cancelScan(deviceId, id) {
+    this.currentScan(deviceId);
+    const scan = this.get('SELECT * FROM scans WHERE id=? AND device_id=?', id, deviceId);
+    if (!scan) fail(404, 'Scan not found');
+    if (scan.state === 'saved') fail(409, 'This cat is already saved');
+    this.run("UPDATE scans SET state='cancelled' WHERE id=? AND state IN ('waiting','detected')", id);
+    return this.currentScan(deviceId);
+  }
+  enrollScan(deviceId, id, data) {
+    if (typeof data?.name !== 'string' || !data.name.trim() || data.name.length > 40 || !Array.isArray(data.settings?.cats)) fail(400, 'Enter a cat name');
+    // Expiry must persist even when the following enrollment transaction rejects.
+    this.currentScan(deviceId);
+    return this.transaction(() => {
+      const scan = this.get('SELECT * FROM scans WHERE device_id=? AND id=?', deviceId, id);
+      if (scan?.state === 'saved') {
+        const configuration = this.configuration(deviceId);
+        if (configuration.desired?.cats.some(cat => cat.chip === scan.chip && cat.name === data.name.trim())) return { scan, configuration };
+      }
+      if (!scan || scan.state !== 'detected') fail(409, 'Scan a cat before saving its name');
+      const settings = { ...data.settings, accessPolicy: 'allow_list', cats: [...data.settings.cats, { name: data.name.trim(), chip: scan.chip }] };
+      const configuration = this.saveConfiguration(deviceId, { baseRevision: data.baseRevision, settings }, true);
+      this.run("UPDATE scans SET state='saved' WHERE id=?", id);
+      return { scan: this.currentScan(deviceId), configuration };
     });
   }
   pending(deviceId) {

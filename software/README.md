@@ -4,6 +4,14 @@ For a no-login interactive demo, see [demo/README.md](demo/README.md).
 The running app also serves it at `/demo`; it uses fictional browser-only data
 and does not connect to the feeder or real API.
 
+Cat setup uses **Scan cat → present one cat at the feeder opening → name it →
+Save cat**. Detection alone does not authorize the cat. The app handles timeout,
+cancel, duplicates and naming, and settings are applied only after device
+acknowledgement. The demo/simulator use a fictional sample chip. Real app scans
+require a connected adapter advertising RFID scan support; the ESP32 HTTPS
+adapter remains unimplemented, so physical reader-to-app scanning is not yet
+available. Manual chip entry remains available as a fallback.
+
 A working local prototype: responsive browser app, authenticated HTTP service,
 SQLite command/event storage, durable notification outbox, and a simulated
 feeder. Node.js 24+ is required. No cloud account is needed for local development.

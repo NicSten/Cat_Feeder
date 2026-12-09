@@ -5,6 +5,7 @@ let selected = null, current = null, latest = null, connected = false, loading =
 let requestId = null, feedbackCommandId = null;
 let settingsSnapshot = null, settingsDevice = null, settingsDirty = false, settingsSaving = false;
 let settingsFeedbackRevision = null;
+let scanSession = null, scanBusy = false, renderedScanId = null;
 const labels = { 'feed.requested': 'Feed requested', 'feed.accepted': 'Feeder accepted request', 'feed.completed': 'Motor cycle completed', 'feed.failed': 'Feed failed', 'feed.expired': 'Request expired', 'feed.uncertain': 'Feed outcome uncertain', 'feed.reconciled': 'Feeder checked', 'device.fault': 'Device fault', 'device.offline': 'Feeder went offline' };
 const message = text => { $('message').textContent = text; };
 Object.assign(labels, { 'settings.requested': 'Settings saved', 'settings.applied': 'Device acknowledged settings' });
@@ -17,7 +18,7 @@ async function api(path, data, method = data === undefined ? 'GET' : 'POST') {
   return result;
 }
 function locked() {
-  return !connected || !current?.online || Boolean(current?.status.fault) || submitting || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
+  return !connected || !current?.online || Boolean(current?.status.fault) || submitting || scanBusy || ['waiting', 'detected'].includes(scanSession?.state) || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
 }
 function updateButton() { $('feed-button').disabled = locked(); }
 function showLogin() {
@@ -52,7 +53,7 @@ async function refresh() {
       const button = document.createElement('button'); button.textContent = d.name;
       button.className = d.id === selected ? 'selected' : '';
       button.onclick = () => {
-        if ((settingsDirty || settingsSaving) && selected !== d.id) { message('Save or reload your settings before switching feeders.'); return; }
+        if ((settingsDirty || settingsSaving || scanBusy || ['waiting', 'detected'].includes(scanSession?.state)) && selected !== d.id) { message('Save or cancel your setup before switching feeders.'); return; }
         selected = d.id; requestId = null; refresh();
       };
       $('devices').append(button);
@@ -64,7 +65,7 @@ async function refresh() {
     $('connection').className = `badge ${current?.online ? '' : 'offline'}`;
     if (!current) return;
     const id = current.id;
-    const [history, configuration] = await Promise.all([api(`/devices/${id}/history`), api(`/devices/${id}/configuration`)]);
+    const [history, configuration, scans] = await Promise.all([api(`/devices/${id}/history`), api(`/devices/${id}/configuration`), api(`/devices/${id}/scans`)]);
     if (selected !== id || !owner) return;
     $('subtitle').textContent = current.simulated ? 'A safe place to test your feeding routine.' : 'A little more peace of mind, wherever you are.';
     $('simulation').hidden = !current.simulated;
@@ -83,6 +84,7 @@ async function refresh() {
     $('reconcile').hidden = latest?.state !== 'uncertain';
     renderHistory(history.events);
     renderSettings(configuration, id);
+    if (!scanBusy) renderScan(scans.scan);
   } catch (error) {
     connected = false;
     if (error.status === 401) { owner = ''; sessionStorage.removeItem('owner'); showLogin(); }
@@ -93,7 +95,7 @@ async function refresh() {
 $('login-form').onsubmit = async event => { event.preventDefault(); owner = $('owner-token').value.trim(); $('owner-token').value = ''; sessionStorage.setItem('owner', owner); message(''); await refresh(); await pushState(); };
 $('logout').onclick = () => {
   if (demo) { location.reload(); return; }
-  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; sessionStorage.removeItem('owner'); showLogin(); message('');
+  owner = ''; selected = null; current = null; latest = null; requestId = null; settingsSnapshot = null; settingsDevice = null; settingsDirty = false; scanSession = null; renderedScanId = null; sessionStorage.removeItem('owner'); showLogin(); message('');
 };
 $('less').onclick = () => { $('portions').value = Math.max(1, Number($('portions').value) - 1); volume(); };
 $('more').onclick = () => { $('portions').value = Math.min(16, Number($('portions').value) + 1); volume(); };
@@ -165,7 +167,58 @@ function renderSettings(data, id) {
   for (const cat of known.cats) addSettingsRow('cat', cat);
   updateSettingsControls();
 }
-$('settings-form').oninput = markSettingsDirty;
+function readSettingsDraft() {
+  const collect = parent => [...$(parent).children].map(row => Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key, input.dataset.key === 'portions' ? Number(input.value) : input.value.trim()])));
+  return { timeZone: $('time-zone').value.trim(), schedule: collect('meal-rows'), accessPolicy: $('access-policy').value,
+    cats: $('access-policy').value === 'allow_all' ? [] : collect('cat-rows') };
+}
+function renderScan(scan = scanSession) {
+  scanSession = scan;
+  const active = ['waiting', 'detected'].includes(scan?.state);
+  const cats = readSettingsDraft().cats;
+  const existing = scan?.chip && cats.find(cat => cat.chip === scan.chip);
+  const supported = current?.status.capabilities?.rfidScan === true;
+  $('scan-cat').disabled = scanBusy || active || !supported || !connected || !current?.online || Boolean(current?.status.fault) || current?.status.rotor !== 'idle' || cats.length >= 8 || ['queued', 'accepted', 'uncertain'].includes(latest?.state);
+  $('save-settings').disabled = active || scanBusy;
+  $('cancel-scan').hidden = !active; $('cancel-scan').disabled = scanBusy;
+  $('scan-naming').hidden = scan?.state !== 'detected' || Boolean(existing);
+  $('save-scanned-cat').disabled = scanBusy;
+  if (renderedScanId !== scan?.id) { $('scan-name').value = ''; renderedScanId = scan?.id || null; }
+  const states = { waiting: 'Scanning… let one cat put its head in the feeder opening. Waiting up to 60 seconds.',
+    detected: existing ? `This chip is already listed as ${existing.name}. Cancel to scan another cat.` : 'Chip detected. You can let the cat move away, then enter its name.',
+    cancelled: 'Scan cancelled. No cat was added.', expired: 'Scan expired. Tap Scan cat to try again.', saved: 'Cat saved. Check the settings acknowledgement below.' };
+  $('scan-status').textContent = !supported ? 'Scanning will be available when the connected feeder reports RFID scan support.' :
+    states[scan?.state] || (current?.simulated ? 'Demo scan: a fictional sample chip will appear after you tap Scan cat.' : 'The feeder’s RFID reader detects the chip; your phone does not scan it.');
+  $('scan-chip').textContent = scan?.chip ? `Detected microchip: ${scan.chip}` : '';
+  updateButton();
+}
+$('scan-cat').onclick = async () => {
+  scanBusy = true; renderScan();
+  try { renderScan(await api(`/devices/${selected}/scans`, {})); message(''); }
+  catch (error) { message(error.message); }
+  finally { scanBusy = false; renderScan(); }
+};
+$('cancel-scan').onclick = async () => {
+  if (!scanSession) return;
+  scanBusy = true; renderScan();
+  try { renderScan(await api(`/devices/${selected}/scans/${scanSession.id}`, undefined, 'DELETE')); }
+  catch (error) { message(error.message); }
+  finally { scanBusy = false; renderScan(); }
+};
+$('save-scanned-cat').onclick = async () => {
+  const name = $('scan-name').value.trim();
+  if (!name) { message('Enter your cat’s name.'); $('scan-name').focus(); return; }
+  if (scanSession?.state !== 'detected' || !$('settings-form').reportValidity()) return;
+  scanBusy = true; settingsSaving = true; $('settings-fields').disabled = true;
+  try {
+    const result = await api(`/devices/${selected}/scans/${scanSession.id}/enroll`, { name, baseRevision: settingsSnapshot.desiredRevision, settings: readSettingsDraft() });
+    settingsDirty = false; settingsSaving = false; settingsFeedbackRevision = result.configuration.desiredRevision;
+    renderSettings(result.configuration, selected); renderScan(result.scan); message('Cat saved. Waiting for the feeder to apply its settings.');
+  } catch (error) { message(error.message); }
+  finally { scanBusy = false; settingsSaving = false; $('settings-fields').disabled = !settingsSnapshot?.reported; renderScan(); }
+};
+$('scan-name').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); $('save-scanned-cat').click(); } };
+$('settings-form').oninput = event => { if (event.target.id !== 'scan-name') markSettingsDirty(); };
 $('access-policy').onchange = markSettingsDirty;
 $('add-meal').onclick = () => { addSettingsRow('meal'); markSettingsDirty(); };
 $('add-cat').onclick = () => { addSettingsRow('cat'); markSettingsDirty(); };
@@ -174,12 +227,8 @@ $('reload-settings').onclick = async () => {
   catch (error) { message(error.message); }
 };
 $('settings-form').onsubmit = async event => {
-  event.preventDefault(); if (!settingsSnapshot || settingsSaving) return;
-  const collect = parent => [...$(parent).children].map(row => Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key, input.dataset.key === 'portions' ? Number(input.value) : input.value.trim()])));
-  const data = { baseRevision: settingsSnapshot.desiredRevision, settings: {
-    timeZone: $('time-zone').value.trim(), schedule: collect('meal-rows'), accessPolicy: $('access-policy').value,
-    cats: $('access-policy').value === 'allow_all' ? [] : collect('cat-rows'),
-  } };
+  event.preventDefault(); if (!settingsSnapshot || settingsSaving || scanBusy || ['waiting', 'detected'].includes(scanSession?.state)) return;
+  const data = { baseRevision: settingsSnapshot.desiredRevision, settings: readSettingsDraft() };
   settingsSaving = true; $('settings-fields').disabled = true;
   try {
     const result = await api(`/devices/${selected}/configuration`, data, 'PUT');

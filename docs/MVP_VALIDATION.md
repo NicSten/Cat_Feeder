@@ -12,8 +12,9 @@ explicitly unlock each later phase.
 2. **Feed:** request one portion. Expect requested → accepted → completed;
    retrying the same command ID must not create another feed. Confirm that
    history says the result was simulated.
-3. **Configure:** open Schedule & cat access. Change one meal, add a named
-   15-digit ISO chip, choose only listed cats, and save. Expect saved/awaiting
+3. **Configure:** open Schedule & cat access. Change one meal and save. Tap
+   Scan cat, wait for the simulated chip, enter a name and choose Save cat.
+   Cancel a second scan to verify that no cat is added. Expect saved/awaiting
    first, then applied only after simulator acknowledgement. Reload and check
    persistence. The simulator validates storage/sync, not real meal timing or
    cat access. An all-cats policy clears the stored restriction list on save.

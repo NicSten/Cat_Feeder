@@ -59,6 +59,17 @@ export function createApp({ store, ownerToken, vapidPublicKey = null }) {
       }
       store.maintenance();
       if (path === '/api/release' && req.method === 'GET') { json(200, release); return; }
+      if (['devices', 'device'].includes(parts[1]) && parts[3] === 'scans') {
+        if (!featureEnabled('cat-access')) fail(403, 'Cat setup is not enabled');
+        const device = parts[1] === 'device', id = parts[2];
+        if (parts.length === 4 && req.method === 'GET') json(200, { scan: store.currentScan(id) });
+        else if (!device && parts.length === 4 && req.method === 'POST') json(201, store.startScan(id));
+        else if (!device && parts.length === 5 && req.method === 'DELETE') json(200, store.cancelScan(id, parts[4]));
+        else if (device && parts.length === 6 && parts[5] === 'result' && req.method === 'POST') json(200, store.scanResult(id, parts[4], await body(req)));
+        else if (!device && parts.length === 6 && parts[5] === 'enroll' && req.method === 'POST') json(200, store.enrollScan(id, parts[4], await body(req)));
+        else fail(404, 'Not found');
+        return;
+      }
       if (['devices', 'device'].includes(parts[1]) && parts[3] === 'configuration') {
         if (!featureEnabled('schedules') || !featureEnabled('cat-access')) fail(403, 'Settings are not enabled in this phase');
         if (parts.length !== 4) fail(404, 'Not found');

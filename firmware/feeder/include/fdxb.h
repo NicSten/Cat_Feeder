@@ -28,6 +28,7 @@ class FdxbParser {
   // Feed one byte; returns true when a valid frame completed and `tag` is filled.
   bool push(uint8_t b, FdxbTag& tag);
   uint32_t badFrames() const { return bad_; }
+  void discardPartialFrame() { len_ = 0; }  // New scan must not finish a pre-scan frame.
   static bool decode(const uint8_t* f, FdxbTag& tag);   // f = 30 bytes
  private:
   uint8_t buf_[FRAME];

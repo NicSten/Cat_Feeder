@@ -16,8 +16,13 @@ int main() {
   frame(f, 250, 99); FdxbParser parser; assert(!parser.push(0x55, tag)); int got = 0;
   for (auto byte : f) got += parser.push(byte, tag);
   assert(got == 1 && tag.id == 99 && tag.country == 250);
+  for (int i = 0; i < 15; ++i) parser.push(f[i], tag);
+  const uint32_t bad = parser.badFrames(); parser.discardPartialFrame();
+  assert(parser.badFrames() == bad);
+  got = 0; for (auto byte : f) got += parser.push(byte, tag);
+  assert(got == 1 && tag.id == 99);
   frame(f, 985, (1ULL << 38) - 1); assert(FdxbParser::decode(f, tag));
   frame(f, 985, 1ULL << 38); assert(!FdxbParser::decode(f, tag));
   frame(f, 1024, 1); assert(!FdxbParser::decode(f, tag));
-  puts("RFID: 7 regression cases passed");
+  puts("RFID: 8 regression cases passed");
 }
