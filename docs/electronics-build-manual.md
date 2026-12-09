@@ -1,6 +1,6 @@
 # Cat Feeder: Electronics Wiring & MVP Build Manual
 
-_Rev A, 2026-12-09. Drawings: [CF-E-001 wiring](../electronics/drawings/CF-E-001_wiring.pdf), [CF-E-002 placement](../electronics/drawings/CF-E-002_placement.pdf)._
+_Rev B, 2026-12-09 (Concept A enclosure, front light bar added). Drawings: [CF-E-001 wiring](../electronics/drawings/CF-E-001_wiring.pdf), [CF-E-002 placement](../electronics/drawings/CF-E-002_placement.pdf)._
 
 ## Overview
 
@@ -46,6 +46,9 @@ The first seven lines are already in the Cat Feeder BOM sheet; everything from t
 | R4 | 1 | 330 Ω | Status LED | 220 Ω–1 kΩ |
 | SW1 | 1 | 12 mm momentary push button, panel mount | Manual feed, rear wall | Any NO tactile switch |
 | LED1 | 1 | 3 mm or 5 mm LED | Status, rear wall | — |
+| LED2 | 2 | WS2812B LED (single pixels or a 2-LED strip cut) | Front status light behind the hood light-bar slot, with a light pipe or diffuser | Any 5 V addressable RGB LED; set `LIGHTBAR_PIXELS` |
+| R5 | 1 | 330 Ω | WS2812B data series resistor | 220–470 Ω |
+| C7 | 1 | 100 nF ceramic | At the WS2812B supply | — |
 | PCB1 | 1 | Perfboard, ~40 × 60 mm | Power/IO board in the bay | Small breadboard (bench only) |
 | — | 1 set | Connectors | 2.54 mm headers + Dupont housings, or JST-XH 2/3/5-pin | Screw terminals for power |
 | — | ~2 m | Wire | 22 AWG red/black for 5 V and 9 V; 26–28 AWG for signals | Ribbon cable for signals |
@@ -72,6 +75,7 @@ The first seven lines are already in the Cat Feeder BOM sheet; everything from t
 | RFID data | 16 (UART2 RX) | J3-12 | U3 TX via D2 BAT54 | R2 10 k to 3V3; 9600 8N1 |
 | Feed button | 4 | J3-13 | SW1 to GND | Internal pull-up, C5 100 nF |
 | Status LED | 23 | J3-2 | LED1 via R4 330 Ω | |
+| Light bar | 18 | J3-9 | LED2 DIN via R5 330 Ω | WS2812B; 3.3 V data drives 5 V pixels fine at this length |
 | 5 V in | — | J2-19 (5V) | +5V rail via D1 SS14 | Blocks back-feed into the USB port |
 | GND | — | J2-14 | Star ground on PCB1 | |
 | Reserved | 21, 22, 35, 19, 39 | J3-6, J3-3, J2-6, J3-8, J2-4 | Phase 2 | I²C, HX711, hopper level |
@@ -104,9 +108,10 @@ Outlines are projected from `feeder.py` v1. Placement is rough on purpose becaus
 
 | Part | Where it goes | Constraint to keep in the restyle |
 | --- | --- | --- |
-| ESP32, ULN2003, PCB1, MT3608 | Rear electronics bay in `base_rear`, under the vented cover | Bay ≥ 124 × 90 × 23 mm clear. ESP32 hangs from the 4 existing M2 standoffs; the other boards sit on the cover with foam tape |
+| ESP32, ULN2003, PCB1, MT3608 | Rear electronics bay in `base_rear`, under the vented cover | Bay ≥ 124 × 122 × 23 mm clear (Concept A). ESP32 hangs from the 4 existing M2 standoffs; the other boards sit on the cover with foam tape |
 | USB-C breakout | Bay rear wall cutout (already in CAD) | 2 × M2 standoffs, 13 mm pitch |
-| Feed button, status LED | Bay rear wall | **Not in CAD yet:** Ø12 and Ø5 holes, left of the USB-C cutout |
+| Feed button, status LED | Bay rear wall | Ø12 and Ø5 teardrop holes at z = 14 (in CAD v2) |
+| Front light bar (LED2) | Behind the 60 × 4 mm slot above the RFID window | Needs a light pipe or diffuser; W8 runs with the servo cable up inside the hood |
 | 28BYJ-48 stepper | +X face of the metering housing, in the tower | Motor lead (~24 cm) is short of the bay; add a 30 cm extension |
 | A3144 hall sensor | `hall_bracket` on the −X housing face, over the flag magnet | 3 wires down the tower |
 | MG90S servo | Outside of `hood_side_right`, on the lid axis | Lead drops through the Ø8 hole at (88, −8) into the base channel |
@@ -136,7 +141,7 @@ Build it on the bench first, prove each subsystem, then move it into the printed
 
 1. Cut the cables to the harness schedule lengths (CF-E-001), with 2–3 cm of service loop at each end. Twist the motor bundle and the RFID bundle separately.
 2. Mount the ESP32 on the 4 bay standoffs (M2). Fix PCB1, the ULN2003 and the MT3608 to the bay cover with foam tape, as laid out in CF-E-002 View C. Fit the USB-C breakout with the receptacle in the rear-wall cutout.
-3. Drill or add the Ø12 button and Ø5 LED holes in the rear wall (until the CAD has them).
+3. Fit SW1 and LED1 in the rear-wall holes. Glue the WS2812B pixels behind the hood light-bar slot and run W8 with the servo cable.
 4. Route W1 (stepper) and W3 (hall) up the Ø14 tower cable hole before the tower goes on the base. Route W2 (servo) and W4 (RFID) along the x = 88 channel and through the drop hole, then tape the channel closed.
 5. Wind the coil in the `coil_frame` groove and bring its leads through the Ø5 hole to the reader pocket.
 6. Follow the mechanical assembly order in `mechanical/README.md` for everything else. Check that no wire touches the rotor, the flag or the lid sweep.
@@ -209,6 +214,7 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 - The stepper pauses while the lid moves, so the two motors never draw current together.
 - Reader frames are ignored while the rotor turns (`RFID_IGNORE_WHILE_MOVING`), so stepper noise can't produce false reads. The lid keeps its state during a feed.
 - LED: short heartbeat = OK, slow blink = no Wi-Fi, solid = moving, fast blink = fault.
+- Front light bar: green for 2 s when an allowed chip reads, red while the lid is closed against a foreign chip, blue while dispensing, amber blink on a fault, off otherwise. Brightness is `LIGHTBAR_BRIGHTNESS` (40/255).
 
 **Calibrate (once, with your kibble):**
 
@@ -224,5 +230,5 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 - **Reader voltage and TX level are unknown** until you check your module. The boost and diode shifter cover both cases; confirm before powering.
 - **RFID noise.** The stepper and a switching boost sit near 134 kHz harmonics. If range drops while the motor runs, add the ferrite, keep the bundles apart, and read tags only while the rotor is idle.
 - **Lid pinch.** 40°/s close plus the magnetic breakaway is the MVP safety. The TPU edge strip is still recommended.
-- **CAD changes needed:** button and LED holes in the rear wall, and optionally bosses on the bay cover for PCB1, ULN2003 and MT3608.
+- **CAD still open:** optional bosses on the bay cover for PCB1, ULN2003 and MT3608, and a light pipe behind the hood light bar.
 - **Motor lead length.** The stock 28BYJ-48 lead does not reach the bay; plan for the 30 cm extension.
