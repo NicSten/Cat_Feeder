@@ -41,9 +41,11 @@ The cat puts its head through the window. The antenna coil sits in a groove in t
 The servo drives the lid through a **magnetic breakaway coupling**: two 6 × 3 mm magnet pairs plus a 3 mm dowel. If a cat forces the lid, the coupling slips instead of stripping the servo or pinching the cat.
 
 ## Bill of materials (purchased)
+Complete BOM with quantities, sources and costs: [`docs/BOM.md`](../docs/BOM.md) / [`docs/BOM.csv`](../docs/BOM.csv).
+
 | Qty | Item | Used in |
 |---|---|---|
-| 45 | M3 heat-set insert, Ø4.0 hole × 6 deep (e.g. Ruthex M3×5.7) | base front 9, base rear 4, tower 4, housing 12, hood 10, hood skin 6 (v2) (full BOM: Cat Feeder BOM sheet) |
+| 45 | M3 heat-set insert, Ø4.0 hole × 6 deep (e.g. Ruthex M3×5.7) | base front 9, base rear 4, tower 4, housing 12, hood 10, hood skin 6 (v2) (full BOM with costs: `docs/BOM.md`) |
 | 4 | M2 heat-set insert (Ø3.2 × 4) | ESP32 standoffs. USB-C board uses 2 more |
 | ~46 | M3 SHCS, 8–25 mm (lengths noted below) | all joints (v2 adds 6 × M3×12 for the hood skin) |
 | 1 | 12 mm momentary push button + 5 mm LED | feed button + status LED in the plinth rear wall (v2 holes) |
