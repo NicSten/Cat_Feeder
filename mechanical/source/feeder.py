@@ -38,7 +38,8 @@ P = dict(
     # ---- bowl (purchased stainless) -----------------------------------------
     bowl_d_top=115.0, bowl_d_bot=90.0, bowl_h=40.0,
     # ---- base -------------------------------------------------------------
-    base_h=30.0, base_x=210.0, base_y0=-100.0, base_split_y=104.0, base_y1=206.0,
+    base_h=30.0, base_x=218.0, base_y0=-106.0, base_split_y=98.0, base_y1=232.0,
+    base_corner_r=42.0, base_shadow=5.0, base_top_chamfer=1.5, foot_inset=22.0,
     lap_h=15.0, lap_len=12.0,
     foot_d=12.5, foot_depth=1.0,
     # ---- hood / RFID -------------------------------------------------------
@@ -70,6 +71,19 @@ P = dict(
     chute_high_y=166.0,
     # ---- hopper ------------------------------------------------------------------
     hopper_l=2.0, hopper_slope_min=55.0,
+    # ---- exterior skins (v2 "Arch & Column" industrial design) ------------------------
+    skin_t=2.4,                   # cosmetic shell wall
+    skin_half_w=109.0,            # hood skin half width (encloses the servo at x<=106.4)
+    skin_bevel=6.0,               # 45 deg soft bevel on hood side edges (prints on the bed edge)
+    skin_profile_r=14.0,          # profile corner radius of the hood arch
+    col_x=80.0, col_y=(64.0, 232.0), col_r=28.0,   # column plan (rounded rect)
+    col_notch_z=154.0,            # column front wall starts here (arch of the hood skin meets it)
+    col_side_notch_z=143.0,       # column side walls start here in front of the tower (clears hood side wall disc)
+    level_slot=(22.0, 290.0, 395.0),               # width, z0, z1 of the food-level slot (upper column)
+    light_bar=(60.0, 4.0),        # status light slot above the RFID window
+    cap_t=6.0, cap_chamfer=3.0,
+    # ---- rear panel (electronics, CF-E-002) ---------------------------------------
+    button_d=12.0, button_x=-38.0, led_d=5.0, led_x=-14.0, panel_z=14.0,
 )
 
 TOL = 1e-6
@@ -701,10 +715,12 @@ def make_hopper():
 
 
 def make_hopper_lid(ztop, g):
+    """v2: flush cap over the whole column (rounded rect), 45 deg top chamfer, rear finger scoop.
+    Seal, locating lip and desiccant cage are unchanged from v1."""
     w = p["wall"]
-    t = 3.0
-    lid = box(-g["dx"], g["dx"], g["dy0"], g["dy1"], ztop, ztop + t)
-    lid = lid.union(box(-g["dx"] + 25, g["dx"] - 25, g["dy0"] - 10, g["dy0"] + 0.01, ztop, ztop + t))  # finger tab
+    t = p["cap_t"]
+    lid = col_rr(CX, ztop, ztop + t).faces(">Z").edges().chamfer(p["cap_chamfer"])
+    lid = lid.cut(cyl_x(8.0, -30, 30, CY1 + 2.0, ztop - 4.0))                 # finger scoop under the rear edge
     # locating lip inside the hopper
     c = p["clr_slide"]
     lip = box(g["ix0"] + c, g["ix1"] - c, g["iy0"] + c, g["iy1"] - c, ztop - 8, ztop + 0.01).cut(
@@ -744,88 +760,106 @@ def scarf_wedge():
     return prism_x(pts, -500, 500)
 
 
-def make_base_front():
+def rrect_prism(x0, x1, y0, y1, r, z0, z1):
+    """rounded-rectangle prism (vertical corner radius r)."""
+    sk = cq.Sketch().rect(x1 - x0, y1 - y0).vertices().fillet(r)
+    return cq.Workplane("XY").placeSketch(sk.moved(cq.Location(cq.Vector((x0 + x1) / 2, (y0 + y1) / 2, 0)))) \
+        .extrude(z1 - z0).translate((0, 0, z0))
+
+
+def base_outline():
+    """plinth: rounded rectangle, 45 deg shadow-gap chamfer at the floor, small chamfer on top."""
     zb = p["base_h"]
     bx = p["base_x"] / 2
-    y0, ys = p["base_y0"], p["base_split_y"]
-    b = box(-bx, bx, y0, ys, 0, zb)
-    # 45 deg scarf joint to the rear base (prints without overhang on both parts)
-    b = box(-bx, bx, y0, ys + zb / 2, 0, zb).cut(scarf_wedge())
-    for x in (-70, 0, 70):
-        b = b.cut(cyl_z(p["ins_m3_d"] / 2, zb / 2 - 0.5, zb / 2 + p["ins_m3_depth"], x, ys))
-    # bowl locating recess
-    b = b.cut(cyl_z(p["bowl_d_bot"] / 2 + 1.0, zb - 3, zb + 1, 0, 0))
-    # hood tab inserts
-    for sx in (-45, 45):
+    b = rrect_prism(-bx, bx, p["base_y0"], p["base_y1"], p["base_corner_r"], 0, zb)
+    b = b.faces("<Z").edges().chamfer(p["base_shadow"])
+    b = b.faces(">Z").edges().chamfer(p["base_top_chamfer"])
+    return b
+
+
+def base_feet():
+    bx, fi = p["base_x"] / 2, p["foot_inset"]
+    y0, y1, ys = p["base_y0"], p["base_y1"], p["base_split_y"]
+    return [(-bx + fi, y0 + fi), (bx - fi, y0 + fi), (-bx + 12, ys - 30), (bx - 12, ys - 30),
+            (-bx + fi, y1 - fi), (bx - fi, y1 - fi)]
+
+
+def base_full():
+    """whole plinth with every feature, split later at the 45 deg scarf (front part on top at the joint)."""
+    zb = p["base_h"]
+    bx = p["base_x"] / 2
+    y0, ys, y1 = p["base_y0"], p["base_split_y"], p["base_y1"]
+    b = base_outline()
+    # ---------------- front (feeding station) features ----------------
+    b = b.cut(cyl_z(p["bowl_d_bot"] / 2 + 1.0, zb - 3, zb + 1, 0, 0))          # bowl locating recess
+    for sx in (-45, 45):                                                        # hood tab inserts
         for yy in (-R_OUT - 4.8, R_OUT + 4.8):
             b = b.cut(cyl_z(p["ins_m3_d"] / 2, zb - p["ins_m3_depth"], zb + 1, sx, yy))
-    # hood footprint locating recess (1 mm)
     b = b.cut(box(-SIDE_OUT - 0.3, SIDE_OUT + 0.3, -R_OUT - 0.3, R_OUT + 0.3, zb - 1, zb + 1)
               .cut(box(-SIDE_OUT + 4.3, SIDE_OUT - 4.3, -R_OUT + p["front_wall_t"] + 0.3, R_IN - 2.3, zb - 2, zb + 2)))
-    # RFID reader pocket (from below, gabled ceiling) + coil lead hole + flat cover (feet stand it off)
-    b = b.cut(gabled_pocket(30, 76, -96, -64, 10.0, "x"))
+    b = b.cut(gabled_pocket(30, 76, -96, -64, 10.0, "x"))                       # RFID reader pocket
     for (xx, yy) in ((26, -92), (80, -68)):
         b = b.cut(cyl_z(p["ins_m3_d"] / 2, -1, p["ins_m3_depth"], xx, yy))
-    b = b.cut(cyl_z(2.5, 10, zb + 1, 58, -R_OUT + p["front_wall_t"] / 2))
-    # cable channel underside: RFID pocket -> x=88 -> rear edge; servo drop hole
-    b = b.cut(box(70, 92, -84, -76, -1, 5))
-    b = b.cut(box(84, 92, -84, ys + 1, -1, 5))
-    b = b.cut(cyl_z(4.0, 4, zb + 1, 88, -8))
-    # ballast channels (gabled ceilings): fill with steel shot or sand, close with tape
-    for i in range(5):
+    b = b.cut(cyl_z(2.5, 10, zb + 1, 58, -R_OUT + p["front_wall_t"] / 2))        # coil lead
+    b = b.cut(box(70, 92, -84, -76, -1, 5))                                     # RFID -> side channel
+    b = b.cut(box(84, 92, -84, ys + 12, -1, 5))                                 # side channel to bay
+    b = b.cut(box(55, 92, ys + 6, ys + 12, -1, 5))
+    b = b.cut(cyl_z(4.0, 4, zb + 1, 88, -8))                                    # servo drop hole
+    for i in range(5):                                                          # ballast channels
         b = b.cut(gabled_pocket(-80 + i * 20, -62 + i * 20, -70, 70, 9.0, "y"))
-    # feet
-    for (xx, yy) in ((-bx + 10, y0 + 10), (bx - 10, y0 + 10), (-bx + 10, ys - 26), (bx - 10, ys - 26)):
+    # ---------------- rear (electronics bay) features ----------------
+    b = b.cut(box(-62, 62, ys + 6, y1 - 6, -1, zb - 4))                         # bay from below
+    b = b.cut(box(-70, 70, ys + 2, y1 - 2, -1, 3.0))                            # cover recess
+    for (xx, yy) in ((-66, ys + 6), (66, ys + 6), (-66, y1 - 6), (66, y1 - 6)):
+        b = b.cut(cyl_z(p["ins_m3_d"] / 2, 2.99, 3.0 + p["ins_m3_depth"], xx, yy))
+    jz = zb - 4 - 3 - 1.6 - 1.6                                                 # USB-C cutout (under board)
+    b = b.cut(box(30 - 4.9, 30 + 4.9, y1 - 7, y1 + 1, jz - 1.95, jz + 1.95))
+    # feed button + status LED through the rear wall (teardrop, print-up = -Z: base_rear prints upside down)
+    for d, x in ((p["button_d"], p["button_x"]), (p["led_d"], p["led_x"])):
+        b = b.cut(teardrop_cut(d / 2, 8, (x, y1 - 7, p["panel_z"]), (0, 1, 0), (0, 0, -1)))
+    tx = p["tower_x"] / 2
+    ty0, ty1 = p["tower_y"]
+    w = p["tower_wall"]
+    for sx in (-1, 1):                                                          # tower screws from the bay
+        for (yy, sy) in ((ty0 + w, 1), (ty1 - w, -1)):
+            b = b.cut(cyl_z(p["m3_clear"] / 2, zb - 6, zb + 1, sx * (tx - w) - sx * 4.5, yy + sy * 4.5))
+    b = b.cut(cyl_z(7.0, zb - 6, zb + 1, 0, 185))                               # cable hole into tower
+    # ---------------- skin fixings: clearance + counterbore from below ----------------
+    for (xx, yy) in SKIN_SCREWS:
+        b = b.cut(cyl_z(p["m3_clear"] / 2, -1, zb + 1, xx, yy))
+        b = b.cut(cyl_z(p["m3_head_d"] / 2, -1, zb - 8, xx, yy))
+    for (xx, yy) in base_feet():
         b = b.cut(cyl_z(p["foot_d"] / 2, -1, p["foot_depth"], xx, yy))
+    # locating groove for the lower column sleeve (side + rear walls only)
+    c = p["clr_slide"]
+    grv = col_rr(CX + c, zb - COL_GROOVE, zb + 1).cut(col_rr(CX - p["skin_t"] - c, zb - 2, zb + 2))
+    b = b.cut(grv.intersect(box(-500, 500, p["tower_y"][0] - c, 500, -1, 99)))
+    # ---------------- unions: board standoffs ----------------
+    cx, cy = -20, 150
+    for dx in (-25, 25):
+        for dy in (-11.5, 11.5):
+            st = cyl_z(3.0, zb - 4 - 6, zb - 3.99, cx + dx, cy + dy)
+            b = b.union(st.cut(cyl_z(p["ins_m2_d"] / 2, zb - 11, zb - 10 + p["ins_m2_depth"], cx + dx, cy + dy)))
+    for dx in (-6.5, 6.5):
+        st = cyl_z(2.6, zb - 4 - 3, zb - 3.99, 30 + dx, y1 - 15)
+        b = b.union(st.cut(cyl_z(p["ins_m2_d"] / 2, zb - 8, zb - 7 + p["ins_m2_depth"], 30 + dx, y1 - 15)))
+    return b
+
+
+def make_base_front():
+    zb, ys = p["base_h"], p["base_split_y"]
+    b = base_full().cut(scarf_wedge())
+    for x in (-70, 0, 70):                                                      # scarf joint inserts
+        b = b.cut(cyl_z(p["ins_m3_d"] / 2, zb / 2 - 0.5, zb / 2 + p["ins_m3_depth"], x, ys))
     return b
 
 
 def make_base_rear():
-    zb = p["base_h"]
-    bx = p["base_x"] / 2
-    ys, y1 = p["base_split_y"], p["base_y1"]
-    b = box(-bx, bx, ys - zb / 2, y1, 0, zb).intersect(scarf_wedge())
+    zb, ys = p["base_h"], p["base_split_y"]
+    b = base_full().intersect(scarf_wedge())
     for x in (-70, 0, 70):
-        yy = ys
-        b = b.cut(cyl_z(p["m3_clear"] / 2, -1, zb / 2 + 1, x, yy))
-        b = b.cut(cyl_z(p["m3_head_d"] / 2, -1, p["m3_head_h"], x, yy))
-    # electronics bay from below
-    bay = (-62, 62, ys + 6, y1 - 6, -1, zb - 4)
-    b = b.cut(box(*bay))
-    # cover recess + cover inserts
-    b = b.cut(box(-70, 70, ys + 2, y1 - 2, -1, 3.0))
-    for (xx, yy) in ((-66, ys + 6), (66, ys + 6), (-66, y1 - 6), (66, y1 - 6)):
-        b = b.cut(cyl_z(p["ins_m3_d"] / 2, 2.99, 3.0 + p["ins_m3_depth"], xx, yy))
-    # ESP32 DevKitC standoffs hanging from ceiling (55 x 28 board, M2 pattern 50 x 23)
-    cx, cy = -20, 150
-    for dx in (-25, 25):
-        for dy in (-11.5, 11.5):
-            s = cyl_z(3.0, zb - 4 - 6, zb - 3.99, cx + dx, cy + dy)
-            s = s.cut(cyl_z(p["ins_m2_d"] / 2, zb - 11, zb - 10 + p["ins_m2_depth"], cx + dx, cy + dy))
-            b = b.union(s)
-    # USB-C breakout standoffs near rear wall + panel cutout through rear wall
-    for dx in (-6.5, 6.5):
-        s = cyl_z(2.6, zb - 4 - 3, zb - 3.99, 30 + dx, y1 - 15)
-        s = s.cut(cyl_z(p["ins_m2_d"] / 2, zb - 8, zb - 7 + p["ins_m2_depth"], 30 + dx, y1 - 15))
-        b = b.union(s)
-    jz = zb - 4 - 3 - 1.6 - 1.6       # under the board
-    b = b.cut(box(30 - 4.9, 30 + 4.9, y1 - 7, y1 + 1, jz - 1.95, jz + 1.95))
-    # tower screws (from inside the bay up into tower posts)
-    tx = p["tower_x"] / 2
-    ty0, ty1 = p["tower_y"]
-    w = p["tower_wall"]
-    for sx in (-1, 1):
-        for (yy, sy) in ((ty0 + w, 1), (ty1 - w, -1)):
-            px = sx * (tx - w) - sx * 4.5
-            py = yy + sy * 4.5
-            b = b.cut(cyl_z(p["m3_clear"] / 2, zb - 6, zb + 1, px, py))
-    # cable hole up into tower
-    b = b.cut(cyl_z(7.0, zb - 6, zb + 1, 0, 185))
-    # cable channel from front base (x=88) into bay
-    b = b.cut(box(84, 92, ys - 20, ys + 12, -1, 5)).cut(box(55, 92, ys + 6, ys + 12, -1, 5))
-    # feet
-    for (xx, yy) in ((-bx + 10, y1 - 10), (bx - 10, y1 - 10)):
-        b = b.cut(cyl_z(p["foot_d"] / 2, -1, p["foot_depth"], xx, yy))
+        b = b.cut(cyl_z(p["m3_clear"] / 2, -1, zb / 2 + 1, x, ys))
+        b = b.cut(cyl_z(p["m3_head_d"] / 2, -1, p["m3_head_h"], x, ys))
     return b
 
 
@@ -843,6 +877,134 @@ def make_rfid_cover():
     c = box(21, 85, -97, -63, -1.6, 0)
     for (xx, yy) in ((26, -92), (80, -68)):
         c = c.cut(cyl_z(p["m3_clear"] / 2, -3, 3, xx, yy))
+    return c
+
+
+# =============================================================================
+# EXTERIOR SKINS  (v2 industrial design: "Arch & Column")
+#   Cosmetic shells around the unchanged v1 mechanism. Hood skin arch is concentric
+#   with the lid pivot Q. All skins screw to the plinth from below (M3 into inserts).
+# =============================================================================
+SW = p["skin_half_w"]
+CX, (CY0, CY1), CR = p["col_x"], p["col_y"], p["col_r"]
+SKIN_SCREWS = [(-101.0, -40.0), (101.0, -40.0), (-101.0, 40.0), (101.0, 40.0), (-95.0, 100.0), (95.0, 100.0)]
+COL_GROOVE = 1.5                     # lower column sits in a groove in the plinth top (no screws: lifts off for cleaning)
+
+
+def _round_poly(pts, r, res=16):
+    from shapely.geometry import Polygon
+    g = Polygon(pts)
+    g = g.buffer(r, join_style=1, resolution=res).buffer(-r, join_style=1, resolution=res)        # concave
+    g = g.buffer(-r, join_style=1, resolution=res).buffer(r, join_style=1, resolution=res)        # convex
+    return g
+
+
+def hood_skin_profile():
+    """outer YZ profile of the hood skin (before rounding). Bottom runs to z=16 so the rounding there is trimmed."""
+    t = 10.3                                              # coil-frame face + 0.3
+    fb = chord_pt(-p["coil_bar"] - 0.3, t)
+    ft = chord_pt(CH_LEN + p["coil_bar"] + 0.3, t)
+    r = math.hypot(ft[0] - Qy, ft[1] - Qz) + 0.5
+    a0 = math.degrees(math.atan2(ft[1] - Qz, ft[0] - Qy))
+    zc = p["col_notch_z"]
+    a1 = math.degrees(math.asin((zc - Qz) / r))          # arch meets the notch height at the column front
+    arch = [(Qy + r * math.cos(math.radians(a0 + (a1 - a0) * i / 10)), Qz + r * math.sin(math.radians(a0 + (a1 - a0) * i / 10)))
+            for i in range(11)]
+    yb = p["tower_y"][0]                                 # rear block ends at the tower front
+    return [(fb[0], 16.0), fb, ft] + arch[1:] + [(yb, zc), (yb, 16.0)], r
+
+
+def hood_skin_full():
+    zb, t = p["base_h"], p["skin_t"]
+    pts, r_arch = hood_skin_profile()
+    rr = p["skin_profile_r"]
+    sk = cq.Sketch().polygon(pts + [pts[0]]).vertices().fillet(rr)
+    outer = cq.Workplane("YZ").placeSketch(sk).extrude(2 * SW).translate((-SW, 0, 0))
+    outer = outer.faces("<X or >X").edges("not <Z").chamfer(p["skin_bevel"])
+    # inner void: mitred inward offset of the raw profile, corners filleted (rr - t), side bevel offset by t
+    from shapely.geometry import Polygon
+    ip = list(Polygon(pts).buffer(-t, join_style=2).exterior.coords)[:-1]
+    sk_i = cq.Sketch().polygon(ip + [ip[0]]).vertices().fillet(rr - t)
+    inner = cq.Workplane("YZ").placeSketch(sk_i).extrude(2 * (SW - t)).translate((-(SW - t), 0, 0))
+    inner = inner.faces("<X or >X").edges("not <Z").chamfer(p["skin_bevel"] + t * math.sqrt(2) - 2 * t)
+    skin = outer.cut(inner)
+    skin = skin.cut(box(-500, 500, -500, 500, -500, zb))                     # sits on the plinth top
+    skin = skin.cut(col_rr(CX, zb - 1, 900))                                 # column takes over inside its outline
+    # RFID window: frame seat (frame face flush with the skin) and through-aperture
+    pl = chord_plane()
+    seat = (cq.Workplane(pl).workplane(offset=-20).center(0, CH_LEN / 2)
+            .rect(2 * (HW + p["coil_bar"]) + 0.6, CH_LEN + 2 * p["coil_bar"] + 0.6).extrude(60))
+    skin = skin.cut(seat)
+    # status light-bar slot above the window
+    lw, lh = p["light_bar"]
+    s_l = CH_LEN + p["coil_bar"] + 7.0
+    skin = skin.cut(cq.Workplane(pl).workplane(offset=0).center(0, s_l)
+                    .sketch().rect(lw, lh).vertices().fillet(lh / 2 - 0.05).finalize().extrude(30))
+    # screw tabs (inserts from below), attached to the side walls
+    for (xx, yy) in SKIN_SCREWS:
+        sx = 1 if xx > 0 else -1
+        xa, xb = sorted((sx * (SW - t + 0.01), xx - sx * 6.0))
+        tab = box(xa, xb, yy - 6, yy + 6, zb, zb + 10)
+        skin = skin.union(tab)
+        skin = skin.cut(teardrop_cut(p["ins_m3_d"] / 2, p["ins_m3_depth"] + 1, (xx, yy, zb - 1), (0, 0, 1), (sx * -1, 0, 0)))
+    # servo clearance: thin the right wall locally to 1.2 mm behind the servo body
+    L, W, H = p["servo_body"]
+    sx0 = p["servo_standoff_top"] - 4.3
+    bcz = Qz - p["servo_shaft_off"]
+    skin = skin.cut(box(sx0 + H - 1, SW - 1.2, Qy - W / 2 - 2, Qy + W / 2 + 2, bcz - L / 2 - 2, bcz + L / 2 + 2))
+    return skin
+
+
+def make_hood_skins():
+    s = hood_skin_full()
+    left = s.intersect(box(-500, 0, -500, 500, -500, 900))
+    right = s.intersect(box(0, 500, -500, 500, -500, 900))
+    return left, right
+
+
+def col_rr(off, z0, z1):
+    """column rounded rect shrunk by (CX - off) on every side."""
+    d = CX - off
+    return rrect_prism(-off, off, CY0 + d, CY1 - d, max(1.0, CR - d), z0, z1)
+
+
+def make_column_lower():
+    """sleeve around the tower, plinth top -> deck. Open in front below the notch where the hood skin is."""
+    zb, t = p["base_h"], p["skin_t"]
+    zt = DECK_Z0
+    c = col_rr(CX, zb - COL_GROOVE, zt).cut(col_rr(CX - t, zb - 9, zt + 1))
+    # open in front of the tower where the hood skin is: front wall from the arch line up, side walls from
+    # just above the hood's right side wall (r=96 disc) so they close behind the hood skin's rounded rear corner
+    c = c.cut(box(-(CX - t + 0.01), CX - t + 0.01, -500, p["tower_y"][0], zb - 9, p["col_notch_z"]))
+    c = c.cut(box(-500, 500, -500, p["tower_y"][0], zb - 9, p["col_side_notch_z"]))
+    return c
+
+
+def make_column_upper(ztop):
+    """sleeve around the (unchanged) hopper, deck -> just under the cap. Rests on the lower sleeve via a lip."""
+    t = p["skin_t"]
+    z0, z1 = DECK_Z0 + 0.5, ztop - 0.5
+    c = col_rr(CX, z0, z1).cut(col_rr(CX - t, z0 - 1, z1 + 1))
+    # top ring closing the gap to the hopper (prints on the bed: sleeve prints upside down)
+    g = hopper_geometry()
+    ring = col_rr(CX - 0.01, z1 - t, z1).cut(box(-g["dx"] - 0.5, g["dx"] + 0.5, g["dy0"] - 0.5, g["dy1"] + 0.5, z1 - t - 1, z1 + 1))
+    c = c.union(ring)
+    # locating lip into the lower sleeve, 45 deg transitions (no overhang upside down)
+    ci = CX - t - p["clr_slide"]
+    lip_o = col_rr(ci, z0 - 4.5, z0 + 0.01).union(
+        cq.Workplane().add(cq.Solid.makeLoft([col_rr(ci, z0, z0 + 1).faces("<Z").wires().val(),
+                                              col_rr(CX - 0.01, z0 + (CX - ci), z0 + 99).faces("<Z").wires().val()], True)))
+    li = ci - 1.6
+    lip_i = col_rr(li, z0 - 6, z0 + 0.6).union(
+        cq.Workplane().add(cq.Solid.makeLoft([col_rr(li, z0 + 0.6, z0 + 1).faces("<Z").wires().val(),
+                                              col_rr(CX - t, z0 + 0.6 + (CX - t - li), z0 + 99).faces("<Z").wires().val()], True))).union(
+        col_rr(CX - t, z0 + 0.6 + (CX - t - li) - 0.01, z0 + 20))
+    lip = lip_o.cut(lip_i).intersect(box(-500, 500, -500, 500, z0 - 5, z0 + 6))
+    c = c.union(lip)
+    # food-level slot (the natural-PETG hopper wall shows through)
+    w, za, zb_ = p["level_slot"]
+    c = c.cut(cq.Workplane("XZ").sketch().rect(w, zb_ - za).vertices().fillet(w / 2 - 0.05).finalize()
+              .extrude(-(t + 2)).translate((0, CY0 - 1, (za + zb_) / 2)))
     return c
 
 

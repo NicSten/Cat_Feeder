@@ -21,18 +21,19 @@ hl, hr, hdims = F.make_housing_halves()
 hood_shell, hood_right = F.make_hood_parts()
 lid_shell_c, lid_right_c = F.lid_body(closed=True)
 hopper, ztop, hg = F.make_hopper()
+skin_l, skin_r = F.make_hood_skins()
 
 # name: (workplane, material, print-down direction, colour)
 PETG, TPU, ASA = "PETG", "TPU 95A", "PETG or ASA"
 parts = {
-    "01_base_front":        (F.make_base_front(),      PETG, (0, 0, -1), "#5b6770"),
-    "02_base_rear":         (F.make_base_rear(),       PETG, (0, 0, 1),  "#5b6770"),
+    "01_base_front":        (F.make_base_front(),      PETG, (0, 0, -1), "#33373a"),
+    "02_base_rear":         (F.make_base_rear(),       PETG, (0, 0, 1),  "#33373a"),
     "03_base_rear_cover":   (F.make_base_rear_cover(), PETG, (0, 0, -1), "#7d8a93"),
     "04_rfid_cover":        (F.make_rfid_cover(),      PETG, (0, 0, -1), "#7d8a93"),
     "05_hood_shell":        (hood_shell,               ASA,  (-1, 0, 0), "#e8e4da"),
     "06_hood_side_right":   (hood_right,               ASA,  (-1, 0, 0), "#e8e4da"),
-    "07_coil_frame":        (F.make_coil_frame(),      ASA,  (0, -F.N_vec[0], -F.N_vec[1]), "#c9a227"),
-    "08_coil_cover":        (F.make_coil_cover(),      ASA,  (0, -F.N_vec[0], -F.N_vec[1]), "#8f7a2a"),
+    "07_coil_frame":        (F.make_coil_frame(),      ASA,  (0, -F.N_vec[0], -F.N_vec[1]), "#2a2d30"),
+    "08_coil_cover":        (F.make_coil_cover(),      ASA,  (0, -F.N_vec[0], -F.N_vec[1]), "#2a2d30"),
     "09_lid_shell":         (lid_shell_c,              PETG, (-1, 0, 0), "#7fb3d5"),
     "10_lid_side_right":    (lid_right_c,              PETG, (1, 0, 0),  "#7fb3d5"),
     "11_servo_coupler":     (F.make_coupler(),         PETG, (-1, 0, 0), "#d35400"),
@@ -45,7 +46,11 @@ parts = {
     "18_wiper_flap":        (F.make_flap(),            TPU,  (0, -1, 0), "#c0392b"),
     "21_hall_bracket":      (F.make_hall_bracket(),    PETG, (1, 0, 0),  "#d35400"),
     "19_hopper":            (hopper,                   PETG, (0, 0, 1),  "#dfe9ef"),
-    "20_hopper_lid":        (F.make_hopper_lid(ztop, hg), PETG, (0, 0, 1), "#b8c7d1"),
+    "20_hopper_lid":        (F.make_hopper_lid(ztop, hg), PETG, (0, 0, 1), "#33373a"),
+    "22_hood_skin_left":    (skin_l,                   ASA,  (-1, 0, 0), "#ece8df"),
+    "23_hood_skin_right":   (skin_r,                   ASA,  (1, 0, 0),  "#ece8df"),
+    "24_column_lower":      (F.make_column_lower(),    ASA,  (0, 0, 1),  "#ece8df"),
+    "25_column_upper":      (F.make_column_upper(ztop), ASA, (0, 0, 1),  "#ece8df"),
 }
 keep = F.keepouts()
 print(f"built {len(parts)} parts in {time.time()-t0:.0f}s")
