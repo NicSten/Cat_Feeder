@@ -4,7 +4,7 @@ A working local prototype: responsive browser app, authenticated HTTP service,
 SQLite command/event storage, durable notification outbox, and a simulated
 feeder. Node.js 24+ is required. No cloud account is needed for local development.
 
-Only **Phase 1 (MVP)** is active. Phases 2 (competitor capabilities) and 3 (unmet
+This service and app are **phase 4** of the MVP (see docs/FEATURE_PHASES.md). Phases 5 (competitor capabilities) and 6 (unmet
 owner needs) remain locked until explicitly unlocked by the user. See
 [feature scope](../docs/FEATURE_PHASES.md) and the short
 [MVP validation checklist](../docs/MVP_VALIDATION.md).

@@ -10,11 +10,11 @@ function setup(t) {
   return { store, device, report: (revision, settings = simulatorDefaults()) => store.heartbeat(device.id, heartbeat({ revision, settings })) };
 }
 test('only MVP features are unlocked and the phase manifest is immutable', () => {
-  assert.equal(release.activePhase, 1);
-  assert.deepEqual(release.phases.map(p => p.state), ['active', 'locked', 'locked']);
-  for (const feature of release.features) { assert.equal(feature.phase, 1); assert.ok(featureEnabled(feature.id)); }
+  assert.equal(release.activePhase, 4);
+  assert.deepEqual(release.phases.map(p => p.state), ['active', 'active', 'active', 'active', 'locked', 'locked']);
+  for (const feature of release.features) { assert.ok(feature.phase <= 4); assert.ok(featureEnabled(feature.id)); }
   assert.equal(featureEnabled('unknown-feature'), false);
-  assert.throws(() => { release.phases[1].state = 'active'; }, TypeError);
+  assert.throws(() => { release.phases[4].state = 'active'; }, TypeError);
 });
 test('settings require a reported baseline; desired state is never presented as applied', t => {
   const { store, device, report } = setup(t);

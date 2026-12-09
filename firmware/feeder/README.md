@@ -1,11 +1,24 @@
 # Feeder firmware (MVP)
 
+Features are compiled in by **deployment phase** (`include/phases.h`, details in
+[`docs/FEATURE_PHASES.md`](../../docs/FEATURE_PHASES.md)):
+
+| Env | Phase | Adds |
+| --- | --- | --- |
+| `phase1` | Core feeding | rotor + homing, FEED button, LED, light bar, console, NTP schedule |
+| `phase2` | Cat access | FDX-B reader, chip allow-list, lid servo |
+| `phase3` (= `esp32dev`) | Local web page | http://catfeeder.local |
+| `esp32dev_nowifi` | bench | newest phase without Wi-Fi (no schedule, no web page) |
+
+New features go inside an `#if FEATURE_...` block for their phase.
+
 PlatformIO / Arduino for the ESP32 DevKitC. Pin map in `include/config.h` matches drawing CF-E-001.
 
 ```
 cp include/secrets.h.example include/secrets.h   # Wi-Fi credentials (git-ignored)
-pio run -e esp32dev -t upload && pio device monitor
-pio test -e native                                # host unit tests (RFID parser, lid rule, schedule)
+pio run -e phase1 -t upload && pio device monitor  # flash the phase that matches your wiring
+pio test -e native                                # RFID parser unit tests (PlatformIO)
+bash tests/host/run.sh                            # all host tests, incl. per-phase feature flags
 ```
 
 Type `help` in the monitor for the console. With Wi-Fi set up, the web page is at http://catfeeder.local. Full bring-up and calibration steps are in

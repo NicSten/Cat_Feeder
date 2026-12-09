@@ -2,7 +2,7 @@
 
 ## Ownership
 
-Only Phase 1 is unlocked. [FEATURE_PHASES.md](FEATURE_PHASES.md) is the canonical
+Phases 1–4 (the MVP) are open; 5 and 6 are locked. [FEATURE_PHASES.md](FEATURE_PHASES.md) is the canonical
 feature boundary; [MVP_VALIDATION.md](MVP_VALIDATION.md) controls the small
 validation sequence. The implementation sequence below describes MVP work,
 not permission to start competitor or owner-wishlist features.

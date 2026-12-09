@@ -3,8 +3,8 @@
 GitHub is the source of truth for code, setup, scope, known limitations and the
 next steps. No AI chat, cloud snapshot or external artifact is needed to resume
 software development. Read `AGENTS.md`, `FEATURE_PHASES.md` and
-`MVP_VALIDATION.md` first. Phase 1 remains active; phases 2 and 3 are locked until
-the owner explicitly unlocks each one. Product/enclosure design stays with Claude.
+`MVP_VALIDATION.md` first. Phases 1–4 are the MVP; phases 5 and 6 are locked until
+Nic explicitly unlocks each one.
 
 ## Reproduce the development environment
 
@@ -35,6 +35,7 @@ For firmware builds, activate the Python environment and run from
 ```sh
 pio test -e native
 pio run -e esp32dev_nowifi
+pio run -e phase1   # also phase2, phase3; see docs/FEATURE_PHASES.md
 # Wi-Fi compilation with documented example values (not real credentials):
 # copy include/secrets.h.example to ignored include/secrets.h only if absent,
 # then run pio run -e esp32dev. Preserve any existing real secrets.h.
@@ -65,12 +66,9 @@ See `software/README.md` for binding, HTTPS, VAPID configuration and operation.
   schedule/cat settings, browser app, simulator and notification retry outbox.
 - Later phases remain locked in code and documented separately.
 
-This work is published separately on `codex/phase-1-mvp`, based on commit
-`12a3eaa`. Newer work on `main`, including the LAN firmware web page and RFID
-motor-noise guard, has not been merged into this branch. The attempted local
-merge was cancelled at the owner's request. Reconcile overlapping firmware
-changes in a future review before merging; do not replace `main` with this
-branch or force-push it. Nothing in this branch authorizes a merge to `main`.
+This work was first published on `codex/phase-1-mvp` and has been merged into
+`main` together with the LAN web page, RFID noise guard and light bar. The
+firmware is organised by deployment phase (`include/phases.h`).
 
 ## What is not finished
 
@@ -83,5 +81,5 @@ replaying unmeasured food.
 
 Physical calibration, motor/servo power and lid checks, real chip reads, public
 HTTPS deployment and real-phone push delivery remain open. Keep those boxes
-unchecked in `MVP_VALIDATION.md` until real evidence exists. Do not unlock Phase 2
-or 3 merely because local or GitHub tests pass.
+unchecked in `MVP_VALIDATION.md` until real evidence exists. Do not unlock phase 5
+or 6 merely because local or GitHub tests pass.

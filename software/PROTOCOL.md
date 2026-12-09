@@ -111,6 +111,6 @@ but does not model scheduled meals or physical RFID/lid behavior.
 
 ## Phase boundaries
 
-`GET /api/release` describes Phase 1 and the two locked later phases. No endpoint
+`GET /api/release` describes MVP phases 1–4 and the two locked later phases (5, 6). No endpoint
 can unlock a phase. Unknown features are unavailable; future feature work needs
 a user-authorized, code-reviewed change to the phase manifest and phase plan.

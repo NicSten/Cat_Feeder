@@ -6,7 +6,7 @@ _Rev B, 2026-12-09 (Concept A enclosure, front light bar added). Drawings: [CF-E
 
 The MVP is one ESP32 DevKitC on a single 5 V USB-C rail driving five loads: the 28BYJ-48 rotor stepper (through a ULN2003 board), the MG90S lid servo, the A3144 rotor-home hall sensor, the 134.2 kHz FDX-B reader (on its own 9 V boost), and a manual-feed button plus status LED. Everything except the motors, sensor and reader lives in the rear electronics bay of `base_rear`, as the CAD already plans.
 
-**What the MVP does:** homes the rotor on the hall flag, dispenses N portions (60° each) on a Wi-Fi/NTP schedule or a button press, reads the cat's chip, and closes the lid when a chip not on the allow-list is present. Weighing, hopper level and an app are phase 2; pins are reserved for them.
+**What the MVP does:** homes the rotor on the hall flag, dispenses N portions (60° each) on a Wi-Fi/NTP schedule or a button press, reads the cat's chip, and closes the lid when a chip not on the allow-list is present. Firmware is flashed in phases (core feeding, then cat access, then the web page; see `docs/FEATURE_PHASES.md`). Weighing and hopper level are later, locked phases; pins are reserved for them.
 
 **Assumptions and substitutions** (swap freely from your parts bin):
 
@@ -58,7 +58,7 @@ The first seven lines are already in the Cat Feeder BOM sheet; everything from t
 
 **Bench-only extras:** breadboard, jumper wires, a multimeter, and ideally a bench supply with current limit (5.0 V, 2.5 A).
 
-**Phase 2 (pins reserved):** HX711 + 1–5 kg load cell under the bowl (GPIO 35/19), IR reflective sensor for hopper level (GPIO 39), DS3231 RTC or 0.96″ OLED on I²C (GPIO 21/22).
+**Later phases (pins reserved):** HX711 + 1–5 kg load cell under the bowl (GPIO 35/19), IR reflective sensor for hopper level (GPIO 39), DS3231 RTC or 0.96″ OLED on I²C (GPIO 21/22).
 
 ## Wiring diagram and pin map
 
@@ -78,7 +78,7 @@ The first seven lines are already in the Cat Feeder BOM sheet; everything from t
 | Light bar | 18 | J3-9 | LED2 DIN via R5 330 Ω | WS2812B; 3.3 V data drives 5 V pixels fine at this length |
 | 5 V in | — | J2-19 (5V) | +5V rail via D1 SS14 | Blocks back-feed into the USB port |
 | GND | — | J2-14 | Star ground on PCB1 | |
-| Reserved | 21, 22, 35, 19, 39 | J3-6, J3-3, J2-6, J3-8, J2-4 | Phase 2 | I²C, HX711, hopper level |
+| Reserved | 21, 22, 35, 19, 39 | J3-6, J3-3, J2-6, J3-8, J2-4 | Later phase | I²C, HX711, hopper level |
 
 Strapping pins 0, 2, 5, 12 and 15 are left free, so nothing on the harness can stop the board from booting or flashing.
 
@@ -182,10 +182,13 @@ The starter firmware is the PlatformIO project in [`firmware/feeder`](../firmwar
 **Build, flash, monitor:**
 
 ```
-pio run -e esp32dev -t upload          # build + flash over micro-USB
+pio run -e phase1 -t upload            # first bring-up: rotor, button, LED, schedule
+pio run -e phase2 -t upload            # + RFID reader and lid servo
+pio run -e esp32dev -t upload          # newest phase (3: + web page)
 pio device monitor                     # 115200 baud console
 pio run -e esp32dev_nowifi -t upload   # bench build, no Wi-Fi/schedule
-pio test -e native                     # host unit tests: RFID parser, lid rule, schedule
+pio test -e native                     # host unit tests: RFID parser
+bash tests/host/run.sh                 # host tests: control, schedule, lid rule, phases
 ```
 
 If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it starts writing.
@@ -223,7 +226,7 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 3. Fill the hopper, `feed 32` into a container, weigh it. The rotor is volumetric (679 steps = exactly 60°), so only change `spp N` if you want a different effective portion.
 4. If the motor skips with a full hopper, lower `STEP_RATE_HZ` to 350.
 
-**Phase 2 code:** MQTT or Home Assistant for logs, a per-cat feed log, and the HX711 bowl scale to confirm a portion landed.
+**Later-phase ideas (locked):** MQTT or Home Assistant for logs, a per-cat feed log, and the HX711 bowl scale to confirm a portion landed.
 
 ## Risks and open items
 
