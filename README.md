@@ -1,5 +1,7 @@
 # Cat Feeder
 
+**Building one?** Start with the [step-by-step build guide](docs/BUILD_GUIDE.md).
+
 Automatic microchip cat feeder: ESP32, USB-C 5 V, 1/32-cup portions, 3D-printed body (no supports), and a 134.2 kHz FDX-B RFID lid lock.
 
 | Folder | Contents |
