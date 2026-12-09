@@ -12,11 +12,14 @@ python3 build.py out      # parts, checks, STL/STEP, report.json (~30 s)
 python3 render.py out     # renders
 ```
 
+**Batch printing:** `python3 plates.py out ../plates` groups the parts onto 14 build plates (256 mm bed) and writes the `.3mf` plates plus a plate table to [`mechanical/plates/`](plates/PLATES.md). Rerun it after any CAD change.
+
 ## Folders
 | Folder | Contents |
 |---|---|
 | `stl/` | One STL per printed part, **already oriented for printing** (bed = Z0) |
 | `step/` | `cat_feeder_assembly.step` (all parts plus red keep-out volumes for the purchased parts), plus one STEP per part in assembly position |
+| `../plates/` (committed) | 14 batch-print plates as `.3mf`, `PLATES.md` table, preview image |
 | `renders/` | Assembly (lid open and closed), rear, exploded, two cross-sections, print-orientation sheet |
 | `report.json` | Machine-readable verification results |
 
