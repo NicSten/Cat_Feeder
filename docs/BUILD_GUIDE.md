@@ -53,23 +53,20 @@ Then order everything in [`BOM.md`](BOM.md). The [Cutting the cost](BOM.md#cutti
    ```
    This writes one STL per part to `out/stl/`, already oriented for printing (bed = Z0), and runs the fit checks (~30 s).
 
-2. **Use the batch print plates.**
-   > **Placeholder:** the parts are being grouped into a few combined print plates (one per material and colour, so you swap filament as little as possible). When that work lands, the plate files and their list will be in `mechanical/plates/` and this step will link to them. Until then, print the single-part STLs from `out/stl/` using the grouping below.
+2. **Use the batch print plates.** The 25 parts are grouped onto **14 print plates** in [`mechanical/plates/`](../mechanical/plates/PLATES.md): one material and colour per plate, so the whole build needs only four spools. Each plate is a `.3mf` with the parts already placed and oriented for a 256 × 256 mm bed (Bambu X1/P1/A1 class). The [plate list](../mechanical/plates/PLATES.md) gives each plate's parts, filament, layer heights and time (≈3.4 kg and ≈130 h in total). For a smaller bed, regenerate them with `python3 plates.py out ../plates --bed X Y Z` from `mechanical/source`.
 
-   | Plate group | Filament | Parts (#) |
-   | --- | --- | --- |
-   | Food-contact | Natural **food-safe** PETG | 12 chute, 14/15 housing L/R, 16 rotor ×2 (one spare), 19 hopper |
-   | Charcoal, big | Charcoal PETG | 01 base front, 02 base rear, 20 cap |
-   | Charcoal, small | Charcoal PETG | 07 coil frame, 08 coil cover, 09 lid shell, 10 lid right plate |
-   | Hidden | Any PETG | 03 bay cover, 04 RFID cover, 05 hood shell, 06 hood right wall, 11 servo coupler, 13 tower, 17 flag axle, 21 hall bracket |
-   | Skins | Oat matte PETG or ASA | 22/23 hood skin L/R, 24 column lower, 25 column upper |
-   | Flexible | TPU 95A | 18 wiper flap |
+   | Spool | Plates |
+   | --- | --- |
+   | Natural **food-safe** PETG | P08 hopper + chute, P09 metering parts (housings, rotor + spare, coupler, flag axle, hall bracket, base cover) |
+   | Charcoal PETG | P01 base front, P02 base rear + RFID cover, P03 coil frame + cover, P04 cap |
+   | Oat matte PETG or ASA | P05 hood shell + lid, P06 hood and lid right plates, P07 tower, P10/P11 hood skins, P12/P13 column |
+   | TPU 95A | P14 wiper flap + spare |
 
-3. **Slicer settings.** Supports **OFF** for every part. Use the per-part layer height, walls and infill from the [print settings table](../mechanical/README.md#print-settings-all-parts-supports-off). Small precise parts (rotor, coupler, flag axle, hall bracket) use 0.12–0.16 mm layers, so if they share a plate with big parts, use per-object settings or print them separately.
-4. **Print order.** Start with the food-contact parts and the tower: you need them first for the metering test in Stage 6. Print the skins last; they are cosmetic.
+3. **Slicer settings.** Supports **OFF** for every part. Use the per-part layer height, walls and infill from the [print settings table](../mechanical/README.md#print-settings-all-parts-supports-off). Plates that mix layer heights (P02, P08, P09) list a height per part: set them as per-object settings in the slicer.
+4. **Print order.** Start with P08, P09 and P07 (food path, metering parts and tower): you need them first for the metering test in Stage 6. Print the skins last; they are cosmetic.
 5. **After printing:** remove brims, clean every hole with a drill bit by hand, and test-fit the rotor in the housing halves (it should spin freely with a little play). Keep food-contact parts clean and do not use release agents on them.
 
-**Check:** 26 printed pieces (25 parts + spare rotor), nothing warped. Lay the base front and base rear together: the 45° scarf joint should close without a gap.
+**Check:** 27 printed pieces (25 parts + spare rotor + spare wiper flap), nothing warped. Lay the base front and base rear together: the 45° scarf joint should close without a gap.
 
 ---
 
