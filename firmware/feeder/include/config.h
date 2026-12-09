@@ -1,4 +1,5 @@
 #pragma once
+#include <stdint.h>
 // Pins and tuning. Which features are compiled in is decided by phases.h.
 // ---------------------------------------------------------------------------
 // Pin map: must match drawing CF-E-001 (electronics/drawings)
@@ -13,6 +14,7 @@ constexpr int PIN_RFID_RX  = 16;   // FDX-B reader TX (via BAT54 + 10k pull-up)
 constexpr int PIN_RFID_TX  = 17;   // unused (reader is TX-only)
 constexpr int PIN_BUTTON   = 4;    // feed button to GND, internal pull-up
 constexpr int PIN_LED      = 23;   // status LED via 330R
+constexpr int PIN_LIGHTBAR = 18;   // WS2812B data (hood light bar) via 330R
 
 // ---------------------------------------------------------------------------
 // Rotor / portioning
@@ -56,3 +58,7 @@ constexpr bool RFID_IGNORE_WHILE_MOVING = true;
 
 // Web page on http://catfeeder.local (home LAN only, no login)
 constexpr const char* HOSTNAME = "catfeeder";
+
+// Front light bar (WS2812B behind the hood slot). Set LIGHTBAR_PIXELS to 0 if not fitted.
+#define LIGHTBAR_PIXELS 2                       // a macro so phases.h can test it with #if
+constexpr uint8_t LIGHTBAR_BRIGHTNESS = 40;     // of 255; keep it gentle for cats at night

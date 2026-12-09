@@ -53,11 +53,14 @@
 <text x="412.50" y="264.92" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">F</text>
 <polyline points="5.00,240.83 10.00,240.83" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>
 <polyline points="410.00,240.83 415.00,240.83" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>
-<path d="M139.60,236.02 L63.98,236.01 L63.99,223.98 L151.62,224.00 L139.60,236.02 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
-<path d="M186.41,236.02 L139.58,236.00 L151.59,223.98 L186.42,223.99 L186.41,236.02 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
+<path d="M129.60,133.22 L129.59,71.59 L196.81,71.59 L196.82,133.20 L195.76,133.22 L195.75,135.02 L130.66,135.02 L130.64,133.22 L129.60,133.22 Z " fill="#f7f5f0" fill-opacity="1" fill-rule="evenodd" stroke="#c9c4b8" stroke-width="0.3"/>
+<path d="M136.25,174.42 L129.58,174.40 L129.59,133.38 L196.81,133.38 L196.82,224.61 L146.39,224.62 L146.38,178.82 L136.27,178.82 L136.25,174.42 Z " fill="#f7f5f0" fill-opacity="1" fill-rule="evenodd" stroke="#c9c4b8" stroke-width="0.3"/>
+<path d="M146.41,224.02 L61.89,224.00 L61.89,213.02 L62.08,211.58 L62.44,210.59 L86.34,170.77 L87.55,169.35 L88.48,168.72 L91.32,167.51 L95.92,166.33 L100.19,165.73 L104.50,165.57 L109.20,165.88 L113.84,166.71 L118.35,168.06 L122.33,169.72 L126.12,171.78 L128.49,173.39 L129.55,173.96 L130.52,174.26 L131.66,174.38 L140.80,174.38 L142.05,174.52 L143.24,174.94 L144.30,175.61 L145.19,176.50 L145.86,177.56 L146.28,178.75 L146.42,180.00 L146.41,224.02 Z " fill="#f7f5f0" fill-opacity="1" fill-rule="evenodd" stroke="#c9c4b8" stroke-width="0.3"/>
+<path d="M63.60,236.02 L61.58,234.00 L61.58,224.60 L62.20,223.98 L149.22,224.00 L137.20,236.02 L63.60,236.02 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
+<path d="M194.76,236.02 L137.18,236.00 L149.20,223.98 L196.20,223.98 L196.82,224.60 L196.82,234.00 L194.76,236.02 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M146.38,224.01 L146.38,133.42 L136.00,133.42 L135.98,131.79 L192.01,131.79 L192.00,133.42 L182.42,133.42 L182.41,224.02 L146.38,224.01 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M172.18,131.82 L172.16,133.42 L156.56,133.42 L156.54,131.82 L135.98,131.81 L135.99,71.38 L192.02,71.39 L192.02,131.81 L172.18,131.82 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
-<path d="M170.82,74.62 L170.80,77.02 L157.20,77.02 L157.18,74.62 L137.06,74.62 L136.98,70.86 L135.98,70.86 L135.96,71.42 L132.00,71.42 L131.98,70.20 L192.02,70.19 L192.01,70.86 L191.02,70.86 L190.95,74.62 L170.82,74.62 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
+<path d="M137.04,71.42 L129.59,71.42 L129.58,70.19 L130.80,68.98 L195.60,68.98 L196.82,70.20 L196.80,71.42 L190.96,71.42 L190.94,74.62 L170.82,74.62 L170.80,77.02 L157.20,77.02 L157.18,74.62 L137.06,74.62 L137.04,71.42 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M151.20,156.23 L151.19,133.38 L176.81,133.39 L176.81,156.23 L151.20,156.23 Z M162.56,143.95 L162.37,144.40 L162.37,145.20 L162.51,145.58 L163.05,146.18 L163.80,146.47 L164.20,146.47 L164.95,146.18 L165.49,145.58 L165.66,144.94 L165.63,144.40 L165.49,144.02 L164.95,143.42 L164.60,143.23 L163.80,143.13 L163.05,143.42 L162.56,143.95 Z M154.32,135.74 L153.91,135.96 L153.76,136.56 L154.03,136.94 L154.48,137.06 L154.89,136.84 L155.04,136.24 L154.77,135.86 L154.32,135.74 Z M154.32,152.54 L153.91,152.76 L153.76,153.36 L154.03,153.74 L154.48,153.86 L154.89,153.64 L155.04,153.04 L154.77,152.66 L154.32,152.54 Z M172.96,136.56 L173.37,137.02 L173.83,137.02 L174.18,136.71 L174.24,136.24 L173.83,135.78 L173.37,135.78 L173.02,136.09 L172.96,136.56 Z M173.52,152.54 L173.02,152.89 L172.96,153.36 L173.23,153.74 L173.68,153.86 L174.18,153.51 L174.24,153.04 L173.97,152.66 L173.52,152.54 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M119.98,195.82 L159.39,156.40 L170.42,156.40 L170.41,156.97 L120.00,207.38 L119.98,195.82 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M144.01,224.02 L63.98,224.00 L63.99,222.38 L67.82,222.38 L67.82,213.51 L65.49,213.48 L90.76,171.42 L90.95,171.87 L93.41,171.07 L96.01,170.42 L99.98,169.79 L102.66,169.60 L106.01,169.63 L109.35,169.95 L113.29,170.72 L115.87,171.46 L119.63,172.90 L122.63,174.40 L125.48,176.15 L128.70,178.57 L130.69,180.36 L133.43,183.30 L135.85,186.52 L137.27,188.79 L139.10,192.37 L140.54,196.13 L141.58,200.01 L142.05,202.65 L142.40,206.66 L142.41,208.02 L140.18,208.02 L140.18,222.38 L144.01,222.38 L144.01,224.02 Z M103.08,207.52 L102.96,208.00 L103.08,208.48 L103.63,208.97 L104.37,208.97 L104.92,208.48 L105.01,207.75 L104.59,207.14 L104.13,206.97 L103.63,207.03 L103.08,207.52 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
@@ -67,22 +70,25 @@
 <path d="M99.79,211.73 L99.02,210.61 L98.54,209.34 L98.38,208.00 L98.54,206.66 L99.02,205.39 L99.80,204.27 L100.81,203.37 L102.01,202.75 L103.32,202.42 L104.68,202.42 L106.00,202.75 L107.19,203.37 L108.21,204.27 L108.98,205.39 L109.46,206.65 L109.62,208.00 L109.46,209.34 L108.98,210.61 L108.20,211.73 L107.19,212.63 L105.99,213.25 L104.68,213.58 L103.32,213.58 L102.00,213.25 L100.81,212.63 L99.79,211.73 Z M99.23,208.33 L99.48,208.79 L99.79,209.05 L99.68,207.63 L99.79,206.95 L99.30,207.48 L99.23,208.33 Z M108.21,206.95 L108.34,208.00 L108.21,209.05 L108.64,208.62 L108.82,208.00 L108.67,207.42 L108.21,206.95 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
 <path d="M86.13,225.22 L81.16,207.98 L126.85,207.99 L121.88,225.22 L86.13,225.22 Z " fill="#f6f6f6" fill-opacity="1" fill-rule="evenodd" stroke="#b0b0b0" stroke-width="0.25" stroke-dasharray="1,0.8"/>
 <polyline points="60.00,236.00 204.00,236.00" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round"/>
-<rect x="148.00" y="225.60" width="36.00" height="9.20" rx="0" fill="#888" fill-opacity="0.08" stroke="#888" stroke-width="0.45" stroke-dasharray="1.5,0.8"/>
+<rect x="145.60" y="225.60" width="48.80" height="9.20" rx="0" fill="#888" fill-opacity="0.08" stroke="#888" stroke-width="0.45" stroke-dasharray="1.5,0.8"/>
 <rect x="65.60" y="232.00" width="12.80" height="4.00" rx="0" fill="#1565c0" fill-opacity="0.35" stroke="#1565c0" stroke-width="0.45"/>
 <rect x="154.00" y="136.00" width="18.40" height="11.20" rx="0" fill="#c62828" fill-opacity="0.45" stroke="#c62828" stroke-width="0.45"/>
 <rect x="157.60" y="134.00" width="12.80" height="4.40" rx="0" fill="#2e7d32" fill-opacity="0.45" stroke="#2e7d32" stroke-width="0.45" stroke-dasharray="1,0.6"/>
 <rect x="101.60" y="205.60" width="4.80" height="9.20" rx="0" fill="#ef6c00" fill-opacity="0.5" stroke="#ef6c00" stroke-width="0.45"/>
 <rect x="158.40" y="228.00" width="11.20" height="6.00" rx="0" fill="#6a1b9a" fill-opacity="0.5" stroke="#6a1b9a" stroke-width="0.45"/>
-<rect x="178.40" y="230.40" width="6.40" height="2.40" rx="0" fill="#c62828" fill-opacity="0.5" stroke="#c62828" stroke-width="0.45"/>
+<rect x="188.80" y="230.40" width="6.40" height="2.40" rx="0" fill="#c62828" fill-opacity="0.5" stroke="#c62828" stroke-width="0.45"/>
+<rect x="193.60" y="228.00" width="3.20" height="4.80" rx="0" fill="#111" fill-opacity="0.5" stroke="#111" stroke-width="0.45"/>
+<rect x="91.01" y="168.23" width="2.40" height="1.60" rx="0" fill="#00897b" fill-opacity="0.8" stroke="#00897b" stroke-width="0.45"/>
 <path d="M62.06,211.44 L87.33,169.36 L90.78,171.42 L65.52,213.50 L62.06,211.44 Z " fill="#f3d36b" fill-opacity="0.55" fill-rule="evenodd" stroke="#b8860b" stroke-width="0.25"/>
 <polyline points="178.00,225.60 178.00,156.00 170.00,147.20" fill="none" stroke="#c62828" stroke-width="0.6" stroke-dasharray="2,1" stroke-linejoin="round"/>
+<polyline points="178.00,225.60 178.00,212.00 104.21,176.00 93.41,169.03" fill="none" stroke="#00897b" stroke-width="0.5" stroke-dasharray="1,1" stroke-linejoin="round"/>
 <polyline points="150.40,235.00 72.00,235.00" fill="none" stroke="#ef6c00" stroke-width="0.6" stroke-dasharray="2,1" stroke-linejoin="round"/>
 <polyline points="100.80,235.00 100.80,224.00 103.20,214.80" fill="none" stroke="#ef6c00" stroke-width="0.6" stroke-dasharray="2,1" stroke-linejoin="round"/>
 <polyline points="72.00,235.00 70.80,232.00 70.80,224.00 76.00,212.00" fill="none" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="2,1" stroke-linejoin="round"/>
 <text x="12.00" y="20.00" font-size="3.0" text-anchor="start" font-weight="bold" fill="#111">VIEW A — RIGHT SIDE ELEVATION</text>
-<text x="12.00" y="24.00" font-size="2.1" text-anchor="start" font-weight="normal" fill="#888">scale 1:2.5 · cat side (front) at left · lid shown open</text>
+<text x="12.00" y="24.00" font-size="2.1" text-anchor="start" font-weight="normal" fill="#888">scale 1:2.5 · cat side (front) at left · lid open · exterior skin shown pale</text>
 <text x="64.00" y="240.50" font-size="2.0" text-anchor="start" font-weight="normal" fill="#888">FRONT (cat)</text>
-<text x="186.40" y="240.50" font-size="2.0" text-anchor="end" font-weight="normal" fill="#888">REAR</text>
+<text x="196.80" y="240.50" font-size="2.0" text-anchor="end" font-weight="normal" fill="#888">REAR</text>
 <polyline points="196.00,100.00 172.40,141.60" fill="none" stroke="#c62828" stroke-width="0.25" stroke-linejoin="round"/>
 <circle cx="172.40" cy="141.60" r="0.60" fill="#c62828" fill-opacity="1" stroke="#c62828" stroke-width="0.35"/>
 <circle cx="196.00" cy="100.00" r="3.00" fill="white" fill-opacity="1" stroke="#c62828" stroke-width="0.4"/>
@@ -107,10 +113,18 @@
 <circle cx="164.00" cy="231.20" r="0.60" fill="#6a1b9a" fill-opacity="1" stroke="#6a1b9a" stroke-width="0.35"/>
 <circle cx="150.00" cy="244.00" r="3.00" fill="white" fill-opacity="1" stroke="#6a1b9a" stroke-width="0.4"/>
 <text x="150.00" y="245.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#6a1b9a">1</text>
-<polyline points="196.00,230.00 184.80,231.60" fill="none" stroke="#c62828" stroke-width="0.25" stroke-linejoin="round"/>
-<circle cx="184.80" cy="231.60" r="0.60" fill="#c62828" fill-opacity="1" stroke="#c62828" stroke-width="0.35"/>
-<circle cx="196.00" cy="230.00" r="3.00" fill="white" fill-opacity="1" stroke="#c62828" stroke-width="0.4"/>
-<text x="196.00" y="231.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#c62828">5</text>
+<polyline points="205.00,238.00 192.00,231.60" fill="none" stroke="#c62828" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="192.00" cy="231.60" r="0.60" fill="#c62828" fill-opacity="1" stroke="#c62828" stroke-width="0.35"/>
+<circle cx="205.00" cy="238.00" r="3.00" fill="white" fill-opacity="1" stroke="#c62828" stroke-width="0.4"/>
+<text x="205.00" y="239.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#c62828">5</text>
+<polyline points="205.00,222.00 195.20,228.80" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="195.20" cy="228.80" r="0.60" fill="#111" fill-opacity="1" stroke="#111" stroke-width="0.35"/>
+<circle cx="205.00" cy="222.00" r="3.00" fill="white" fill-opacity="1" stroke="#111" stroke-width="0.4"/>
+<text x="205.00" y="223.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#111">6</text>
+<polyline points="30.00,120.00 92.21,169.03" fill="none" stroke="#00897b" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="92.21" cy="169.03" r="0.60" fill="#00897b" fill-opacity="1" stroke="#00897b" stroke-width="0.35"/>
+<circle cx="30.00" cy="120.00" r="3.00" fill="white" fill-opacity="1" stroke="#00897b" stroke-width="0.4"/>
+<text x="30.00" y="121.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#00897b">15</text>
 <polyline points="196.00,170.00 178.00,188.00" fill="none" stroke="#c62828" stroke-width="0.25" stroke-linejoin="round"/>
 <circle cx="178.00" cy="188.00" r="0.60" fill="#c62828" fill-opacity="1" stroke="#c62828" stroke-width="0.35"/>
 <circle cx="196.00" cy="170.00" r="3.00" fill="white" fill-opacity="1" stroke="#c62828" stroke-width="0.4"/>
@@ -119,135 +133,140 @@
 <circle cx="120.00" cy="235.00" r="0.60" fill="#ef6c00" fill-opacity="1" stroke="#ef6c00" stroke-width="0.35"/>
 <circle cx="120.00" cy="244.00" r="3.00" fill="white" fill-opacity="1" stroke="#ef6c00" stroke-width="0.4"/>
 <text x="120.00" y="245.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#ef6c00">13</text>
-<path d="M210.00,156.42 L209.99,68.79 L294.01,68.79 L294.01,156.41 L210.00,156.42 Z M275.03,149.60 L274.46,149.92 L274.25,150.35 L274.24,150.70 L274.63,151.35 L275.34,151.53 L275.73,151.38 L276.06,151.03 L276.15,150.33 L275.76,149.75 L275.03,149.60 Z M286.30,120.90 L287.01,121.17 L287.76,121.08 L288.10,120.90 L288.60,120.33 L288.73,119.98 L288.73,119.22 L288.60,118.87 L288.10,118.30 L287.76,118.12 L287.01,118.03 L286.64,118.12 L286.02,118.55 L285.67,119.22 L285.63,119.65 L285.80,120.33 L286.30,120.90 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
-<path d="M210.00,80.82 L209.99,33.98 L294.02,33.99 L294.01,80.82 L288.80,80.82 L288.78,78.82 L285.62,78.82 L285.60,80.82 L210.00,80.82 Z M251.66,39.64 L251.01,39.80 L250.42,40.11 L249.92,40.56 L249.54,41.11 L249.30,41.73 L249.22,42.40 L249.30,43.07 L249.54,43.69 L249.92,44.24 L250.42,44.69 L251.01,45.00 L251.66,45.16 L252.34,45.16 L252.99,45.00 L253.58,44.69 L254.08,44.24 L254.46,43.69 L254.70,43.07 L254.78,42.40 L254.70,41.73 L254.46,41.11 L254.08,40.56 L253.58,40.11 L252.99,39.80 L252.34,39.64 L251.66,39.64 Z M270.91,70.26 L270.48,70.42 L233.52,70.42 L233.09,70.26 L232.64,70.42 L227.22,70.42 L227.22,72.38 L276.78,72.38 L276.78,70.42 L271.36,70.42 L270.91,70.26 Z M232.85,40.46 L232.50,40.77 L232.44,41.24 L232.85,41.70 L233.31,41.70 L233.72,41.24 L233.66,40.77 L233.31,40.46 L232.85,40.46 Z M251.94,75.46 L252.26,75.40 L252.55,75.16 L252.66,74.80 L252.53,74.42 L251.42,74.49 L251.43,75.12 L251.94,75.46 Z M223.36,74.67 L223.49,75.21 L223.91,75.45 L224.34,75.36 L224.63,74.98 L224.53,74.42 L223.47,74.42 L223.36,74.67 Z M270.43,40.64 L270.26,41.08 L270.43,41.52 L271.00,41.74 L271.41,41.52 L271.56,40.92 L271.29,40.54 L270.84,40.42 L270.43,40.64 Z M279.41,74.50 L279.37,74.98 L279.64,75.35 L280.09,75.45 L280.55,75.16 L280.66,74.80 L280.53,74.42 L279.41,74.50 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
-<circle cx="252.00" cy="116.40" r="23.00" fill="none" fill-opacity="1" stroke="#b0b0b0" stroke-width="0.35" stroke-dasharray="1,0.8"/>
-<path d="M224.02,148.54 L280.01,148.55 L280.01,154.91 L273.22,154.91 L273.20,156.42 L266.80,156.42 L266.78,154.91 L237.22,154.91 L237.20,156.42 L230.80,156.42 L230.78,154.91 L223.98,154.90 L223.98,152.58 L222.38,152.56 L222.39,77.98 L224.02,77.99 L224.02,80.22 L230.78,80.22 L230.79,76.38 L237.20,76.38 L237.22,80.22 L266.78,80.22 L266.79,76.38 L273.20,76.38 L273.22,80.22 L280.02,80.23 L280.01,132.93 L224.02,132.94 L224.02,148.54 Z M269.51,154.91 L270.00,155.14 L270.50,154.91 L269.51,154.91 Z M243.86,84.88 L243.86,89.24 L260.14,89.24 L260.14,84.88 L243.86,84.88 Z M233.53,77.85 L233.36,78.15 L233.36,78.49 L233.53,78.79 L233.83,78.96 L234.33,78.89 L234.93,78.32 L234.17,77.68 L233.83,77.68 L233.53,77.85 Z M233.67,155.05 L234.17,155.12 L234.50,154.91 L233.51,154.91 L233.67,155.05 Z M270.00,77.66 L269.53,77.85 L269.34,78.32 L269.53,78.79 L270.00,78.98 L270.33,78.89 L270.93,78.32 L270.33,77.75 L270.00,77.66 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
-<path d="M279.99,152.58 L279.98,78.00 L281.60,77.98 L281.62,112.62 L287.22,112.63 L287.22,120.16 L281.62,120.18 L281.62,152.57 L279.99,152.58 Z M281.62,113.86 L281.62,118.94 L282.26,118.94 L282.26,113.86 L281.62,113.86 Z M284.02,118.94 L285.58,118.94 L285.58,113.86 L284.02,113.86 L284.02,118.94 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
-<path d="M224.00,84.42 L223.99,28.39 L280.01,28.39 L280.01,84.41 L224.00,84.42 Z M255.92,45.85 L256.37,45.74 L256.64,45.36 L256.58,44.89 L256.08,44.54 L255.63,44.66 L255.36,45.04 L255.42,45.51 L255.92,45.85 Z M243.60,63.92 L260.40,63.92 L260.40,48.16 L243.60,48.16 L243.60,63.92 Z M255.51,67.16 L255.34,67.60 L255.63,68.14 L256.08,68.26 L256.49,68.04 L256.66,67.60 L256.49,67.16 L255.92,66.94 L255.51,67.16 Z M247.77,44.58 L247.42,44.89 L247.36,45.36 L247.77,45.82 L248.23,45.82 L248.64,45.36 L248.58,44.89 L248.23,44.58 L247.77,44.58 Z M247.36,67.76 L247.63,68.14 L248.08,68.26 L248.58,67.91 L248.64,67.44 L248.37,67.06 L247.92,66.94 L247.42,67.29 L247.36,67.76 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
-<rect x="227.20" y="36.40" width="49.60" height="36.00" rx="0" fill="#888" fill-opacity="0.1" stroke="#888" stroke-width="0.45" stroke-dasharray="1.5,0.8"/>
-<rect x="264.00" y="142.00" width="18.40" height="12.80" rx="0" fill="#1565c0" fill-opacity="0.35" stroke="#1565c0" stroke-width="0.45"/>
-<polyline points="280.00,148.40 287.20,148.40 287.20,71.20 275.20,71.20" fill="none" stroke="#ef6c00" stroke-width="0.8" stroke-dasharray="2,1" stroke-linejoin="round"/>
-<circle cx="287.20" cy="119.60" r="1.60" fill="none" fill-opacity="1" stroke="#ef6c00" stroke-width="0.5"/>
-<circle cx="252.00" cy="42.40" r="2.80" fill="none" fill-opacity="1" stroke="#c62828" stroke-width="0.5"/>
-<circle cx="275.20" cy="149.60" r="1.00" fill="none" fill-opacity="1" stroke="#1565c0" stroke-width="0.5"/>
-<rect x="233.00" y="50.80" width="22.00" height="11.20" rx="0" fill="#6a1b9a" fill-opacity="0.5" stroke="#6a1b9a" stroke-width="0.45"/>
+<path d="M212.05,157.70 L210.80,154.14 L210.38,150.40 L210.38,80.20 L210.99,79.59 L221.90,79.58 L221.92,80.18 L223.04,80.18 L223.06,79.58 L234.46,79.58 L234.78,79.90 L235.09,79.98 L235.48,79.84 L235.70,79.58 L272.30,79.58 L272.62,79.90 L272.93,79.98 L273.32,79.84 L273.54,79.58 L284.94,79.58 L284.96,80.18 L286.08,80.18 L286.10,79.58 L297.00,79.58 L297.61,80.19 L297.62,150.40 L297.20,154.14 L295.95,157.70 L293.95,160.89 L291.29,163.55 L288.10,165.56 L284.54,166.80 L280.80,167.22 L227.20,167.22 L223.46,166.80 L219.90,165.55 L216.71,163.55 L214.05,160.89 L212.05,157.70 Z M277.03,158.00 L276.46,158.32 L276.25,158.75 L276.24,159.10 L276.63,159.75 L277.34,159.93 L277.73,159.78 L278.06,159.43 L278.15,158.73 L277.76,158.15 L277.03,158.00 Z M215.63,84.26 L215.36,84.64 L215.42,85.11 L215.92,85.46 L216.37,85.34 L216.64,84.96 L216.49,84.36 L216.08,84.14 L215.63,84.26 Z M213.52,108.14 L213.11,108.36 L212.94,108.80 L213.11,109.24 L213.68,109.46 L214.09,109.24 L214.26,108.80 L213.97,108.26 L213.52,108.14 Z M213.97,140.26 L213.52,140.14 L213.07,140.42 L212.96,140.96 L213.23,141.34 L213.68,141.46 L214.09,141.24 L214.26,140.80 L213.97,140.26 Z M291.63,84.26 L291.36,84.64 L291.42,85.11 L291.92,85.46 L292.37,85.34 L292.64,84.96 L292.49,84.36 L292.08,84.14 L291.63,84.26 Z M294.03,108.26 L293.74,108.80 L293.91,109.24 L294.32,109.46 L294.77,109.34 L295.06,108.80 L294.89,108.36 L294.48,108.14 L294.03,108.26 Z M288.30,126.70 L288.02,126.95 L287.67,127.62 L287.67,128.38 L287.80,128.73 L288.30,129.30 L289.01,129.57 L289.76,129.48 L290.10,129.30 L290.60,128.73 L290.73,128.38 L290.73,127.62 L290.60,127.27 L290.10,126.70 L289.76,126.52 L289.01,126.43 L288.30,126.70 Z M293.82,141.11 L294.17,141.42 L294.63,141.42 L295.04,140.96 L294.98,140.49 L294.63,140.18 L294.17,140.18 L293.76,140.64 L293.82,141.11 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
+<path d="M212.40,91.62 L210.38,89.60 L210.38,48.80 L210.80,45.06 L212.05,41.50 L214.05,38.31 L216.71,35.65 L219.90,33.65 L223.46,32.40 L227.20,31.98 L280.80,31.98 L284.54,32.40 L288.10,33.65 L291.29,35.65 L293.95,38.31 L295.95,41.50 L297.20,45.06 L297.62,48.80 L297.62,89.60 L295.61,91.62 L290.80,91.62 L290.78,89.62 L287.62,89.62 L287.60,91.62 L212.40,91.62 Z M253.66,48.04 L253.01,48.20 L252.42,48.51 L251.92,48.96 L251.54,49.51 L251.30,50.13 L251.22,50.80 L251.30,51.47 L251.54,52.09 L251.92,52.64 L252.42,53.09 L253.01,53.40 L253.66,53.56 L254.34,53.56 L254.99,53.40 L255.58,53.09 L256.08,52.64 L256.46,52.09 L256.70,51.47 L256.78,50.80 L256.70,50.13 L256.46,49.51 L256.08,48.96 L255.58,48.51 L254.99,48.20 L254.34,48.04 L253.66,48.04 Z M272.27,79.22 L272.42,79.74 L272.83,79.97 L273.30,79.86 L273.56,79.46 L273.42,78.89 L273.01,78.67 L272.56,78.77 L272.27,79.22 Z M229.22,81.22 L229.22,83.18 L278.78,83.18 L278.78,81.22 L229.22,81.22 Z M253.47,85.22 L253.35,85.71 L253.62,86.13 L254.08,86.26 L254.51,86.01 L254.66,85.60 L254.53,85.22 L253.47,85.22 Z M235.00,48.82 L234.59,49.04 L234.44,49.64 L234.71,50.02 L235.16,50.14 L235.57,49.92 L235.72,49.32 L235.45,48.94 L235.00,48.82 Z M234.55,78.93 L234.44,79.46 L234.69,79.85 L235.15,79.98 L235.58,79.75 L235.72,79.16 L235.46,78.78 L235.01,78.66 L234.55,78.93 Z M225.37,85.40 L225.43,85.92 L225.77,86.22 L226.26,86.20 L226.63,85.78 L226.53,85.22 L225.47,85.22 L225.37,85.40 Z M215.04,85.64 L215.51,85.98 L215.89,86.07 L216.45,86.00 L216.93,85.68 L217.20,85.22 L217.28,84.80 L217.14,84.22 L216.93,83.93 L216.14,83.53 L215.60,83.59 L215.12,83.88 L214.86,84.23 L214.73,84.85 L215.04,85.64 Z M272.84,48.82 L272.43,49.04 L272.28,49.64 L272.55,50.02 L273.00,50.14 L273.50,49.79 L273.56,49.32 L273.29,48.94 L272.84,48.82 Z M281.51,86.04 L281.94,86.26 L282.39,86.13 L282.66,85.60 L282.53,85.22 L281.47,85.22 L281.34,85.63 L281.51,86.04 Z M291.47,83.63 L290.83,84.28 L290.73,84.85 L290.86,85.37 L291.19,85.79 L292.07,86.08 L292.42,86.01 L292.92,85.69 L293.20,85.22 L293.28,84.80 L293.13,84.21 L292.92,83.91 L292.11,83.53 L291.47,83.63 Z " fill="#eef1f3" fill-opacity="1" fill-rule="evenodd" stroke="#9aa5ad" stroke-width="0.25"/>
+<circle cx="254.00" cy="124.80" r="23.00" fill="none" fill-opacity="1" stroke="#b0b0b0" stroke-width="0.35" stroke-dasharray="1,0.8"/>
+<path d="M226.02,156.94 L282.01,156.95 L282.01,163.31 L275.22,163.31 L275.20,164.82 L268.80,164.82 L268.78,163.31 L239.22,163.31 L239.20,164.82 L232.80,164.82 L232.78,163.31 L225.98,163.30 L225.98,160.98 L224.38,160.96 L224.39,86.38 L226.02,86.39 L226.02,88.62 L232.78,88.62 L232.79,84.78 L239.20,84.78 L239.22,88.62 L268.78,88.62 L268.79,84.78 L275.20,84.78 L275.22,88.62 L282.02,88.63 L282.01,141.33 L226.02,141.34 L226.02,156.94 Z M271.51,163.31 L272.00,163.54 L272.50,163.31 L271.51,163.31 Z M245.86,93.28 L245.86,97.64 L262.14,97.64 L262.14,93.28 L245.86,93.28 Z M235.53,86.25 L235.36,86.55 L235.36,86.89 L235.53,87.19 L235.83,87.36 L236.33,87.29 L236.93,86.72 L236.17,86.08 L235.83,86.08 L235.53,86.25 Z M235.67,163.45 L236.17,163.52 L236.50,163.31 L235.51,163.31 L235.67,163.45 Z M272.00,86.06 L271.53,86.25 L271.34,86.72 L271.53,87.19 L272.00,87.38 L272.33,87.29 L272.93,86.72 L272.33,86.15 L272.00,86.06 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
+<path d="M281.99,160.98 L281.98,86.40 L283.60,86.38 L283.62,121.02 L289.22,121.03 L289.22,128.56 L283.62,128.58 L283.62,160.97 L281.99,160.98 Z M283.62,122.26 L283.62,127.34 L284.26,127.34 L284.26,122.26 L283.62,122.26 Z M286.02,127.34 L287.58,127.34 L287.58,122.26 L286.02,122.26 L286.02,127.34 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
+<path d="M226.00,92.82 L225.99,36.79 L282.01,36.79 L282.01,92.81 L226.00,92.82 Z M257.92,54.25 L258.37,54.14 L258.64,53.76 L258.58,53.29 L258.08,52.94 L257.63,53.06 L257.36,53.44 L257.42,53.91 L257.92,54.25 Z M245.60,72.32 L262.40,72.32 L262.40,56.56 L245.60,56.56 L245.60,72.32 Z M257.51,75.56 L257.34,76.00 L257.63,76.54 L258.08,76.66 L258.49,76.44 L258.66,76.00 L258.49,75.56 L257.92,75.34 L257.51,75.56 Z M249.77,52.98 L249.42,53.29 L249.36,53.76 L249.77,54.22 L250.23,54.22 L250.64,53.76 L250.58,53.29 L250.23,52.98 L249.77,52.98 Z M249.36,76.16 L249.63,76.54 L250.08,76.66 L250.58,76.31 L250.64,75.84 L250.37,75.46 L249.92,75.34 L249.42,75.69 L249.36,76.16 Z " fill="none" fill-opacity="1" fill-rule="evenodd" stroke="#7a8a96" stroke-width="0.25" stroke-dasharray="1.5,0.8"/>
+<rect x="229.20" y="34.40" width="49.60" height="48.80" rx="0" fill="#888" fill-opacity="0.1" stroke="#888" stroke-width="0.45" stroke-dasharray="1.5,0.8"/>
+<rect x="266.00" y="150.40" width="18.40" height="12.80" rx="0" fill="#1565c0" fill-opacity="0.35" stroke="#1565c0" stroke-width="0.45"/>
+<polyline points="282.00,156.80 289.20,156.80 289.20,82.00 277.20,82.00" fill="none" stroke="#ef6c00" stroke-width="0.8" stroke-dasharray="2,1" stroke-linejoin="round"/>
+<circle cx="289.20" cy="128.00" r="1.60" fill="none" fill-opacity="1" stroke="#ef6c00" stroke-width="0.5"/>
+<circle cx="254.00" cy="50.80" r="2.80" fill="none" fill-opacity="1" stroke="#c62828" stroke-width="0.5"/>
+<circle cx="277.20" cy="158.00" r="1.00" fill="none" fill-opacity="1" stroke="#1565c0" stroke-width="0.5"/>
+<rect x="235.00" y="59.20" width="22.00" height="11.20" rx="0" fill="#6a1b9a" fill-opacity="0.5" stroke="#6a1b9a" stroke-width="0.45"/>
 <text x="210.00" y="20.00" font-size="3.0" text-anchor="start" font-weight="bold" fill="#111">VIEW B — BASE PLAN</text>
 <text x="210.00" y="24.00" font-size="2.1" text-anchor="start" font-weight="normal" fill="#888">scale 1:2.5 · rear at top · hood, tower dashed</text>
-<polyline points="204.00,140.00 276.00,152.40" fill="none" stroke="#1565c0" stroke-width="0.25" stroke-linejoin="round"/>
-<circle cx="276.00" cy="152.40" r="0.60" fill="#1565c0" fill-opacity="1" stroke="#1565c0" stroke-width="0.35"/>
+<polyline points="204.00,140.00 278.00,160.80" fill="none" stroke="#1565c0" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="278.00" cy="160.80" r="0.60" fill="#1565c0" fill-opacity="1" stroke="#1565c0" stroke-width="0.35"/>
 <circle cx="204.00" cy="140.00" r="3.00" fill="white" fill-opacity="1" stroke="#1565c0" stroke-width="0.4"/>
 <text x="204.00" y="141.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#1565c0">10</text>
-<polyline points="204.00,100.00 287.20,100.40" fill="none" stroke="#ef6c00" stroke-width="0.25" stroke-linejoin="round"/>
-<circle cx="287.20" cy="100.40" r="0.60" fill="#ef6c00" fill-opacity="1" stroke="#ef6c00" stroke-width="0.35"/>
+<polyline points="204.00,100.00 289.20,108.80" fill="none" stroke="#ef6c00" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="289.20" cy="108.80" r="0.60" fill="#ef6c00" fill-opacity="1" stroke="#ef6c00" stroke-width="0.35"/>
 <circle cx="204.00" cy="100.00" r="3.00" fill="white" fill-opacity="1" stroke="#ef6c00" stroke-width="0.4"/>
 <text x="204.00" y="101.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#ef6c00">13</text>
-<polyline points="204.00,115.00 287.20,119.60" fill="none" stroke="#ef6c00" stroke-width="0.25" stroke-linejoin="round"/>
-<circle cx="287.20" cy="119.60" r="0.60" fill="#ef6c00" fill-opacity="1" stroke="#ef6c00" stroke-width="0.35"/>
+<polyline points="204.00,115.00 289.20,128.00" fill="none" stroke="#ef6c00" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="289.20" cy="128.00" r="0.60" fill="#ef6c00" fill-opacity="1" stroke="#ef6c00" stroke-width="0.35"/>
 <circle cx="204.00" cy="115.00" r="3.00" fill="white" fill-opacity="1" stroke="#ef6c00" stroke-width="0.4"/>
 <text x="204.00" y="116.00" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#ef6c00">14</text>
-<text x="252.00" y="161.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#888">FRONT (cat)</text>
-<rect x="303.64" y="44.92" width="101.68" height="73.80" rx="0" fill="#fafafa" fill-opacity="1" stroke="#111" stroke-width="0.5"/>
-<rect x="297.08" y="41.64" width="114.80" height="80.36" rx="0" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.25" stroke-dasharray="1,0.8"/>
-<circle cx="300.36" cy="118.72" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="408.60" cy="118.72" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<text x="254.00" y="171.20" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#888">FRONT (cat)</text>
+<rect x="303.64" y="44.92" width="101.68" height="100.04" rx="0" fill="#fafafa" fill-opacity="1" stroke="#111" stroke-width="0.5"/>
+<rect x="297.08" y="41.64" width="114.80" height="106.60" rx="0" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.25" stroke-dasharray="1,0.8"/>
+<circle cx="300.36" cy="144.96" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<circle cx="408.60" cy="144.96" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
 <circle cx="300.36" cy="44.92" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
 <circle cx="408.60" cy="44.92" r="1.64" fill="none" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="315.69" cy="115.69" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="393.27" cy="115.69" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="315.69" cy="54.51" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="393.27" cy="54.51" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
-<circle cx="354.48" cy="57.22" r="5.74" fill="none" fill-opacity="1" stroke="#c62828" stroke-width="0.5"/>
-<text x="354.48" y="56.24" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#c62828">Ø14</text>
-<rect x="399.58" y="113.80" width="5.74" height="4.92" rx="0" fill="#ef6c00" fill-opacity="0.4" stroke="#ef6c00" stroke-width="0.45"/>
-<rect x="315.53" y="74.44" width="45.10" height="22.96" rx="0" fill="#6a1b9a" fill-opacity="0.35" stroke="#6a1b9a" stroke-width="0.45"/>
-<text x="338.08" y="85.10" font-size="2.2" text-anchor="middle" font-weight="bold" fill="#111">U1 ESP32 DevKitC</text>
-<text x="338.08" y="88.79" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#888">M2 standoffs (CAD)</text>
-<rect x="306.10" y="45.74" width="28.70" height="25.42" rx="0" fill="#c62828" fill-opacity="0.25" stroke="#c62828" stroke-width="0.45"/>
-<text x="320.45" y="57.22" font-size="2.1" text-anchor="middle" font-weight="bold" fill="#111">U2 ULN2003</text>
-<text x="320.45" y="60.50" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#888">foam tape to cover</text>
-<rect x="365.96" y="77.72" width="36.08" height="35.26" rx="0" fill="#2e7d32" fill-opacity="0.2" stroke="#2e7d32" stroke-width="0.45"/>
-<text x="384.00" y="94.12" font-size="2.1" text-anchor="middle" font-weight="bold" fill="#111">PCB1 power/IO</text>
-<text x="384.00" y="97.40" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#888">perfboard ~44×43</text>
-<rect x="370.88" y="61.32" width="29.52" height="13.94" rx="0" fill="#6a1b9a" fill-opacity="0.2" stroke="#6a1b9a" stroke-width="0.45"/>
-<text x="385.64" y="69.11" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">U4 MT3608</text>
-<rect x="372.52" y="43.28" width="13.12" height="13.12" rx="0" fill="#c62828" fill-opacity="0.35" stroke="#c62828" stroke-width="0.45"/>
-<text x="379.08" y="50.66" font-size="1.9" text-anchor="middle" font-weight="bold" fill="#111">J1 USB-C</text>
+<circle cx="315.69" cy="137.01" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<circle cx="393.27" cy="137.01" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<circle cx="315.69" cy="75.83" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<circle cx="393.27" cy="75.83" r="2.67" fill="#ddd" fill-opacity="1" stroke="#888" stroke-width="0.35"/>
+<circle cx="354.48" cy="78.54" r="5.74" fill="none" fill-opacity="1" stroke="#c62828" stroke-width="0.5"/>
+<text x="354.48" y="77.56" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#c62828">Ø14</text>
+<rect x="399.58" y="140.04" width="5.74" height="4.92" rx="0" fill="#ef6c00" fill-opacity="0.4" stroke="#ef6c00" stroke-width="0.45"/>
+<rect x="315.53" y="95.76" width="45.10" height="22.96" rx="0" fill="#6a1b9a" fill-opacity="0.35" stroke="#6a1b9a" stroke-width="0.45"/>
+<text x="338.08" y="106.42" font-size="2.2" text-anchor="middle" font-weight="bold" fill="#111">U1 ESP32 DevKitC</text>
+<text x="338.08" y="110.11" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#888">M2 standoffs (CAD)</text>
+<rect x="306.10" y="62.96" width="28.70" height="26.24" rx="0" fill="#c62828" fill-opacity="0.25" stroke="#c62828" stroke-width="0.45"/>
+<text x="320.45" y="74.44" font-size="2.1" text-anchor="middle" font-weight="bold" fill="#111">U2 ULN2003</text>
+<text x="320.45" y="78.13" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#888">foam tape to cover</text>
+<rect x="365.96" y="99.04" width="36.08" height="35.26" rx="0" fill="#2e7d32" fill-opacity="0.2" stroke="#2e7d32" stroke-width="0.45"/>
+<text x="384.00" y="115.44" font-size="2.1" text-anchor="middle" font-weight="bold" fill="#111">PCB1 power/IO</text>
+<text x="384.00" y="118.72" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#888">perfboard ~44×43</text>
+<rect x="370.88" y="75.26" width="29.52" height="13.94" rx="0" fill="#6a1b9a" fill-opacity="0.2" stroke="#6a1b9a" stroke-width="0.45"/>
+<text x="385.64" y="83.05" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">U4 MT3608</text>
+<rect x="372.52" y="44.92" width="13.12" height="13.12" rx="0" fill="#c62828" fill-opacity="0.35" stroke="#c62828" stroke-width="0.45"/>
+<text x="379.08" y="52.30" font-size="1.9" text-anchor="middle" font-weight="bold" fill="#111">J1 USB-C</text>
 <circle cx="323.32" cy="42.46" r="4.92" fill="none" fill-opacity="1" stroke="#111" stroke-width="0.5"/>
-<text x="323.32" y="48.20" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#111">SW1 ×12</text>
+<text x="323.32" y="49.84" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#111">SW1 Ø12</text>
 <circle cx="343.00" cy="42.46" r="2.05" fill="none" fill-opacity="1" stroke="#111" stroke-width="0.5"/>
-<text x="343.00" y="48.20" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#111">LED1</text>
+<text x="343.00" y="49.84" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#111">LED1</text>
 <text x="302.00" y="20.00" font-size="3.0" text-anchor="start" font-weight="bold" fill="#111">VIEW C — ELECTRONICS BAY LAYOUT</text>
 <text x="302.00" y="24.00" font-size="2.1" text-anchor="start" font-weight="normal" fill="#888">scale ≈1:1.2 · from above · rear wall at top</text>
-<text x="303.64" y="127.74" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">grey = tower screw heads, cover inserts · clear height ≈ 23 mm</text>
-<text x="303.64" y="131.02" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">orange = channel from front (W2, W4) · red ×14 = tower hole (W1, W3)</text>
-<rect x="210.00" y="160.00" width="198.00" height="80.00" rx="0" fill="none" fill-opacity="1" stroke="#111" stroke-width="0.45"/>
-<text x="212.00" y="164.60" font-size="2.6" text-anchor="start" font-weight="bold" fill="#111">ITEM LIST (balloon numbers)</text>
-<text x="212.00" y="170.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">#</text>
-<text x="219.00" y="170.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">PART</text>
-<text x="258.00" y="170.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">LOCATION</text>
-<text x="314.00" y="170.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">NOTES / CONSTRAINTS</text>
-<polyline points="210.00,171.50 408.00,171.50" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>
-<text x="212.00" y="176.00" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">1</text>
-<text x="219.00" y="176.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U1 ESP32, U2, PCB1, U4</text>
-<text x="258.00" y="176.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_rear bay (View C)</text>
-<text x="314.00" y="176.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">ESP32 hangs from 4 CAD standoffs; others on cover</text>
-<polyline points="210.00,178.00 408.00,178.00" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="181.70" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">5</text>
-<text x="219.00" y="181.70" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">J1 USB-C breakout</text>
-<text x="258.00" y="181.70" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">bay rear wall cutout</text>
-<text x="314.00" y="181.70" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">2×M2 standoffs in CAD, 13 mm pitch</text>
-<polyline points="210.00,183.70 408.00,183.70" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="187.40" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">6</text>
-<text x="219.00" y="187.40" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">SW1 feed button, LED1</text>
-<text x="258.00" y="187.40" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">bay rear wall</text>
-<text x="314.00" y="187.40" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">NEW: ×12 + ×5 holes not yet in CAD</text>
-<polyline points="210.00,189.40 408.00,189.40" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="193.10" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">7</text>
-<text x="219.00" y="193.10" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M1 28BYJ-48 stepper</text>
-<text x="258.00" y="193.10" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">housing +X face, tower</text>
-<text x="314.00" y="193.10" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">ears on 35 mm inserts; lead needs extension</text>
-<polyline points="210.00,195.10 408.00,195.10" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="198.80" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">8</text>
-<text x="219.00" y="198.80" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">H1 A3144 hall</text>
-<text x="258.00" y="198.80" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">hall_bracket, housing −X</text>
-<text x="314.00" y="198.80" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">faces flag magnet on flag_axle</text>
-<polyline points="210.00,200.80 408.00,200.80" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="204.50" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">9</text>
-<text x="219.00" y="204.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M2 MG90S servo</text>
-<text x="258.00" y="204.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">hood_side_right, lid axis</text>
-<text x="314.00" y="204.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">drives lid via magnetic coupler</text>
-<polyline points="210.00,206.50 408.00,206.50" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="210.20" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">10</text>
-<text x="219.00" y="210.20" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U3 FDX-B reader</text>
-<text x="258.00" y="210.20" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front pocket, front</text>
-<text x="314.00" y="210.20" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">keep ≥ 60 mm from motor leads</text>
-<polyline points="210.00,212.20 408.00,212.20" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="215.90" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">11</text>
-<text x="219.00" y="215.90" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Antenna coil</text>
-<text x="258.00" y="215.90" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">coil_frame groove</text>
-<text x="314.00" y="215.90" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">~150×101 loop round feeding window</text>
-<polyline points="210.00,217.90 408.00,217.90" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="221.60" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">12</text>
-<text x="219.00" y="221.60" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W1 + W3 harness</text>
-<text x="258.00" y="221.60" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">tower cable hole ×14</text>
-<text x="314.00" y="221.60" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">stepper 5-cond + hall 3-cond</text>
-<polyline points="210.00,223.60 408.00,223.60" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="227.30" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">13</text>
-<text x="219.00" y="227.30" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W2 + W4 harness</text>
-<text x="258.00" y="227.30" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front channel x=88</text>
-<text x="314.00" y="227.30" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">8×5 mm channel, servo + RFID</text>
-<polyline points="210.00,229.30 408.00,229.30" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
-<text x="212.00" y="233.00" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">14</text>
-<text x="219.00" y="233.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Servo drop hole</text>
-<text x="258.00" y="233.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front (88, −8)</text>
-<text x="314.00" y="233.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">×8; Dupont housing just fits</text>
-<polyline points="210.00,235.00 408.00,235.00" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="303.64" y="153.16" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">grey = tower screw heads, cover inserts · clear height ≈ 23 mm</text>
+<text x="303.64" y="156.85" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">orange = channel from front (W2, W4) · red ×14 = tower hole (W1, W3)</text>
+<rect x="210.00" y="172.00" width="198.00" height="72.00" rx="0" fill="none" fill-opacity="1" stroke="#111" stroke-width="0.45"/>
+<text x="212.00" y="176.60" font-size="2.6" text-anchor="start" font-weight="bold" fill="#111">ITEM LIST (balloon numbers)</text>
+<text x="212.00" y="182.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">#</text>
+<text x="219.00" y="182.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">PART</text>
+<text x="258.00" y="182.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">LOCATION</text>
+<text x="314.00" y="182.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">NOTES / CONSTRAINTS</text>
+<polyline points="210.00,183.50 408.00,183.50" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>
+<text x="212.00" y="187.00" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">1</text>
+<text x="219.00" y="187.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U1 ESP32, U2, PCB1, U4</text>
+<text x="258.00" y="187.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_rear bay (View C)</text>
+<text x="314.00" y="187.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">ESP32 hangs from 4 CAD standoffs; others on cover</text>
+<polyline points="210.00,189.00 408.00,189.00" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="191.75" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">5</text>
+<text x="219.00" y="191.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">J1 USB-C breakout</text>
+<text x="258.00" y="191.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">bay rear wall cutout</text>
+<text x="314.00" y="191.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">2×M2 standoffs in CAD, 13 mm pitch</text>
+<polyline points="210.00,193.75 408.00,193.75" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="196.50" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">6</text>
+<text x="219.00" y="196.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">SW1 feed button, LED1</text>
+<text x="258.00" y="196.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">bay rear wall</text>
+<text x="314.00" y="196.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Ø12 + Ø5 teardrop holes in CAD (v2)</text>
+<polyline points="210.00,198.50 408.00,198.50" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="201.25" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">7</text>
+<text x="219.00" y="201.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M1 28BYJ-48 stepper</text>
+<text x="258.00" y="201.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">housing +X face, tower</text>
+<text x="314.00" y="201.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">ears on 35 mm inserts; lead needs extension</text>
+<polyline points="210.00,203.25 408.00,203.25" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="206.00" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">8</text>
+<text x="219.00" y="206.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">H1 A3144 hall</text>
+<text x="258.00" y="206.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">hall_bracket, housing −X</text>
+<text x="314.00" y="206.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">faces flag magnet on flag_axle</text>
+<polyline points="210.00,208.00 408.00,208.00" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="210.75" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">9</text>
+<text x="219.00" y="210.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M2 MG90S servo</text>
+<text x="258.00" y="210.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">hood_side_right, lid axis</text>
+<text x="314.00" y="210.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">drives lid via magnetic coupler</text>
+<polyline points="210.00,212.75 408.00,212.75" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="215.50" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">10</text>
+<text x="219.00" y="215.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U3 FDX-B reader</text>
+<text x="258.00" y="215.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front pocket, front</text>
+<text x="314.00" y="215.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">keep ≥ 60 mm from motor leads</text>
+<polyline points="210.00,217.50 408.00,217.50" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="220.25" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">11</text>
+<text x="219.00" y="220.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Antenna coil</text>
+<text x="258.00" y="220.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">coil_frame groove</text>
+<text x="314.00" y="220.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">~150×101 loop round feeding window</text>
+<polyline points="210.00,222.25 408.00,222.25" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="225.00" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">12</text>
+<text x="219.00" y="225.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W1 + W3 harness</text>
+<text x="258.00" y="225.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">tower cable hole Ø14</text>
+<text x="314.00" y="225.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">stepper 5-cond + hall 3-cond</text>
+<polyline points="210.00,227.00 408.00,227.00" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="229.75" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">13</text>
+<text x="219.00" y="229.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W2 + W4 harness</text>
+<text x="258.00" y="229.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front channel x=88</text>
+<text x="314.00" y="229.75" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">8×5 mm channel, servo + RFID</text>
+<polyline points="210.00,231.75 408.00,231.75" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="234.50" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">14</text>
+<text x="219.00" y="234.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Servo drop hole</text>
+<text x="258.00" y="234.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">base_front (88, −8)</text>
+<text x="314.00" y="234.50" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">Ø8; Dupont housing just fits</text>
+<polyline points="210.00,236.50 408.00,236.50" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
+<text x="212.00" y="239.25" font-size="1.95" text-anchor="start" font-weight="bold" fill="#111">15</text>
+<text x="219.00" y="239.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">LED2 front status light</text>
+<text x="258.00" y="239.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">behind hood light-bar slot</text>
+<text x="314.00" y="239.25" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">2 WS2812B + light pipe; W8 via tower</text>
+<polyline points="210.00,241.25 408.00,241.25" fill="none" stroke="#ddd" stroke-width="0.2" stroke-linejoin="round"/>
 <text x="14.00" y="250.00" font-size="2.6" text-anchor="start" font-weight="bold" fill="#111">NOTES</text>
-<text x="14.00" y="254.60" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">1. Placement is rough. Outlines are projected from feeder.py v1; the enclosure is being restyled, so re-check every location against the new shells.</text>
-<text x="14.00" y="259.20" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">2. Constraints to keep in any redesign: bay ≥ 124×90×23 mm clear; ×14 tower cable hole; 8×5 mm channel front→bay; ×8 servo drop hole.</text>
+<text x="14.00" y="254.60" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">1. Placement is rough. Outlines are projected from feeder.py (Concept A v2 exterior); regenerate after any CAD change.</text>
+<text x="14.00" y="259.20" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">2. Constraints to keep in any redesign: bay ≥ 124×122×23 mm clear; Ø14 tower cable hole; 8×5 mm channel front→bay; Ø8 servo drop hole.</text>
 <text x="14.00" y="263.80" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">3. Keep the RFID coil, reader and W4 away from the stepper and its leads; no metal screws in the coil frame zone except the 4 frame screws.</text>
-<text x="14.00" y="268.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">4. Add to CAD: ×12 button + ×5 LED holes in base_rear rear wall; mounting bosses for ULN2003 / PCB1 / MT3608 on the bay cover (or use foam tape).</text>
+<text x="14.00" y="268.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">4. Still open in CAD: bosses for ULN2003 / PCB1 / MT3608 on the bay cover (foam tape works meanwhile); light pipe behind the hood light bar.</text>
 <text x="14.00" y="273.00" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">5. Wire lengths in CF-E-001 harness schedule include ~30 % slack for service loops.</text>
 <rect x="268.00" y="246.00" width="140.00" height="39.00" rx="0" fill="none" fill-opacity="1" stroke="#111" stroke-width="0.5"/>
 <polyline points="268.00,259.00 408.00,259.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>
@@ -261,6 +280,6 @@
 <text x="270.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">DWG NO.</text>
 <text x="270.00" y="282.00" font-size="3.0" text-anchor="start" font-weight="bold" fill="#111">CF-E-002</text>
 <text x="340.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">REV / DATE</text>
-<text x="340.00" y="282.00" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111">A · 2026-12-09</text>
+<text x="340.00" y="282.00" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111">B · 2026-12-09</text>
 <text x="375.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#888">SHEET / SIZE</text>
 <text x="375.00" y="282.00" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111">1 of 1 · A3</text></svg>

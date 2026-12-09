@@ -14,6 +14,9 @@
 #include "settings.h"
 #include "control.h"
 #include "schedule.h"
+#if FEATURE_LIGHTBAR
+#  include <Adafruit_NeoPixel.h>
+#endif
 
 #if FEATURE_CAT_ACCESS
 #  include "lid.h"
@@ -38,6 +41,9 @@ ScheduleSlot sched[MAX_SCHEDULE]; int nSched = 0;
 uint32_t feedsToday = 0;            // portions dispensed since local midnight (or boot)
 bool hallMonitoring = false;
 uint32_t hallStartedMs = 0, hallPrintedMs = 0;
+#if FEATURE_LIGHTBAR
+Adafruit_NeoPixel lightbar(LIGHTBAR_PIXELS, PIN_LIGHTBAR, NEO_GRB + NEO_KHZ800);
+#endif
 #if FEATURE_SCHEDULE
 ScheduleGate scheduleGate;
 int lastYday = -1;
@@ -52,6 +58,7 @@ CatAccess catAccess;
 uint64_t tags[MAX_TAGS]; int nTags = 0;   // key = country<<38 | id
 bool learnNext = false;
 char lastTag[24] = "none"; bool lastTagAllowed = false;
+uint32_t lastAllowedMs = 0;   // for the light bar
 
 static uint64_t tagKey(const FdxbTag& t) { return ((uint64_t)t.country << 38) | t.id; }
 static void formatKey(uint64_t k, char* s, size_t n) {
@@ -137,6 +144,7 @@ void serviceRfid() {
     bool allowed = nTags == 0;                         // empty list = everyone allowed
     for (int i = 0; i < nTags; i++) allowed |= tags[i] == k;
     catAccess.observe(allowed, millis());
+    if (allowed) lastAllowedMs = millis() | 1;   // 0 means "never"
     Serial.printf("[rfid] %s %s\n", s, allowed ? "allowed" : "NOT allowed");
     strncpy(lastTag, s, sizeof lastTag); lastTag[sizeof lastTag - 1] = 0; lastTagAllowed = allowed;
   }
@@ -193,10 +201,31 @@ void serviceLed() {
   digitalWrite(PIN_LED, on);
 }
 
+// Front light bar (phase 1 hardware, optional): blue = dispensing, amber blink = fault.
+// Phase 2 adds red = lid closed for a foreign chip, green = allowed chip just read.
+#if FEATURE_LIGHTBAR
+void serviceLightbar() {
+  static uint32_t last = 0xFFFFFFFF;
+  uint32_t t = millis(), c = 0;
+  if (rotor.state() == Rotor::FAULT) c = (t / 400) % 2 ? lightbar.Color(255, 120, 0) : 0;
+#if FEATURE_CAT_ACCESS
+  else if (lid.isClosed() && lid.mode == Lid::AUTO) c = lightbar.Color(255, 0, 0);
+#endif
+  else if (rotor.busy()) c = lightbar.Color(0, 60, 255);
+#if FEATURE_CAT_ACCESS
+  else if (lastAllowedMs && t - lastAllowedMs < 2000) c = lightbar.Color(0, 255, 40);
+#endif
+  if (c == last) return;
+  last = c;
+  lightbar.fill(c);
+  lightbar.show();
+}
+#endif
+
 // ------------------------------------------------------------------ console
 void printStatus() {
-  Serial.printf("phase %d (%s)  schedule=%d cat-access=%d web=%d\n", FEEDER_PHASE, phaseName(FEEDER_PHASE),
-                FEATURE_SCHEDULE, FEATURE_CAT_ACCESS, FEATURE_WEB);
+  Serial.printf("phase %d (%s)  schedule=%d lightbar=%d cat-access=%d web=%d\n", FEEDER_PHASE, phaseName(FEEDER_PHASE),
+                FEATURE_SCHEDULE, FEATURE_LIGHTBAR, FEATURE_CAT_ACCESS, FEATURE_WEB);
   Serial.printf("rotor: %s homed=%d pos=%ld hall=%s steps/portion=%ld %s\n", rotor.stateName(), rotor.homed(),
                 rotor.position(), rotor.hallActive() ? "MAGNET" : "-", rotor.stepsPerPortion(), rotor.lastFault());
   Serial.printf("queued=%d fed today=%lu\n", feedQueue.pending(), (unsigned long)feedsToday);
@@ -396,6 +425,9 @@ void setup() {
   Serial.printf("\n== Cat Feeder, phase %d (%s) ==  type 'help'\n", FEEDER_PHASE, phaseName(FEEDER_PHASE));
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   pinMode(PIN_LED, OUTPUT);
+#if FEATURE_LIGHTBAR
+  lightbar.begin(); lightbar.setBrightness(LIGHTBAR_BRIGHTNESS); lightbar.clear(); lightbar.show();
+#endif
   prefs.begin("feeder", false);
   rotor.begin(PIN_STEP_IN1, PIN_STEP_IN2, PIN_STEP_IN3, PIN_STEP_IN4, PIN_HALL);
   loadAll();
@@ -432,6 +464,9 @@ void loop() {
   serviceSchedule();
 #endif
   serviceLed();
+#if FEATURE_LIGHTBAR
+  serviceLightbar();
+#endif
   serviceHallMonitor();
 #if FEATURE_WEB
   web.handleClient();

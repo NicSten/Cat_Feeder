@@ -201,7 +201,7 @@ yr = rows["rfid"]
 ln([(X1, yr), (138, yr)], c="#0277bd", w=0.5); dot(130, yr)
 res_v(130, yr - 12, "R2", "10kΩ"); ln([(130, yr - 4), (130, yr)]); flag(130, yr - 12, "+3V3", c="#ef6c00")
 diode_h(138, yr, "D2", "BAT54", rev=True); ln([(146, yr), (300, yr)], c="#0277bd", w=0.5)
-tx(142, yr + 7, "diode level-shift: safe for 3.3 V or 5 V TX", 1.7, "middle", c=GRY, it=True)
+tx(142, yr + 5.6, "diode level-shift: safe for 3.3 V or 5 V TX", 1.7, "middle", c=GRY, it=True)
 rect(300, 196, 34, 26, sw=0.5); tx(317, 194.4, "U3  134.2 kHz FDX-B reader", 2.4, "middle", "bold")
 pin(300, yr, "L", "TX"); pin(334, 202, "R", "VCC", nc="#6a1b9a"); pin(334, 210, "R", "GND"); pin(300, 216, "L", "ANT")
 tx(317, 220.4, "base_front pocket", 1.7, "middle", c=GRY)
@@ -215,11 +215,24 @@ tx(296, 230, "antenna coil, ~150×101 loop", 1.8, c=INK); tx(296, 232.6, "in coi
 wlabel(262, yr - 2.6, "W4  3-cond ~35 cm, base_rear → base_front channel x=88")
 ln([(X1, yr), (X1, yr)])
 
+
+# ---------------------------------------------------------------- LED2 hood light bar (WS2812B x2), GPIO18
+yl2 = 112
+pin(X1, yl2, "R", "GPIO18", "J3-9")
+ln([(X1, yl2), (140, yl2), (140, 103), (310, 103)], c="#00897b", w=0.5)
+res_h(150, 103, "R5", "330\u03a9")
+rect(310, 96, 34, 14, sw=0.5); tx(327, 94.6, "LED2  2\u00d7 WS2812B", 2.4, "middle", "bold")
+pin(310, 103, "L", "DIN"); pin(344, 100, "R", "+5V", nc=RED); pin(344, 106, "R", "GND")
+tx(327, 108.6, "hood light-bar slot", 1.7, "middle", c=GRY)
+ln([(344, 100), (352, 100)], c=RED); flag(352, 100, "+5V"); dot(352, 100)
+ln([(352, 100), (358, 100)], c=RED); cap_v(358, 100, "C7", "100nF", pol=False, L=6); ln([(344, 106), (358, 106)]); dot(358, 106); ln([(358, 106), (366, 106)]); gnd(366, 106)
+wlabel(262, 100.6, "W8  3-cond ~50 cm, with W2 then up inside hood")
+
 # ---------------------------------------------------------------- harness table (top right)
 TX0, TY0 = 252, 20
 cols = [0, 12, 52, 96, 113, 132]
 heads = ["Cable", "From (bay)", "To", "Cond.", "Length", ]
-rect(TX0, TY0, 154, 72, sw=0.45)
+rect(TX0, TY0, 154, 70, sw=0.45)
 tx(TX0 + 2, TY0 + 4.5, "HARNESS SCHEDULE", 2.6, wt="bold")
 hdr = ["CBL", "FROM", "TO", "COND", "~LEN", "ROUTE"]
 cx = [2, 13, 41, 72, 85, 98]
@@ -233,18 +246,19 @@ rows_t = [
  ("W5", "U3 ANT", "coil", "2", "15 cm", "lead hole Ø5 (58,−83)"),
  ("W6", "PCB1", "SW1, LED1", "3", "10 cm", "rear wall, in bay"),
  ("W7", "J1", "PCB1", "2", "8 cm", "22 AWG red/black"),
+ ("W8", "PCB1 LED hdr", "LED2 light bar", "3", "50 cm", "with W2, up inside hood"),
 ]
 for i, r in enumerate(rows_t):
     y = TY0 + 16 + i * 6
     for c, s in zip(cx, r): tx(TX0 + c, y, s, 1.95)
     ln([(TX0, y + 1.8), (TX0 + 154, y + 1.8)], c="#ccc", w=0.2)
-tx(TX0 + 2, TY0 + 64.5, "Signals 26–28 AWG; power 22 AWG. Keep W1 and W2 (motor) bundled away", 1.8, c=GRY)
-tx(TX0 + 2, TY0 + 67.5, "from W4 / W5 (RFID). Twist each motor and RFID bundle.", 1.8, c=GRY)
+tx(TX0 + 2, TY0 + 63.5, "Signals 26–28 AWG; power 22 AWG. Keep W1 and W2 (motor) bundled away", 1.8, c=GRY)
+tx(TX0 + 2, TY0 + 66.5, "from W4 / W5 (RFID). Twist each motor and RFID bundle.", 1.8, c=GRY)
 
 # ---------------------------------------------------------------- PCB1 outline
 rect(122, 96, 44, 120, c="#999", sw=0.3, dash="1.2,1", rx=1.5)
-tx(124, 99.6, "PCB1 power/IO perfboard", 1.8, c="#888", it=True)
-tx(124, 102, "(R1–R3, D1, D2, C1, C3, C5 here; C2/C4/C6 at device)", 1.6, c="#888", it=True)
+tx(124, 212.2, "PCB1 power/IO perfboard", 1.8, c="#888", it=True)
+tx(124, 214.6, "(R1–R3, D1, D2, C1, C3, C5 here; C2/C4/C6 at device)", 1.6, c="#888", it=True)
 
 # ---------------------------------------------------------------- notes
 NX, NY = 14, 246
@@ -268,7 +282,7 @@ ln([(TBX + 70, TBY + 26), (TBX + 70, TBY + 39)], w=0.35); ln([(TBX + 105, TBY + 
 tx(TBX + 2, TBY + 4, "TITLE", 1.7, c=GRY); tx(TBX + 2, TBY + 10.5, "CAT FEEDER — MVP WIRING DIAGRAM", 3.6, wt="bold")
 tx(TBX + 2, TBY + 17, "PROJECT", 1.7, c=GRY); tx(TBX + 2, TBY + 23, "Microchip cat feeder · ESP32 · USB-C 5 V", 2.8)
 tx(TBX + 2, TBY + 30, "DWG NO.", 1.7, c=GRY); tx(TBX + 2, TBY + 36, "CF-E-001", 3.0, wt="bold")
-tx(TBX + 72, TBY + 30, "REV / DATE", 1.7, c=GRY); tx(TBX + 72, TBY + 36, "A · 2026-12-09", 2.6)
+tx(TBX + 72, TBY + 30, "REV / DATE", 1.7, c=GRY); tx(TBX + 72, TBY + 36, "B · 2026-12-09", 2.6)
 tx(TBX + 107, TBY + 30, "SHEET / SIZE", 1.7, c=GRY); tx(TBX + 107, TBY + 36, "1 of 1 · A3", 2.6)
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" '

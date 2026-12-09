@@ -9,7 +9,8 @@
 // -DFEEDER_PHASE=N. Keep this table in sync with docs/FEATURE_PHASES.md.
 //
 //   Phase 1  Core feeding      rotor homing + portions, FEED button, status LED,
-//                              serial console + calibration, NTP meal schedule
+//                              serial console + calibration, NTP meal schedule,
+//                              front light bar (optional, LIGHTBAR_PIXELS = 0 if absent)
 //   Phase 2  Cat access        FDX-B microchip reader, allow-list, lid servo
 //   Phase 3  Local web page    http://catfeeder.local status + controls (home LAN)
 //   Phase 4  Cloud app         ESP32 <-> software/ service link (not written yet;
@@ -46,6 +47,7 @@
 #  define FEATURE_WIFI      1
 #endif
 #define FEATURE_SCHEDULE    (FEATURE_WIFI)          // needs NTP time
+#define FEATURE_LIGHTBAR    (LIGHTBAR_PIXELS > 0)   // optional WS2812B hood bar (config.h)
 
 // ---- Phase 2: cat access ---------------------------------------------------
 #define FEATURE_CAT_ACCESS  (FEEDER_PHASE >= 2)     // RFID reader + allow-list + lid
