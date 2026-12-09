@@ -6,15 +6,19 @@
 #include <Arduino.h>
 #include <Preferences.h>
 #include <time.h>
+#include <string.h>
 #include "config.h"
 #include "rotor.h"
 #include "lid.h"
 #include "fdxb.h"
+#include "policy.h"
 
 #if !defined(FEEDER_NO_WIFI)
 #  if __has_include("secrets.h")
 #    include "secrets.h"
 #    include <WiFi.h>
+#    include <WebServer.h>
+#    include <ESPmDNS.h>
 #  else
 #    warning "include/secrets.h missing: building without Wi-Fi (copy secrets.h.example)"
 #    define FEEDER_NO_WIFI
@@ -27,29 +31,32 @@ FdxbParser rfidParser;
 Preferences prefs;
 HardwareSerial RfidSerial(2);
 
-struct Slot { uint8_t hh, mm, portions; };
-Slot sched[MAX_SCHEDULE]; int nSched = 0;
+Schedule sched;
+const LidPolicy lidPolicy{LID_GRACE_MS, LID_REOPEN_MS};
 uint64_t tags[MAX_TAGS]; int nTags = 0;   // key = country<<38 | id
 bool learnNext = false;
-int lastFiredMinute = -1;
+char lastTag[24] = "none"; bool lastTagAllowed = false;
+uint32_t feedsToday = 0;
+#if !defined(FEEDER_NO_WIFI)
+WebServer web(80);
+#endif
 
 uint32_t lastAllowedMs = 0, lastForeignMs = 0;
-bool foreignPresent = false;
 int queuedPortions = 0;
 
 static uint64_t tagKey(const FdxbTag& t) { return ((uint64_t)t.country << 38) | t.id; }
 
 // ------------------------------------------------------------------ persistence
 void saveAll() {
-  prefs.putBytes("sched", sched, sizeof(Slot) * nSched); prefs.putInt("nsched", nSched);
+  prefs.putBytes("sched", sched.slots, sizeof(Slot) * sched.n); prefs.putInt("nsched", sched.n);
   prefs.putBytes("tags", tags, sizeof(uint64_t) * nTags); prefs.putInt("ntags", nTags);
   prefs.putLong("spp", rotor.stepsPerPortion());
 }
 void loadAll() {
-  nSched = prefs.getInt("nsched", -1);
-  if (nSched < 0) {               // first boot defaults: 7:00 and 18:00, 4 portions (1/8 cup) each
-    nSched = 2; sched[0] = {7, 0, 4}; sched[1] = {18, 0, 4};
-  } else prefs.getBytes("sched", sched, sizeof(Slot) * nSched);
+  int n = prefs.getInt("nsched", -1);
+  if (n < 0) {                    // first boot defaults: 7:00 and 18:00, 4 portions (1/8 cup) each
+    sched.add(7, 0, 4, MAX_PORTIONS_PER_CMD); sched.add(18, 0, 4, MAX_PORTIONS_PER_CMD);
+  } else { sched.n = min(n, Schedule::MAX); prefs.getBytes("sched", sched.slots, sizeof(Slot) * sched.n); }
   nTags = prefs.getInt("ntags", 0);
   if (nTags) prefs.getBytes("tags", tags, sizeof(uint64_t) * nTags);
   rotor.setStepsPerPortion(prefs.getLong("spp", DEFAULT_STEPS_PER_PORTION));
@@ -67,14 +74,16 @@ void serviceFeedQueue() {
   if (rotor.state() == Rotor::FAULT) return;          // needs "home" from the console or button
   if (!rotor.homed()) { rotor.home(); return; }
   int n = min(queuedPortions, MAX_PORTIONS_PER_CMD);
-  if (rotor.dispense(n)) queuedPortions -= n;
+  if (rotor.dispense(n)) { queuedPortions -= n; feedsToday += n; }
 }
 
 // ------------------------------------------------------------------ RFID + lid logic
 void serviceRfid() {
   FdxbTag t;
   while (RfidSerial.available()) {
-    if (!rfidParser.push(RfidSerial.read(), t)) continue;
+    uint8_t b = RfidSerial.read();
+    if (RFID_IGNORE_WHILE_MOVING && rotor.busy()) continue;   // noise guard
+    if (!rfidParser.push(b, t)) continue;
     char s[24]; t.format(s, sizeof s);
     uint64_t k = tagKey(t);
     if (learnNext) {
@@ -87,6 +96,7 @@ void serviceRfid() {
     for (int i = 0; i < nTags; i++) allowed |= tags[i] == k;
     if (allowed) lastAllowedMs = millis(); else lastForeignMs = millis();
     Serial.printf("[rfid] %s %s\n", s, allowed ? "allowed" : "NOT allowed");
+    strncpy(lastTag, s, sizeof lastTag); lastTagAllowed = allowed;
   }
 }
 
@@ -94,11 +104,11 @@ void serviceLidLogic() {
   if (lid.mode == Lid::FORCE_OPEN) { lid.open(); return; }
   if (lid.mode == Lid::FORCE_CLOSED) { lid.close(); return; }
   if (lid.mode == Lid::MANUAL) return;
-  uint32_t now = millis();
-  bool foreignRecent = lastForeignMs && now - lastForeignMs < LID_REOPEN_MS;
-  bool allowedRecent = lastAllowedMs && now - lastAllowedMs < LID_GRACE_MS;
-  if (foreignRecent && !allowedRecent) { if (!lid.isClosed()) Serial.println("[lid] closing"); lid.close(); }
-  else if (!foreignRecent) { if (lid.isClosed()) Serial.println("[lid] opening"); lid.open(); }
+  switch (lidPolicy.decide(millis(), lastAllowedMs, lastForeignMs)) {
+    case LidAction::CLOSE: if (!lid.isClosed()) Serial.println("[lid] closing"); lid.close(); break;
+    case LidAction::OPEN:  if (lid.isClosed()) Serial.println("[lid] opening"); lid.open(); break;
+    default: break;
+  }
 }
 
 // ------------------------------------------------------------------ time / schedule
@@ -106,11 +116,9 @@ void serviceSchedule() {
 #if !defined(FEEDER_NO_WIFI)
   struct tm tm;
   if (!getLocalTime(&tm, 0)) return;                 // not synced yet
-  int minuteOfDay = tm.tm_hour * 60 + tm.tm_min;
-  if (minuteOfDay == lastFiredMinute) return;
-  lastFiredMinute = minuteOfDay;
-  for (int i = 0; i < nSched; i++)
-    if (sched[i].hh == tm.tm_hour && sched[i].mm == tm.tm_min) requestFeed(sched[i].portions, "schedule");
+  if (tm.tm_hour == 0 && tm.tm_min == 0 && sched.lastFiredMinute != 0) feedsToday = 0;
+  int p = sched.due(tm.tm_hour, tm.tm_min);
+  if (p) requestFeed(p, "schedule");
 #endif
 }
 
@@ -148,7 +156,7 @@ void printStatus() {
   if (getLocalTime(&tm, 0)) strftime(buf, sizeof buf, "%Y-%m-%d %H:%M:%S", &tm);
   Serial.printf("wifi: %s ip=%s time=%s\n", WiFi.status() == WL_CONNECTED ? "up" : "down", WiFi.localIP().toString().c_str(), buf);
 #endif
-  for (int i = 0; i < nSched; i++) Serial.printf("sched[%d] %02u:%02u x%u\n", i, sched[i].hh, sched[i].mm, sched[i].portions);
+  for (int i = 0; i < sched.n; i++) Serial.printf("sched[%d] %02u:%02u x%u\n", i, sched.slots[i].hh, sched.slots[i].mm, sched.slots[i].portions);
   for (int i = 0; i < nTags; i++) {
     FdxbTag t{(uint16_t)(tags[i] >> 38), tags[i] & ((1ULL << 38) - 1), true}; char s[24]; t.format(s, sizeof s);
     Serial.printf("tag[%d] %s\n", i, s);
@@ -190,11 +198,9 @@ void handleLine(String l) {
   else if (cmd == "learn") { learnNext = true; Serial.println("present the chip to the reader..."); }
   else if (cmd == "forget") { nTags = 0; saveAll(); Serial.println("allow-list cleared"); }
   else if (cmd == "sched") {
-    int h, m, n;
-    if (arg == "clear") { nSched = 0; saveAll(); Serial.println("schedule cleared"); }
-    else if (sscanf(arg.c_str(), "add %d:%d %d", &h, &m, &n) == 3 && nSched < MAX_SCHEDULE && h < 24 && m < 60 && n > 0) {
-      sched[nSched++] = {(uint8_t)h, (uint8_t)m, (uint8_t)min(n, MAX_PORTIONS_PER_CMD)}; saveAll(); Serial.println("added");
-    } else Serial.println("usage: sched add HH:MM N | sched clear");
+    if (arg == "clear") { sched.n = 0; saveAll(); Serial.println("schedule cleared"); }
+    else if (arg.startsWith("add ") && sched.addFromText(arg.c_str() + 4, MAX_PORTIONS_PER_CMD)) { saveAll(); Serial.println("added"); }
+    else Serial.println("usage: sched add HH:MM N | sched clear");
   }
   else if (cmd == "reboot") ESP.restart();
   else Serial.println("unknown command; type help");
@@ -208,6 +214,73 @@ void serviceConsole() {
     else if (line.length() < 80) line += c;
   }
 }
+
+
+// ------------------------------------------------------------------ web page (http://catfeeder.local)
+#if !defined(FEEDER_NO_WIFI)
+static const char PAGE_HEAD[] PROGMEM =
+  "<!doctype html><html><head><meta name=viewport content='width=device-width,initial-scale=1'>"
+  "<title>Cat Feeder</title><style>body{font:16px system-ui,sans-serif;max-width:560px;margin:16px auto;padding:0 12px}"
+  "table{border-collapse:collapse;width:100%}td{padding:4px 6px;border-bottom:1px solid #ddd}"
+  "button,input{font:inherit;padding:6px 10px;margin:2px}form{display:inline}.bad{color:#b00}</style></head><body>"
+  "<h2>Cat Feeder</h2>";
+
+static String esc(const char* s) { String o; for (; *s; s++) { if (*s == '<') o += "&lt;"; else if (*s == '&') o += "&amp;"; else o += *s; } return o; }
+
+void webRoot() {
+  String h = FPSTR(PAGE_HEAD);
+  struct tm tm; char tbuf[32] = "not synced";
+  if (getLocalTime(&tm, 0)) strftime(tbuf, sizeof tbuf, "%a %H:%M", &tm);
+  h += "<table>";
+  h += String("<tr><td>Time</td><td>") + tbuf + "</td></tr>";
+  h += String("<tr><td>Rotor</td><td") + (rotor.state() == Rotor::FAULT ? " class=bad>" : ">") + rotor.stateName() +
+       (rotor.homed() ? "" : " (not homed)") + " " + esc(rotor.lastFault()) + "</td></tr>";
+  h += String("<tr><td>Lid</td><td>") + (lid.isClosed() ? "closed" : "open") + (lid.mode == Lid::AUTO ? " (auto)" : " (manual)") + "</td></tr>";
+  h += String("<tr><td>Fed today</td><td>") + String((unsigned long)feedsToday) + " portions (" + String(feedsToday / 32.0f, 2) + " cup)</td></tr>";
+  h += String("<tr><td>Last chip</td><td>") + esc(lastTag) + (strcmp(lastTag, "none") ? (lastTagAllowed ? " allowed" : " <b class=bad>not allowed</b>") : "") + "</td></tr>";
+  h += "</table><p>";
+  h += "<form method=post action=/feed><input name=n type=number min=1 max=16 value=1 style='width:4em'><button>Feed now</button></form>";
+  h += "<form method=post action=/home><button>Home rotor</button></form></p>";
+  h += "<h3>Schedule</h3><table>";
+  for (int i = 0; i < sched.n; i++) {
+    char row[64]; snprintf(row, sizeof row, "<tr><td>%02u:%02u</td><td>%u portions</td></tr>", sched.slots[i].hh, sched.slots[i].mm, sched.slots[i].portions);
+    h += row;
+  }
+  h += "</table><form method=post action=/sched><input name=t placeholder='07:00 4' size=8><button>Add</button></form>"
+       "<form method=post action=/sched><input type=hidden name=clear value=1><button>Clear all</button></form>";
+  h += String("<h3>Chips (") + String(nTags) + ")</h3><p>Empty list = every cat allowed.</p><ul>";
+  for (int i = 0; i < nTags; i++) {
+    FdxbTag t{(uint16_t)(tags[i] >> 38), tags[i] & ((1ULL << 38) - 1), true}; char s[24]; t.format(s, sizeof s);
+    h += String("<li>") + s + "</li>";
+  }
+  h += "</ul><form method=post action=/learn><button>Learn next chip</button></form>";
+  h += String(learnNext ? " <i>waiting for a chip&hellip;</i>" : "");
+  h += "<form method=post action=/forget><button>Forget all chips</button></form>";
+  h += "<h3>Lid</h3><form method=post action=/lid><button name=m value=auto>Auto</button><button name=m value=open>Hold open</button>"
+       "<button name=m value=close>Hold closed</button></form></body></html>";
+  web.send(200, "text/html", h);
+}
+
+static void back() { web.sendHeader("Location", "/"); web.send(303); }
+
+void webSetup() {
+  web.on("/", HTTP_GET, webRoot);
+  web.on("/feed", HTTP_POST, [] { requestFeed(max(1, (int)web.arg("n").toInt()), "web"); back(); });
+  web.on("/home", HTTP_POST, [] { rotor.home(); back(); });
+  web.on("/learn", HTTP_POST, [] { learnNext = true; back(); });
+  web.on("/forget", HTTP_POST, [] { nTags = 0; saveAll(); back(); });
+  web.on("/lid", HTTP_POST, [] {
+    String m = web.arg("m");
+    lid.mode = m == "open" ? Lid::FORCE_OPEN : m == "close" ? Lid::FORCE_CLOSED : Lid::AUTO; back(); });
+  web.on("/sched", HTTP_POST, [] {
+    if (web.hasArg("clear")) sched.n = 0; else sched.addFromText(web.arg("t").c_str(), MAX_PORTIONS_PER_CMD);
+    saveAll(); back(); });
+  web.onNotFound([] { web.send(404, "text/plain", "not found"); });
+  web.begin();
+  MDNS.begin(HOSTNAME);
+  MDNS.addService("http", "tcp", 80);
+}
+#endif
 
 // ------------------------------------------------------------------ setup / loop
 void setup() {
@@ -223,9 +296,11 @@ void setup() {
   RfidSerial.begin(9600, SERIAL_8N1, PIN_RFID_RX, PIN_RFID_TX);
 #if !defined(FEEDER_NO_WIFI)
   WiFi.mode(WIFI_STA);
+  WiFi.setHostname(HOSTNAME);
   WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   configTzTime(TZ_INFO, NTP_1, NTP_2);
+  webSetup();
 #endif
   rotor.home();
 }
@@ -241,4 +316,7 @@ void loop() {
   serviceSchedule();
   serviceFeedQueue();
   serviceLed();
+#if !defined(FEEDER_NO_WIFI)
+  web.handleClient();
+#endif
 }
