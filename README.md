@@ -5,6 +5,8 @@ Automatic microchip cat feeder: ESP32, USB-C 5 V, 1/32-cup portions, 3D-printed 
 | Folder | Contents |
 |---|---|
 | `mechanical/` | Parametric CadQuery model (`source/feeder.py`, `build.py`, `render.py`) and the full mechanical design notes |
-| `docs/` | Project status and decisions (`PROJECT_STATUS.md`) |
+| `electronics/` | Wiring diagram (CF-E-001) and placement drawing (CF-E-002), plus the scripts that generate them |
+| `firmware/feeder/` | ESP32 starter firmware (PlatformIO) |
+| `docs/` | Project status (`PROJECT_STATUS.md`) and the electronics build manual |
 
 Generated outputs (STL/STEP/renders) are not committed; rebuild them with `python3 mechanical/source/build.py out`.
