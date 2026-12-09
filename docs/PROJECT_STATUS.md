@@ -10,6 +10,10 @@ An automatic dry-food cat feeder:
 - 3D-printed, designed so nothing needs supports.
 
 ## Where we're at
+
+Software work is currently limited to **Phase 1 (MVP)**. Competitor features and
+owner-wishlist features are separately locked; see [FEATURE_PHASES.md](FEATURE_PHASES.md)
+and [MVP_VALIDATION.md](MVP_VALIDATION.md). Product design remains with Claude.
 | Phase | Status | Notes |
 |---|---|---|
 | 1. Mechanical design | **Done (v2 exterior)** | 25 printed parts. v2 "Arch & Column" skins around the unchanged v1 mechanism. Parametric CadQuery source in `mechanical/source/feeder.py`. Review + renders in `design/` |
@@ -19,8 +23,9 @@ An automatic dry-food cat feeder:
 | 5. Order parts | Not started | Fill in prices and tick "Have it" in the BOM sheet |
 | 6. Print + fit check | Not started | Print rotor + housing + flap first to test portioning before the big parts |
 | 7. Electronics / wiring | **Designed (MVP)** | Wiring CF-E-001, placement CF-E-002, BOM + bring-up in `docs/electronics-build-manual.md`. Not yet built |
-| 8. Firmware | **Starter done** | `firmware/feeder`: homing, portions, RFID allow-list, lid, NTP schedule, console. Compiles in CI; untested on hardware. App = phase 2 |
+| 8. Firmware | **Hardening in progress** | Host tests cover settings, command validation, bounded feeds, RFID field widths, and restart/clock guards. ESP32 build currently blocked by registry network policy; untested on hardware |
 | 9. Calibration + testing | Not started | Weigh 32 portions, tune steps/portion; RFID read range; lid safety |
+| 10. App + cloud software | **Phase 1 local prototype tested** | `software/`: browser app, SQLite API, HTTP simulator, revisioned schedule/cat settings, push outbox. ESP32 transport/config application, HTTPS deployment, and real phone push delivery remain |
 
 ## Key design numbers
 - Rotor: 6 pockets, Ø48.3 × 36 mm, **60° = one 1/32-cup portion (7.39 mL)**

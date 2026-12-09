@@ -1,4 +1,5 @@
 #pragma once
+// Pins and tuning. Which features are compiled in is decided by phases.h.
 // ---------------------------------------------------------------------------
 // Pin map: must match drawing CF-E-001 (electronics/drawings)
 // ---------------------------------------------------------------------------
@@ -44,6 +45,7 @@ constexpr unsigned long SERVO_DETACH_MS = 800;  // stop driving the servo after 
 constexpr const char* TZ_INFO = "CST6CDT,M3.2.0,M11.1.0";   // America/Chicago
 constexpr const char* NTP_1 = "pool.ntp.org";
 constexpr const char* NTP_2 = "time.nist.gov";
+constexpr int MAX_SCHEDULE = 8;
 constexpr int MAX_TAGS     = 8;
 
 // ---------------------------------------------------------------------------

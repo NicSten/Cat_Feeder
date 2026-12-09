@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214c3b"><meta name="description" content="Cat Feeder controls and feeding history">
+  <title>Cat Feeder · Home</title><link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside><a class="brand" href="/" aria-label="Cat Feeder home"><span class="brand-icon">◡</span> Cat Feeder</a>
+      <div class="nav-label">YOUR FEEDERS</div><nav id="devices" aria-label="Feeders"></nav>
+      <div class="aside-bottom"><span class="dot"></span> Local-first feeding<p>Your feeder keeps its local schedule when the cloud is offline.</p></div>
+    </aside>
+    <main>
+      <header><span class="eyebrow">CAT FEEDER · PHASE 1 MVP</span><button id="logout" class="quiet" hidden>Sign out</button></header>
+      <section id="login" class="login card">
+        <div class="eyebrow">WELCOME HOME</div><h1>A little more peace of mind.</h1>
+        <p>Check on your feeder, request a portion, and follow its feeding history.</p>
+        <form id="login-form"><label for="owner-token">Owner access token</label><input id="owner-token" type="password" autocomplete="current-password" required minlength="32">
+          <button type="submit">Connect</button></form><p class="muted">Use the private owner token created during server setup. It stays in this tab’s session.</p>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="heading"><div><div class="eyebrow">YOUR DAILY ROUTINE</div><h1 id="device-name">Your feeders</h1><p id="subtitle">Select a feeder to get started.</p></div><span id="connection" class="badge">Not connected</span></div>
+        <div id="empty" class="card" hidden><h2>No feeders yet</h2><p>Connect a provisioned device, or start the local simulator using the setup guide.</p></div>
+        <div id="device-content" hidden>
+          <div id="simulation" class="simulation" hidden>SIMULATOR · Commands and outcomes here are simulated. No physical food is dispensed.</div>
+          <div class="metrics">
+            <article class="card"><div class="eyebrow">CONNECTION</div><div id="online" class="metric">—</div><p id="last-seen" class="muted">Waiting for a heartbeat</p></article>
+            <article class="card"><div class="eyebrow">ROTOR</div><div id="rotor" class="metric">—</div><p class="muted">Reported by the feeder</p></article>
+            <article class="card"><div class="eyebrow">LID</div><div id="lid" class="metric">—</div><p class="muted">Reported position</p></article>
+          </div>
+          <div id="fault" class="alert" role="alert" hidden></div>
+          <div class="workspace">
+            <section class="card feed-card"><div class="eyebrow">A LITTLE EXTRA</div><h2>Serve a portion</h2><p>One portion is 1/32 cup. Food volume varies with kibble and calibration.</p>
+              <form id="feed-form"><label for="portions">Portions</label><div class="portion-control"><button type="button" class="stepper" id="less" aria-label="Fewer portions">−</button><input id="portions" type="number" min="1" max="16" value="1" required><button type="button" class="stepper" id="more" aria-label="More portions">+</button></div>
+                <div id="volume" class="muted">About 7.4 mL</div><button id="feed-button" type="submit">Request feed <span aria-hidden="true">→</span></button></form>
+              <p id="feed-hint" class="muted">A request is complete only after the feeder confirms its motor cycle.</p>
+            </section>
+            <section class="card current-card"><div class="eyebrow">LATEST REQUEST</div><h2 id="command-state">Nothing pending</h2><p id="command-detail">Your next feeding request will appear here.</p>
+              <div class="timeline"><span>Requested</span><span>Accepted</span><span>Completed</span></div>
+              <div id="reconcile" hidden><p>An uncertain feed will never retry automatically. Check the physical feeder and food before clearing it.</p><label for="reconcile-note">What did you check?</label><input id="reconcile-note" maxlength="200"><button id="resolve" class="secondary">I checked the feeder</button></div>
+              <div class="note">A completed motor cycle does not measure the amount of food delivered.</div>
+            </section>
+          </div>
+          <details class="card settings-card" id="settings-panel"><summary>Schedule &amp; cat access <span id="settings-sync">Waiting for settings</span></summary>
+            <p id="settings-help">Settings saved here need a device acknowledgement before they are applied.</p>
+            <form id="settings-form"><fieldset id="settings-fields" disabled>
+              <label for="time-zone">Feeder time zone (IANA name)</label><input id="time-zone" maxlength="64" placeholder="America/Chicago" required>
+              <h2>Daily meals</h2><p>Up to eight meals, 1–16 portions each. Remove all meals to disable scheduled feeding.</p>
+              <div id="meal-rows"></div><button id="add-meal" class="secondary" type="button">Add meal</button>
+              <h2>Cat access</h2><label for="access-policy">Who may use the bowl?</label><select id="access-policy"><option value="allow_all">All cats</option><option value="allow_list">Only listed cats</option></select>
+              <p>Choose “Only listed cats” to restrict access. Chip numbers must be the full 15-digit ISO number; add at least one cat. Saving “All cats” clears the restriction list.</p>
+              <div id="cat-rows"></div><button id="add-cat" class="secondary" type="button">Add cat</button>
+              <p id="settings-scope">Changes replace the feeder's schedule and cat list together.</p>
+              <div class="settings-actions"><button id="save-settings" type="submit">Save settings</button><button id="reload-settings" class="secondary" type="button">Reload settings</button></div>
+            </fieldset></form>
+          </details>
+          <section class="card history-card"><div class="section-title"><div><div class="eyebrow">THE DAILY RECORD</div><h2>Activity</h2></div><span class="muted">Latest 100 events</span></div><ol id="history"></ol><p id="no-history" class="muted">No events yet.</p></section>
+        </div>
+        <section class="card notifications"><div><div class="eyebrow">STAY IN THE KNOW</div><h2>Notifications</h2><p id="push-status">Feed outcomes, device faults, and offline alerts. Off until you enable them.</p></div><button id="push" class="secondary">Enable notifications</button></section>
+      </section>
+      <div id="message" role="status" aria-live="polite"></div>
+      <footer>Cat Feeder <span>Local controls keep working independently of this app.</span></footer>
+    </main>
+  </div>
+</body></html>
