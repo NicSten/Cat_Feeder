@@ -1,0 +1,28 @@
+name: firmware
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware/feeder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/feeder/platformio.ini') }}
+      - run: pip install platformio
+      - name: Unit tests (host)
+        run: pio test -e native
+      - name: Build without Wi-Fi secrets
+        run: pio run -e esp32dev_nowifi
+      - name: Build with Wi-Fi (example secrets)
+        run: cp include/secrets.h.example include/secrets.h && pio run -e esp32dev

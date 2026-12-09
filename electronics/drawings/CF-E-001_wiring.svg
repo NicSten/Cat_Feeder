@@ -1,0 +1,514 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect x="0" y="0" width="420" height="297" fill="white"/>
+<rect x="5" y="5" width="410" height="287" rx="0" fill="none" stroke="#111" stroke-width="0.7"/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<text x="35.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">1</text>
+<text x="35.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">1</text>
+<text x="85.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">2</text>
+<text x="85.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">2</text>
+<polyline points="60.00,5.00 60.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="60.00,287.00 60.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="135.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">3</text>
+<text x="135.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">3</text>
+<polyline points="110.00,5.00 110.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.00,287.00 110.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="185.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">4</text>
+<text x="185.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">4</text>
+<polyline points="160.00,5.00 160.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="160.00,287.00 160.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="235.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">5</text>
+<text x="235.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">5</text>
+<polyline points="210.00,5.00 210.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="210.00,287.00 210.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="285.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">6</text>
+<text x="285.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">6</text>
+<polyline points="260.00,5.00 260.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="260.00,287.00 260.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="335.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">7</text>
+<text x="335.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">7</text>
+<polyline points="310.00,5.00 310.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="310.00,287.00 310.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385.00" y="8.60" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">8</text>
+<text x="385.00" y="290.40" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">8</text>
+<polyline points="360.00,5.00 360.00,10.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360.00,287.00 360.00,292.00" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7.50" y="34.08" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">A</text>
+<text x="412.50" y="34.08" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">A</text>
+<text x="7.50" y="80.25" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">B</text>
+<text x="412.50" y="80.25" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">B</text>
+<polyline points="5.00,56.17 10.00,56.17" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410.00,56.17 415.00,56.17" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7.50" y="126.42" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">C</text>
+<text x="412.50" y="126.42" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">C</text>
+<polyline points="5.00,102.33 10.00,102.33" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410.00,102.33 415.00,102.33" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7.50" y="172.58" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">D</text>
+<text x="412.50" y="172.58" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">D</text>
+<polyline points="5.00,148.50 10.00,148.50" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410.00,148.50 415.00,148.50" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7.50" y="218.75" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">E</text>
+<text x="412.50" y="218.75" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">E</text>
+<polyline points="5.00,194.67 10.00,194.67" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410.00,194.67 415.00,194.67" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7.50" y="264.92" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">F</text>
+<text x="412.50" y="264.92" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#111">F</text>
+<polyline points="5.00,240.83 10.00,240.83" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410.00,240.83 415.00,240.83" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="14" width="232" height="224" rx="2" fill="none" stroke="#777" stroke-width="0.45" stroke-dasharray="3,1.5,0.6,1.5"/>
+<text x="16.50" y="19.00" font-size="2.4" text-anchor="start" font-weight="bold" fill="#777">BASE REAR ELECTRONICS BAY (base_rear, under cover)</text>
+<rect x="20" y="26" width="26" height="38" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="33.00" y="24.40" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#111">J1</text>
+<text x="33.00" y="68.00" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#111">USB-C breakout</text>
+<text x="33.00" y="70.80" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#777">(rear wall cutout)</text>
+<text x="44.80" y="32.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">VBUS</text>
+<text x="44.80" y="40.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">CC1</text>
+<text x="44.80" y="48.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">CC2</text>
+<text x="44.80" y="58.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GND</text>
+<polyline points="46.00,40.00 50.00,40.00 50.00,48.00 46.00,48.00" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.50" y="43.20" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">5.1 kΩ Rd each to GND</text>
+<text x="51.50" y="45.60" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">(verify on breakout)</text>
+<polyline points="46.00,58.00 52.00,58.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.00,58.00 52.00,61.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="49.60,61.00 54.40,61.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.40,61.90 53.60,61.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="51.20,62.80 52.80,62.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.00,32.00 56.00,32.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="56.00,32.00 57.50,32.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="57.5" y="30.8" width="7" height="2.4" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<polyline points="57.50,32.00 64.50,32.00" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.50,32.00 66.00,32.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="30.00" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">F1</text>
+<text x="61.00" y="36.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">PTC 2.5 A</text>
+<polyline points="66.00,32.00 104.00,32.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="76" cy="32" r="0.75" fill="#111"/>
+<polyline points="76.00,32.00 76.00,29.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="73.80,29.00 78.20,29.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="27.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#c62828">+5V</text>
+<polyline points="84.00,32.00 84.00,38.30" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="81.80,38.30 86.20,38.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M81.8,40.2 Q84,39.2 86.2,40.2" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="81.40" y="37.80" font-size="2.0" text-anchor="end" font-weight="normal" fill="#111">+</text>
+<polyline points="84.00,40.00 84.00,46.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="87.00" y="38.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C1</text>
+<text x="87.00" y="41.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">1000µF 10V</text>
+<circle cx="84" cy="32" r="0.75" fill="#111"/>
+<polyline points="84.00,46.00 84.00,49.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="81.60,49.00 86.40,49.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="82.40,49.90 85.60,49.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="83.20,50.80 84.80,50.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96" cy="32" r="0.75" fill="#111"/>
+<polyline points="96.00,32.00 96.00,74.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="96.00,74.00 96.00,76.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="96.00,79.50 96.00,82.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.5,76.5 L96,79.2 L97.5,76.5 Z" fill="#111"/>
+<polyline points="94.40,79.30 97.60,79.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.40" y="77.60" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">D1</text>
+<text x="98.40" y="80.10" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">SS14</text>
+<polyline points="96.00,82.00 96.00,90.00 82.00,90.00 82.00,108.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="97.50" y="88.50" font-size="1.9" text-anchor="start" font-weight="normal" fill="#c62828" font-style="italic">5V_ESP</text>
+<rect x="104" y="24" width="30" height="26" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="119.00" y="22.40" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#111">U4</text>
+<text x="119.00" y="36.50" font-size="2.2" text-anchor="middle" font-weight="bold" fill="#111">MT3608</text>
+<text x="119.00" y="39.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">boost</text>
+<text x="105.20" y="32.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN+</text>
+<text x="105.20" y="44.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN−</text>
+<text x="132.80" y="32.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">OUT+</text>
+<text x="132.80" y="44.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">OUT−</text>
+<polyline points="104.00,44.00 100.00,44.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.00,44.00 100.00,47.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="97.60,47.00 102.40,47.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="98.40,47.90 101.60,47.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="99.20,48.80 100.80,48.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="134.00,44.00 138.00,44.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="138.00,44.00 138.00,47.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="135.60,47.00 140.40,47.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="136.40,47.90 139.60,47.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137.20,48.80 138.80,48.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="119.00" y="54.00" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#c62828" font-style="italic">set 9.0 V BEFORE connecting U3</text>
+<polyline points="134.00,32.00 142.00,32.00" fill="none" stroke="#6a1b9a" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="142.00,32.00 143.00,32.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M143,32 a1.5,1.5 0 0 1 3,0 a1.5,1.5 0 0 1 3,0 a1.5,1.5 0 0 1 3,0 a1.5,1.5 0 0 1 3,0" fill="none" stroke="#111" stroke-width="0.4"/>
+<polyline points="155.00,32.00 156.00,32.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="149.00" y="29.40" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">L1</text>
+<text x="149.00" y="35.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">ferrite / 10µH</text>
+<polyline points="156.00,32.00 176.00,32.00" fill="none" stroke="#6a1b9a" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="32" r="0.75" fill="#111"/>
+<polyline points="164.00,32.00 164.00,37.30" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="161.80,37.30 166.20,37.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161.8,39.2 Q164,38.2 166.2,39.2" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="161.40" y="36.80" font-size="2.0" text-anchor="end" font-weight="normal" fill="#111">+</text>
+<polyline points="164.00,39.00 164.00,44.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="167.00" y="37.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C3</text>
+<text x="167.00" y="40.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">100µF 16V</text>
+<polyline points="164.00,44.00 164.00,47.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="161.60,47.00 166.40,47.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="162.40,47.90 165.60,47.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="163.20,48.80 164.80,48.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="176.00,32.00 176.00,29.00" fill="none" stroke="#6a1b9a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="173.80,29.00 178.20,29.00" fill="none" stroke="#6a1b9a" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="176.00" y="27.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#6a1b9a">+9V</text>
+<text x="119.00" y="60.00" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#777" font-style="italic">omit U4/L1/C3 if reader is a 5 V model</text>
+<rect x="66" y="108" width="46" height="116" rx="0" fill="none" stroke="#111" stroke-width="0.6"/>
+<text x="89.00" y="160.00" font-size="3.0" text-anchor="middle" font-weight="bold" fill="#111">U1</text>
+<text x="89.00" y="164.50" font-size="2.6" text-anchor="middle" font-weight="bold" fill="#111">ESP32</text>
+<text x="89.00" y="168.20" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#111">DevKitC V4</text>
+<text x="89.00" y="171.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#777">(WROOM-32)</text>
+<text x="89.00" y="176.00" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#777" font-style="italic">micro-USB = flashing</text>
+<text x="82.00" y="111.20" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#111">5V</text>
+<text x="82.80" y="107.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-19</text>
+<text x="100.00" y="111.20" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#111">3V3</text>
+<text x="100.80" y="107.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-1</text>
+<polyline points="100.00,108.00 100.00,102.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.00,102.00 100.00,99.00" fill="none" stroke="#ef6c00" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="97.80,99.00 102.20,99.00" fill="none" stroke="#ef6c00" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100.00" y="97.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#ef6c00">+3V3</text>
+<text x="89.00" y="222.60" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#111">GND</text>
+<text x="89.80" y="226.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-14</text>
+<polyline points="89.00,224.00 89.00,227.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="86.60,227.00 91.40,227.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.40,227.90 90.60,227.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.20,228.80 89.80,228.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="110.80" y="118.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO25</text>
+<text x="113.00" y="117.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-9</text>
+<text x="110.80" y="125.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO26</text>
+<text x="113.00" y="124.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-10</text>
+<text x="110.80" y="132.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO27</text>
+<text x="113.00" y="131.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-11</text>
+<text x="110.80" y="139.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO33</text>
+<text x="113.00" y="138.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-8</text>
+<text x="110.80" y="160.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO13</text>
+<text x="113.00" y="159.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-15</text>
+<text x="110.80" y="182.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO32</text>
+<text x="113.00" y="181.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J2-7</text>
+<text x="110.80" y="204.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GPIO16 RX2</text>
+<text x="113.00" y="203.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">J3-12</text>
+<text x="67.20" y="130.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#777">GPIO21 SDA</text>
+<text x="65.00" y="129.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J3-6</text>
+<polyline points="66.00,130.00 62.00,130.00" fill="none" stroke="#777" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61,129 l2,2 M61,131 l2,-2" stroke="#777" stroke-width="0.3"/>
+<text x="67.20" y="136.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#777">GPIO22 SCL</text>
+<text x="65.00" y="135.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J3-3</text>
+<polyline points="66.00,136.00 62.00,136.00" fill="none" stroke="#777" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61,135 l2,2 M61,137 l2,-2" stroke="#777" stroke-width="0.3"/>
+<text x="67.20" y="142.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#777">GPIO35</text>
+<text x="65.00" y="141.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J2-6</text>
+<polyline points="66.00,142.00 62.00,142.00" fill="none" stroke="#777" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61,141 l2,2 M61,143 l2,-2" stroke="#777" stroke-width="0.3"/>
+<text x="67.20" y="148.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#777">GPIO19</text>
+<text x="65.00" y="147.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J3-8</text>
+<polyline points="66.00,148.00 62.00,148.00" fill="none" stroke="#777" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61,147 l2,2 M61,149 l2,-2" stroke="#777" stroke-width="0.3"/>
+<text x="67.20" y="154.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#777">GPIO39 VN</text>
+<text x="65.00" y="153.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J2-4</text>
+<polyline points="66.00,154.00 62.00,154.00" fill="none" stroke="#777" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61,153 l2,2 M61,155 l2,-2" stroke="#777" stroke-width="0.3"/>
+<text x="59.00" y="127.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777" font-style="italic">reserved, phase 2</text>
+<text x="59.00" y="133.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777">I²C: DS3231 / OLED</text>
+<text x="59.00" y="145.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777">HX711 DOUT / SCK</text>
+<text x="59.00" y="155.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777">hopper level (ADC1)</text>
+<text x="67.20" y="196.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">GPIO4</text>
+<text x="65.00" y="195.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J3-13</text>
+<text x="67.20" y="214.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">GPIO23</text>
+<text x="65.00" y="213.40" font-size="1.7" text-anchor="end" font-weight="normal" fill="#777">J3-2</text>
+<polyline points="66.00,196.00 34.00,196.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48" cy="196" r="0.75" fill="#111"/>
+<polyline points="34.00,196.00 34.00,199.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34" cy="199.5" r="0.5" fill="none" stroke="#111" stroke-width="0.3"/>
+<polyline points="34.00,200.00 31.50,204.50" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34" cy="205" r="0.5" fill="none" stroke="#111" stroke-width="0.3"/>
+<polyline points="34.00,205.50 34.00,207.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="34.00,207.00 34.00,210.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="31.60,210.00 36.40,210.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="32.40,210.90 35.60,210.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="33.20,211.80 34.80,211.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28.00" y="201.00" font-size="2.0" text-anchor="end" font-weight="bold" fill="#111">SW1</text>
+<text x="28.00" y="203.50" font-size="1.9" text-anchor="end" font-weight="normal" fill="#111">FEED</text>
+<text x="28.00" y="206.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777">(rear wall)</text>
+<polyline points="48.00,196.00 48.00,199.80" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="45.80,199.80 50.20,199.80" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="45.80,201.20 50.20,201.20" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48.00,201.20 48.00,205.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51.00" y="200.30" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C5</text>
+<text x="51.00" y="202.80" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">100nF</text>
+<polyline points="48.00,205.00 48.00,208.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="45.60,208.00 50.40,208.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.40,208.90 49.60,208.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="47.20,209.80 48.80,209.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52.00" y="194.40" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">int. pull-up</text>
+<polyline points="66.00,214.00 58.00,214.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.00,214.00 51.50,214.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="51.5" y="212.9" width="5" height="2.2" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<polyline points="56.50,214.00 58.00,214.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.00" y="212.20" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">R4</text>
+<text x="54.00" y="217.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">330Ω</text>
+<polyline points="50.00,214.00 40.00,214.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.00,214.00 40.00,216.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38.5,216.5 L40,219.2 L41.5,216.5 Z" fill="#111"/>
+<polyline points="38.40,219.30 41.60,219.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37.5,217 l-2,1.6 M37.5,218.4 l-2,1.6" stroke="#111" stroke-width="0.3"/>
+<polyline points="40.00,219.30 40.00,222.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.00,222.00 40.00,225.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="37.60,225.00 42.40,225.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.40,225.90 41.60,225.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="39.20,226.80 40.80,226.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34.00" y="217.00" font-size="2.0" text-anchor="end" font-weight="bold" fill="#111">LED1</text>
+<text x="34.00" y="219.40" font-size="1.8" text-anchor="end" font-weight="normal" fill="#111">status</text>
+<text x="34.00" y="221.60" font-size="1.8" text-anchor="end" font-weight="normal" fill="#777">(rear wall)</text>
+<rect x="176" y="112" width="38" height="38" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="195.00" y="110.20" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#111">U2  ULN2003 board</text>
+<text x="195.00" y="147.00" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#777" font-style="italic">jumper ON</text>
+<text x="177.20" y="118.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN1</text>
+<polyline points="112.00,118.00 176.00,118.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="177.20" y="125.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN2</text>
+<polyline points="112.00,125.00 176.00,125.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="177.20" y="132.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN3</text>
+<polyline points="112.00,132.00 176.00,132.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="177.20" y="139.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">IN4</text>
+<polyline points="112.00,139.00 176.00,139.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="212.80" y="118.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">1 BLU</text>
+<text x="212.80" y="124.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">2 PNK</text>
+<text x="212.80" y="130.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">3 YEL</text>
+<text x="212.80" y="136.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">4 ORG</text>
+<text x="212.80" y="142.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">5 RED +</text>
+<text x="177.20" y="143.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#c62828">+5V</text>
+<polyline points="176.00,143.00 170.00,143.00 170.00,138.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.00,138.00 170.00,135.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="167.80,135.00 172.20,135.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170.00" y="133.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#c62828">+5V</text>
+<text x="177.20" y="148.30" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<polyline points="176.00,147.50 160.00,147.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="160.00,147.50 160.00,150.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="157.60,150.50 162.40,150.50" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="158.40,151.40 161.60,151.40" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="159.20,152.30 160.80,152.30" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.00,118.00 300.00,118.00" fill="none" stroke="#1565c0" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.00,124.00 300.00,124.00" fill="none" stroke="#ec407a" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.00,130.00 300.00,130.00" fill="none" stroke="#f9a825" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.00,136.00 300.00,136.00" fill="none" stroke="#ef6c00" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.00,142.00 300.00,142.00" fill="none" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="262.00" y="115.00" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#111" font-style="italic">W1  5-cond JST-XH extension ~30 cm, up through tower cable hole Ø14</text>
+<rect x="300" y="114" width="30" height="32" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<circle cx="315" cy="130" r="9" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="315.00" y="131.20" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#111">M</text>
+<text x="315.00" y="112.40" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#111">M1  28BYJ-48 5 V</text>
+<text x="332.00" y="125.00" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">rotor drive</text>
+<text x="332.00" y="128.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">tower, housing +X face</text>
+<text x="332.00" y="131.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">2048 steps/rev full-step</text>
+<text x="332.00" y="134.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">4096 half-step</text>
+<polyline points="112.00,160.00 150.00,160.00" fill="none" stroke="#ef6c00" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150.00,160.00 151.50,160.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="151.5" y="158.9" width="5" height="2.2" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<polyline points="156.50,160.00 158.00,160.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="154.00" y="158.20" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">R3</text>
+<text x="154.00" y="163.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">220Ω</text>
+<polyline points="158.00,160.00 300.00,160.00" fill="none" stroke="#ef6c00" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="300" y="153" width="30" height="17" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="315.00" y="152.40" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#111">M2  MG90S servo</text>
+<text x="301.20" y="160.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">SIG</text>
+<text x="328.80" y="160.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#c62828">+5V</text>
+<text x="328.80" y="166.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GND</text>
+<text x="315.00" y="168.90" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#777">lid drive, hood right</text>
+<polyline points="330.00,160.00 344.00,160.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344.00,160.00 344.00,157.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="341.80,157.00 346.20,157.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="344.00" y="155.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#c62828">+5V</text>
+<circle cx="344" cy="160" r="0.75" fill="#111"/>
+<polyline points="330.00,166.00 352.00,166.00" fill="none" stroke="#5d4037" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="352" cy="166" r="0.75" fill="#111"/>
+<polyline points="344.00,160.00 352.00,160.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="352.00,160.00 352.00,162.30" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="349.80,162.30 354.20,162.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M349.8,164.2 Q352,163.2 354.2,164.2" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="349.40" y="161.80" font-size="2.0" text-anchor="end" font-weight="normal" fill="#111">+</text>
+<polyline points="352.00,164.00 352.00,166.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="355.00" y="162.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C2</text>
+<text x="355.00" y="165.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">470µF 10V</text>
+<polyline points="352.00,166.00 360.00,166.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360.00,166.00 360.00,169.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="357.60,169.00 362.40,169.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="358.40,169.90 361.60,169.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="359.20,170.80 360.80,170.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="368.00" y="160.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#5d4037">brn = GND</text>
+<text x="368.00" y="163.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#c62828">red = +5V</text>
+<text x="368.00" y="166.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#ef6c00">org = SIG</text>
+<text x="262.00" y="157.40" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#111" font-style="italic">W2  3-cond ~30 cm, base channel x=88 → drop hole Ø8</text>
+<polyline points="112.00,182.00 300.00,182.00" fill="none" stroke="#2e7d32" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="134" cy="182" r="0.75" fill="#111"/>
+<polyline points="134.00,170.00 134.00,171.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="132.9" y="171.5" width="2.2" height="5" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<polyline points="134.00,176.50 134.00,178.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="136.00" y="173.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">R1</text>
+<text x="136.00" y="176.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">10kΩ</text>
+<polyline points="134.00,178.00 134.00,182.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="134.00,170.00 134.00,167.00" fill="none" stroke="#ef6c00" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="131.80,167.00 136.20,167.00" fill="none" stroke="#ef6c00" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="134.00" y="165.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#ef6c00">+3V3</text>
+<rect x="300" y="176" width="30" height="16" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="315.00" y="174.40" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#111">H1  A3144 hall (TO-92)</text>
+<text x="301.20" y="182.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">OUT (3)</text>
+<text x="328.80" y="180.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#c62828">VCC (1)</text>
+<text x="328.80" y="188.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GND (2)</text>
+<text x="315.00" y="190.80" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#777">home flag, housing −X</text>
+<polyline points="330.00,180.00 344.00,180.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344.00,180.00 344.00,177.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="341.80,177.00 346.20,177.00" fill="none" stroke="#c62828" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="344.00" y="175.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#c62828">+5V</text>
+<circle cx="344" cy="180" r="0.75" fill="#111"/>
+<polyline points="344.00,180.00 352.00,180.00" fill="none" stroke="#c62828" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="352.00,180.00 352.00,183.30" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="349.80,183.30 354.20,183.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="349.80,184.70 354.20,184.70" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="352.00,184.70 352.00,188.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="355.00" y="183.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C4</text>
+<text x="355.00" y="186.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">100nF</text>
+<polyline points="330.00,188.00 352.00,188.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="352" cy="188" r="0.75" fill="#111"/>
+<polyline points="352.00,188.00 360.00,188.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360.00,188.00 360.00,191.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="357.60,191.00 362.40,191.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="358.40,191.90 361.60,191.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="359.20,192.80 360.80,192.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="368.00" y="182.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">open-collector:</text>
+<text x="368.00" y="185.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">pull-up to 3V3 only</text>
+<text x="368.00" y="188.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">LOW = magnet present</text>
+<text x="262.00" y="179.40" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#111" font-style="italic">W3  3-cond ~35 cm, up through tower cable hole</text>
+<polyline points="112.00,204.00 138.00,204.00" fill="none" stroke="#0277bd" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="130" cy="204" r="0.75" fill="#111"/>
+<polyline points="130.00,192.00 130.00,193.50" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="128.9" y="193.5" width="2.2" height="5" rx="0" fill="none" stroke="#111" stroke-width="0.35"/>
+<polyline points="130.00,198.50 130.00,200.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="132.00" y="195.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">R2</text>
+<text x="132.00" y="198.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">10kΩ</text>
+<polyline points="130.00,200.00 130.00,204.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.00,192.00 130.00,189.00" fill="none" stroke="#ef6c00" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="127.80,189.00 132.20,189.00" fill="none" stroke="#ef6c00" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130.00" y="187.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#ef6c00">+3V3</text>
+<polyline points="138.00,204.00 140.50,204.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="143.50,204.00 146.00,204.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M143.5,202.5 L140.8,204 L143.5,205.5 Z" fill="#111"/>
+<polyline points="140.70,202.40 140.70,205.60" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.00" y="201.60" font-size="2.0" text-anchor="middle" font-weight="bold" fill="#111">D2</text>
+<text x="142.00" y="208.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#111">BAT54</text>
+<polyline points="146.00,204.00 300.00,204.00" fill="none" stroke="#0277bd" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.00" y="211.00" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#777" font-style="italic">diode level-shift: safe for 3.3 V or 5 V TX</text>
+<rect x="300" y="196" width="34" height="26" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<text x="317.00" y="194.40" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#111">U3  134.2 kHz FDX-B reader</text>
+<text x="301.20" y="204.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">TX</text>
+<text x="332.80" y="202.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#6a1b9a">VCC</text>
+<text x="332.80" y="210.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#111">GND</text>
+<text x="301.20" y="216.80" font-size="2.2" text-anchor="start" font-weight="normal" fill="#111">ANT</text>
+<text x="317.00" y="220.40" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#777">base_front pocket</text>
+<polyline points="334.00,202.00 346.00,202.00" fill="none" stroke="#6a1b9a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="346.00,202.00 346.00,199.00" fill="none" stroke="#6a1b9a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.80,199.00 348.20,199.00" fill="none" stroke="#6a1b9a" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346.00" y="197.80" font-size="2.3" text-anchor="middle" font-weight="bold" fill="#6a1b9a">+9V</text>
+<circle cx="346" cy="202" r="0.75" fill="#111"/>
+<polyline points="346.00,202.00 354.00,202.00" fill="none" stroke="#6a1b9a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="354.00,202.00 354.00,205.30" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="351.80,205.30 356.20,205.30" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="351.80,206.70 356.20,206.70" fill="none" stroke="#111" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="354.00,206.70 354.00,210.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="357.00" y="205.80" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">C6</text>
+<text x="357.00" y="208.30" font-size="2.0" text-anchor="start" font-weight="normal" fill="#111">100nF</text>
+<polyline points="334.00,210.00 354.00,210.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="354" cy="210" r="0.75" fill="#111"/>
+<polyline points="354.00,210.00 362.00,210.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="362.00,210.00 362.00,213.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="359.60,213.00 364.40,213.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360.40,213.90 363.60,213.90" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="361.20,214.80 362.80,214.80" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300.00,216.00 284.00,216.00 284.00,226.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300.00,219.00 290.00,219.00 290.00,226.00" fill="none" stroke="#111" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282,226 h10 M282,226 v6 a3,3 0 0 0 3,3 h4 a3,3 0 0 0 3,-3 v-6" fill="none" stroke="#111" stroke-width="0.4"/>
+<path d="M281.5,228.0 h11" stroke="#b8860b" stroke-width="0.25" fill="none"/>
+<path d="M281.5,229.5 h11" stroke="#b8860b" stroke-width="0.25" fill="none"/>
+<path d="M281.5,231.0 h11" stroke="#b8860b" stroke-width="0.25" fill="none"/>
+<text x="296.00" y="230.00" font-size="1.8" text-anchor="start" font-weight="normal" fill="#111">antenna coil, ~150×101 loop</text>
+<text x="296.00" y="232.60" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">in coil_frame groove (match L to module)</text>
+<text x="262.00" y="201.40" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#111" font-style="italic">W4  3-cond ~35 cm, base_rear → base_front channel x=88</text>
+<polyline points="112.00,204.00 112.00,204.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="252" y="20" width="154" height="72" rx="0" fill="none" stroke="#111" stroke-width="0.45"/>
+<text x="254.00" y="24.50" font-size="2.6" text-anchor="start" font-weight="bold" fill="#111">HARNESS SCHEDULE</text>
+<text x="254.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">CBL</text>
+<text x="265.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">FROM</text>
+<text x="293.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">TO</text>
+<text x="324.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">COND</text>
+<text x="337.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">~LEN</text>
+<text x="350.00" y="30.00" font-size="2.0" text-anchor="start" font-weight="bold" fill="#111">ROUTE</text>
+<polyline points="252.00,31.50 406.00,31.50" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W1</text>
+<text x="265.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U2 motor hdr</text>
+<text x="293.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M1 28BYJ-48</text>
+<text x="324.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">5</text>
+<text x="337.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">30 cm</text>
+<text x="350.00" y="36.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">tower hole Ø14 (0,185)</text>
+<polyline points="252.00,37.80 406.00,37.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W2</text>
+<text x="265.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">PCB1 servo hdr</text>
+<text x="293.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">M2 MG90S</text>
+<text x="324.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">3</text>
+<text x="337.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">30 cm</text>
+<text x="350.00" y="42.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">channel x=88, drop Ø8</text>
+<polyline points="252.00,43.80 406.00,43.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W3</text>
+<text x="265.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">PCB1 hall hdr</text>
+<text x="293.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">H1 A3144</text>
+<text x="324.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">3</text>
+<text x="337.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">35 cm</text>
+<text x="350.00" y="48.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">tower hole, −X face</text>
+<polyline points="252.00,49.80 406.00,49.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W4</text>
+<text x="265.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">PCB1 RFID hdr</text>
+<text x="293.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U3 reader</text>
+<text x="324.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">3</text>
+<text x="337.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">35 cm</text>
+<text x="350.00" y="54.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">channel x=88 → front</text>
+<polyline points="252.00,55.80 406.00,55.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W5</text>
+<text x="265.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">U3 ANT</text>
+<text x="293.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">coil</text>
+<text x="324.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">2</text>
+<text x="337.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">15 cm</text>
+<text x="350.00" y="60.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">lead hole Ø5 (58,−83)</text>
+<polyline points="252.00,61.80 406.00,61.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W6</text>
+<text x="265.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">PCB1</text>
+<text x="293.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">SW1, LED1</text>
+<text x="324.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">3</text>
+<text x="337.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">10 cm</text>
+<text x="350.00" y="66.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">rear wall, in bay</text>
+<polyline points="252.00,67.80 406.00,67.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">W7</text>
+<text x="265.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">J1</text>
+<text x="293.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">PCB1</text>
+<text x="324.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">2</text>
+<text x="337.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">8 cm</text>
+<text x="350.00" y="72.00" font-size="1.95" text-anchor="start" font-weight="normal" fill="#111">22 AWG red/black</text>
+<polyline points="252.00,73.80 406.00,73.80" fill="none" stroke="#ccc" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="254.00" y="84.50" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">Signals 26–28 AWG; power 22 AWG. Keep W1 and W2 (motor) bundled away</text>
+<text x="254.00" y="87.50" font-size="1.8" text-anchor="start" font-weight="normal" fill="#777">from W4 / W5 (RFID). Twist each motor and RFID bundle.</text>
+<rect x="122" y="96" width="44" height="120" rx="1.5" fill="none" stroke="#999" stroke-width="0.3" stroke-dasharray="1.2,1"/>
+<text x="124.00" y="99.60" font-size="1.8" text-anchor="start" font-weight="normal" fill="#888" font-style="italic">PCB1 power/IO perfboard</text>
+<text x="124.00" y="102.00" font-size="1.6" text-anchor="start" font-weight="normal" fill="#888" font-style="italic">(R1–R3, D1, D2, C1, C3, C5 here; C2/C4/C6 at device)</text>
+<text x="14.00" y="246.00" font-size="2.6" text-anchor="start" font-weight="bold" fill="#111">NOTES</text>
+<text x="14.00" y="250.60" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">1. All GND symbols are one net. Star the grounds at PCB1; run motor/servo returns straight to PCB1, not through the ESP32.</text>
+<text x="14.00" y="255.20" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">2. Supply: 5 V 3 A USB-C adapter. Peak ≈ 1.9 A if servo stalls during Wi-Fi TX; firmware never runs M1 and M2 together.</text>
+<text x="14.00" y="259.80" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">3. D1 isolates the 5 V rail from the DevKitC micro-USB so the board can be flashed with the feeder powered. Never back-feed via 3V3.</text>
+<text x="14.00" y="264.40" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">4. A3144 needs ≥ 4.5 V supply; its open-collector output is pulled up to 3V3 only. For SS49E use 3V3 supply + ADC1 pin.</text>
+<text x="14.00" y="269.00" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">5. Set U4 to 9.0 V with no load before plugging U3. Verify the reader's rated voltage on its label/listing.</text>
+<text x="14.00" y="273.60" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">6. Strapping pins (0, 2, 5, 12, 15) are left free. GPIO 34–39 are input-only, no pull-ups.</text>
+<text x="14.00" y="278.20" font-size="2.05" text-anchor="start" font-weight="normal" fill="#111">7. Wire colours shown are the stock 28BYJ-48 and servo lead colours. Pin numbers J2-n / J3-n = DevKitC V4 headers.</text>
+<rect x="268" y="246" width="140" height="39" rx="0" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="268.00,259.00 408.00,259.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="268.00,272.00 408.00,272.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="338.00,272.00 338.00,285.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="373.00,272.00 373.00,285.00" fill="none" stroke="#111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270.00" y="250.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">TITLE</text>
+<text x="270.00" y="256.50" font-size="3.6" text-anchor="start" font-weight="bold" fill="#111">CAT FEEDER — MVP WIRING DIAGRAM</text>
+<text x="270.00" y="263.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">PROJECT</text>
+<text x="270.00" y="269.00" font-size="2.8" text-anchor="start" font-weight="normal" fill="#111">Microchip cat feeder · ESP32 · USB-C 5 V</text>
+<text x="270.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">DWG NO.</text>
+<text x="270.00" y="282.00" font-size="3.0" text-anchor="start" font-weight="bold" fill="#111">CF-E-001</text>
+<text x="340.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">REV / DATE</text>
+<text x="340.00" y="282.00" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111">A · 2026-12-09</text>
+<text x="375.00" y="276.00" font-size="1.7" text-anchor="start" font-weight="normal" fill="#777">SHEET / SIZE</text>
+<text x="375.00" y="282.00" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111">1 of 1 · A3</text></svg>
