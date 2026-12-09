@@ -1,0 +1,79 @@
+Section,Ref,Item,Qty,Unit,Spec,Example source,Filament (g),Est. cost this build (USD),Pack outlay (USD),Notes
+Printed,01,Base front (plinth),1,pcs,"PETG, Charcoal; Upright; 0.24 mm, 4 walls, 25 % gyroid; supports off",STL: mechanical/source → build.py out/stl/01_base_front.stl,602,10.84,,"Largest footprint, 218 × 219 mm. 5 ballast channels"
+Printed,02,Base rear (electronics bay),1,pcs,"PETG, Charcoal; Upside down; 0.24 mm, 4 walls, 25 %; supports off",STL: mechanical/source → build.py out/stl/02_base_rear.stl,305,5.49,,Button + LED holes in rear wall
+Printed,03,Bay cover,1,pcs,"PETG, Any; Flat; 0.2 mm, 3 walls, 30 %; supports off",STL: mechanical/source → build.py out/stl/03_base_rear_cover.stl,61,1.10,,Vent slots; ULN2003 + PCB1 stick to it
+Printed,04,RFID reader cover,1,pcs,"PETG, Any; Flat; 0.2 mm, 3 walls, 30 %; supports off",STL: mechanical/source → build.py out/stl/04_rfid_cover.stl,4,0.07,,
+Printed,05,Hood shell (canopy + left wall),1,pcs,"PETG, Any (hidden by skin); Left wall on bed; 0.2 mm, 3 walls, 20 %; supports off",STL: mechanical/source → build.py out/stl/05_hood_shell.stl,248,4.46,,PETG or ASA
+Printed,06,Hood right wall (servo mount),1,pcs,"PETG, Any (hidden); Inner face on bed; 0.2 mm, 4 walls, 40 %; supports off",STL: mechanical/source → build.py out/stl/06_hood_side_right.stl,102,1.84,,PETG or ASA
+Printed,07,Coil frame / window bezel,1,pcs,"PETG, Charcoal; Back face on bed; 0.2 mm, 3 walls, 30 %; supports off",STL: mechanical/source → build.py out/stl/07_coil_frame.stl,66,1.19,,Visible bezel; antenna groove
+Printed,08,Coil cover,1,pcs,"PETG, Charcoal; Flat; 0.2 mm, 2 walls, 100 %; supports off",STL: mechanical/source → build.py out/stl/08_coil_cover.stl,9,0.16,,
+Printed,09,Lid shell,1,pcs,"PETG, Charcoal; Left plate on bed; 0.2 mm, 3 walls, 30 %; supports off",STL: mechanical/source → build.py out/stl/09_lid_shell.stl,68,1.22,,Visible when closed
+Printed,10,Lid right plate,1,pcs,"PETG, Charcoal; Magnet face on bed; 0.2 mm, 4 walls, 50 %; supports off",STL: mechanical/source → build.py out/stl/10_lid_side_right.stl,14,0.25,,2 magnet pockets + dowel
+Printed,11,Servo coupler,1,pcs,"PETG, Any; Cone face on bed; 0.12 mm, 4 walls, 100 %; supports off",STL: mechanical/source → build.py out/stl/11_servo_coupler.stl,3,0.05,,2 magnet pockets + dowel
+Printed,12,Chute,1,pcs,"PETG, food-safe (natural), Natural; Floor on bed; 0.2 mm, 3 walls, 20 %; supports off",STL: mechanical/source → build.py out/stl/12_chute.stl,38,0.95,,Food contact
+Printed,13,Tower,1,pcs,"PETG, Any (hidden by column); Deck on bed; 0.24 mm, 3 walls, 15 %; supports off",STL: mechanical/source → build.py out/stl/13_tower.stl,400,7.20,,230 mm tall
+Printed,14,Rotor housing left,1,pcs,"PETG, food-safe (natural), Natural; Outer wall on bed; 0.16 mm, 4 walls, 40 %; supports off",STL: mechanical/source → build.py out/stl/14_housing_left.stl,48,1.20,,Food contact
+Printed,15,Rotor housing right,1,pcs,"PETG, food-safe (natural), Natural; Outer wall on bed; 0.16 mm, 4 walls, 40 %; supports off",STL: mechanical/source → build.py out/stl/15_housing_right.stl,47,1.18,,Food contact; stepper mounts here
+Printed,16,Rotor (6 × 7.39 mL),2,pcs,"PETG, food-safe (natural), Natural; Socket end on bed; 0.12 mm, 4 walls, 60 %; supports off",STL: mechanical/source → build.py out/stl/16_rotor.stl,52,1.30,,Food contact; print 2 (spare)
+Printed,17,Flag axle,1,pcs,"PETG, Any; Flag on bed; 0.12 mm, 4 walls, 100 %; supports off",STL: mechanical/source → build.py out/stl/17_flag_axle.stl,7,0.13,,Holds homing magnet
+Printed,18,Wiper flap,1,pcs,"TPU 95A, Any; Flat; 0.2 mm, 2 walls, 100 %; supports off",STL: mechanical/source → build.py out/stl/18_wiper_flap.stl,1,0.03,,Food contact; TPU 95A
+Printed,19,Hopper (2.0 L),1,pcs,"PETG, food-safe (natural), Natural; Upside down; 0.24 mm, 2 walls, 15 %; supports off",STL: mechanical/source → build.py out/stl/19_hopper.stl,308,7.70,,Food contact; shows through level slot
+Printed,20,Cap (hopper lid),1,pcs,"PETG, Charcoal; Top face on bed; 0.2 mm, 3 walls, 20 %; supports off",STL: mechanical/source → build.py out/stl/20_hopper_lid.stl,140,2.52,,Gasket channel + desiccant cage
+Printed,21,Hall sensor bracket,1,pcs,"PETG, Any; Mounting face on bed; 0.16 mm, 4 walls, 100 %; supports off",STL: mechanical/source → build.py out/stl/21_hall_bracket.stl,2,0.04,,
+Printed,22,Hood skin left,1,pcs,"Matte PETG or ASA, Oat; Outer side face on bed; 0.16 mm, 3 walls, 15 %; supports off",STL: mechanical/source → build.py out/stl/22_hood_skin_left.stl,145,3.19,,Glued to right half at centre seam
+Printed,23,Hood skin right,1,pcs,"Matte PETG or ASA, Oat; Outer side face on bed; 0.16 mm, 3 walls, 15 %; supports off",STL: mechanical/source → build.py out/stl/23_hood_skin_right.stl,144,3.17,,Light-bar slot
+Printed,24,Column lower sleeve,1,pcs,"Matte PETG or ASA, Oat; Upside down; 0.2 mm, 3 walls, shell; supports off",STL: mechanical/source → build.py out/stl/24_column_lower.stl,336,7.39,,228 mm tall
+Printed,25,Column upper sleeve,1,pcs,"Matte PETG or ASA, Oat; Upside down; 0.2 mm, 3 walls, shell; supports off",STL: mechanical/source → build.py out/stl/25_column_upper.stl,297,6.53,,Food-level slot
+Hardware,,M3 heat-set insert,45,pcs,"Ø4.0 hole × 6 deep, e.g. ruthex M3×5.7 (RX-M3x5.7)",ruthex / Prusa / CNC Kitchen,,4.50,10.00,"base front 9 (scarf 3, hood tabs 4, RFID cover 2), base rear 4 (bay cover), tower 4, housing 12, hood 10, hood skin 6; buy 100"
+Hardware,,M2 heat-set insert,6,pcs,Ø3.2 hole × 4 deep,ruthex / AliExpress,,0.60,6.00,"ESP32 standoffs 4, USB-C board 2"
+Hardware,,M3 × 8 socket head cap screw,8,pcs,"A2 stainless, ISO 4762",M3 SHCS assortment,,0.40,0.00,"bay cover 4, RFID cover 2, stepper 2"
+Hardware,,M3 × 10 socket head cap screw,13,pcs,"A2 stainless (lid plate: M3×10–12, check pilot depth)",M3 SHCS assortment,,0.65,0.00,"hall bracket 2, housing→deck 4, hood tabs→base 4, lid plate 3 (into Ø2.5 pilots, self-forming)"
+Hardware,,M3 × 12 socket head cap screw,16,pcs,A2 stainless,M3 SHCS assortment,,0.80,0.00,"tower→base 4, hood right wall 6, hood skin 6"
+Hardware,,M3 × 12 nylon screw,4,pcs,Nylon 6/6 pan or cheese head,Amazon / AliExpress,,0.40,5.00,coil frame → hood; keeps metal out of the RFID field
+Hardware,,M3 × 16 socket head cap screw,3,pcs,A2 stainless,M3 SHCS assortment,,0.15,0.00,base scarf joint
+Hardware,,M3 × 25 socket head cap screw,4,pcs,A2 stainless,M3 SHCS assortment,,0.30,0.00,housing halves
+Hardware,,M3 SHCS assortment kit,1,kit,"8/10/12/16/20/25 mm, ≥ 20 of each short length",Amazon / AliExpress,,0.00,12.00,covers the M3 steel lines above; buy separately if lengths are missing
+Hardware,,M2 × 5 screw,6,pcs,"Pan or SHCS, steel",M2 assortment,,0.30,7.00,"ESP32 4, USB-C board 2"
+Hardware,,M2 × 8 self-tapping screw,2,pcs,Usually supplied with the servo,Servo bag,,0.00,0.00,servo ears
+Hardware,,M5 × 20 screw + M5 nyloc + 2 washers,1,set,A2 stainless,Hardware store,,1.00,3.00,left lid pivot
+Hardware,,Dowel pin 3 × 10 mm,1,pcs,"Hardened steel, h6",Amazon / AliExpress (pack),,0.20,5.00,lid / coupler centring
+Hardware,,Disc magnet 6 × 3 mm N52,5,pcs,"Axially magnetised, Ni-plated",Amazon / AliExpress (pack of 20+),,1.00,6.00,"lid coupling 4 (opposite poles facing), homing flag 1"
+Hardware,,Stainless cat bowl,1,pcs,Ø115 top / Ø90 base / 40 deep (measure; CAD is parametric),Pet store / Amazon,,6.00,6.00,"the cat eats from this, not from plastic"
+Hardware,,Silicone cord 2 mm,1.1,m,Food-grade solid silicone,Amazon / AliExpress,,2.00,6.00,hopper lid gasket
+Hardware,,Self-adhesive rubber feet 12.5 mm,6,pcs,"Ø12.5 × ~3.5 mm, e.g. 3M Bumpon SJ5302",Amazon / Digi-Key,,1.50,6.00,1 mm pockets in base
+Hardware,,Ballast: steel shot,0.8,kg,"BB / steel shot ~2 mm, or dry sand",Amazon / hardware store,,8.00,12.00,"fill base channels, tape closed; sand is free and lighter"
+Hardware,,Food-safe desiccant pack,1,pcs,"≈40 × 30 mm silica gel, food-grade",Amazon,,0.50,5.00,hopper lid cage
+Hardware,,Glue: 2-part epoxy or CA,1,tube,5-min epoxy preferred for the skin seam,Hardware store,,1.00,6.00,hood skin centre seam
+Hardware,,Enamelled copper wire 0.3–0.4 mm,10,m,For the antenna loop in the coil-frame groove,Amazon / AliExpress,,1.00,6.00,wind to the reader's coil inductance (measure the supplied coil); skip if you keep the stock coil
+Hardware,,Lid leading-edge bumper,1,pcs,Soft TPU strip ~3 × 1.5 mm (print from the TPU spool) or silicone edge trim,Printed / Amazon,,0.00,0.00,recommended against lid pinch (mechanical/README risk list); not modelled
+Hardware,,Light-bar diffuser,1,pcs,"≈64 × 8 × 2 mm opal acrylic, or print in natural PETG",Acrylic offcut / printed,,0.50,3.00,behind the 60 × 4 mm hood light-bar slot for LED2; no seat in CAD yet
+Electronics,U1,ESP32 DevKitC V4,1,pcs,"WROOM-32, 55 × 28 mm (fits CAD standoffs)","Espressif via Digi-Key/Mouser, or AliExpress clone",,8.00,8.00,"clone ~$5, genuine ~$10"
+Electronics,M1,"28BYJ-48 stepper, 5 V",1,pcs,"5-wire unipolar, JST-XH lead",AliExpress / Amazon (kit with U2),,2.50,4.00,kit price covers M1 + U2
+Electronics,U2,ULN2003 driver board,1,pcs,"35 × 32 mm, IN1–IN4",Kit with M1,,1.50,0.00,
+Electronics,M2,MG90S micro servo,1,pcs,"Metal gear, 4.8–6 V; trim single-arm horn to 11 mm",AliExpress / Amazon,,4.00,4.00,SG90 also fits
+Electronics,H1,A3144 hall switch,1,pcs,"TO-92, unipolar, open-collector",AliExpress / Amazon (pack of 10),,0.50,4.00,SS49E alternative
+Electronics,U3,134.2 kHz FDX-B reader + coil,1,pcs,"WL-134 style, TTL UART 9600, ISO 11784/85",AliExpress / eBay,,12.00,12.00,check 5 V vs 9 V supply on the listing
+Electronics,J1,USB-C 5 V breakout,1,pcs,"With 5.1 kΩ CC1/CC2 pull-downs, 2 × M2 holes at 13 mm",AliExpress / Adafruit,,1.50,4.00,pack of 5
+Electronics,PS1,USB-C power adapter + cable,1,pcs,"5 V 3 A (15 W) min, USB-C cable ~1.5 m",Amazon,,12.00,12.00,any 5 V 3 A charger you own works
+Electronics,U4,MT3608 boost module,1,pcs,Set to 9.0 V for the reader,AliExpress / Amazon (pack),,1.00,5.00,delete if the reader is 5 V
+Electronics,F1,PTC resettable fuse 2.5 A hold,1,pcs,Bourns MF-R250 or equivalent,Digi-Key / Mouser,,0.50,0.50,
+Electronics,D1,SS14 Schottky,1,pcs,Or 1N5819; 5 V rail into DevKitC 5V pin,Diode assortment,,0.10,0.00,
+Electronics,D2,BAT54 Schottky,1,pcs,Or 1N5819; RFID level shifter,Diode assortment,,0.10,0.00,
+Electronics,C1,1000 µF 10 V electrolytic,1,pcs,Bulk 5 V rail,Capacitor assortment,,0.20,0.00,
+Electronics,C2,470 µF 10 V electrolytic,1,pcs,At servo connector,Capacitor assortment,,0.15,0.00,
+Electronics,C3,100 µF 16 V electrolytic,1,pcs,Boost output,Capacitor assortment,,0.10,0.00,
+Electronics,C4–C7,100 nF ceramic,4,pcs,"Hall, button, reader, WS2812B supply",Capacitor assortment,,0.20,0.00,
+Electronics,L1,Ferrite bead or 10 µH inductor,1,pcs,Boost output → reader VCC,Digi-Key / assortment,,0.10,0.00,
+Electronics,R1–R2,10 kΩ resistor,2,pcs,Hall and RFID RX pull-ups,Resistor assortment,,0.05,0.00,
+Electronics,R3,220 Ω resistor,1,pcs,Servo signal,Resistor assortment,,0.02,0.00,
+Electronics,R4–R5,330 Ω resistor,2,pcs,"Status LED, WS2812B data",Resistor assortment,,0.05,0.00,
+Electronics,,Passive + diode starter assortment,1,kit,"Resistors, electrolytic/ceramic caps, Schottky diodes",Amazon / AliExpress,,0.00,15.00,skip if you have a parts bin
+Electronics,SW1,12 mm momentary push button,1,pcs,"Panel mount, NO, 12 mm hole",AliExpress / Amazon,,1.00,4.00,rear wall
+Electronics,LED1,5 mm LED,1,pcs,Any colour; 5 mm hole in rear wall,LED assortment,,0.05,0.00,
+Electronics,LED2,WS2812B LED,2,pcs,Single pixels or a 2-LED strip cut,AliExpress / Amazon (strip),,0.50,5.00,front light bar; set LIGHTBAR_PIXELS
+Electronics,PCB1,Perfboard ~40 × 60 mm,1,pcs,2.54 mm pitch,Amazon (pack),,0.50,6.00,power/IO board
+Electronics,,Connectors,1,set,"2.54 mm headers + Dupont, or JST-XH 2/3/5-pin",AliExpress / Amazon kit,,2.00,10.00,
+Electronics,,Wire,2,m,22 AWG red/black for power; 26–28 AWG signals,Amazon,,2.00,10.00,
+Electronics,,28BYJ-48 extension,1,pcs,"5-pin JST-XH, ~30 cm",AliExpress,,0.50,3.00,or splice
+Electronics,,Servo extension,1,pcs,"3-pin, ~30 cm",AliExpress,,0.30,3.00,or splice
+Electronics,,"Heat-shrink, cable ties, double-sided foam tape",1,set,Mount ULN2003 and PCB1 on the bay cover,Amazon,,1.50,8.00,

@@ -1,0 +1,227 @@
+{
+ "01_base_front": {
+  "solid_cm3": 1068.5,
+  "grams": 602,
+  "bbox_print_mm": [
+   218.0,
+   219.0,
+   30.0
+  ]
+ },
+ "02_base_rear": {
+  "solid_cm3": 440.5,
+  "grams": 305,
+  "bbox_print_mm": [
+   218.0,
+   149.0,
+   30.0
+  ]
+ },
+ "03_base_rear_cover": {
+  "solid_cm3": 48.2,
+  "grams": 61,
+  "bbox_print_mm": [
+   139.4,
+   129.4,
+   3.0
+  ]
+ },
+ "04_rfid_cover": {
+  "solid_cm3": 3.5,
+  "grams": 4,
+  "bbox_print_mm": [
+   64.0,
+   34.0,
+   1.6
+  ]
+ },
+ "05_hood_shell": {
+  "solid_cm3": 258.1,
+  "grams": 248,
+  "bbox_print_mm": [
+   136.0,
+   200.0,
+   144.0
+  ]
+ },
+ "06_hood_side_right": {
+  "solid_cm3": 80.6,
+  "grams": 102,
+  "bbox_print_mm": [
+   136.0,
+   186.4,
+   18.0
+  ]
+ },
+ "07_coil_frame": {
+  "solid_cm3": 65.9,
+  "grams": 66,
+  "bbox_print_mm": [
+   172.0,
+   122.6,
+   10.0
+  ]
+ },
+ "08_coil_cover": {
+  "solid_cm3": 7.0,
+  "grams": 9,
+  "bbox_print_mm": [
+   158.7,
+   109.3,
+   1.6
+  ]
+ },
+ "09_lid_shell": {
+  "solid_cm3": 53.7,
+  "grams": 68,
+  "bbox_print_mm": [
+   89.6,
+   97.0,
+   135.6
+  ]
+ },
+ "10_lid_side_right": {
+  "solid_cm3": 11.2,
+  "grams": 14,
+  "bbox_print_mm": [
+   90.8,
+   98.1,
+   7.0
+  ]
+ },
+ "11_servo_coupler": {
+  "solid_cm3": 2.6,
+  "grams": 3,
+  "bbox_print_mm": [
+   28.0,
+   28.0,
+   11.6
+  ]
+ },
+ "12_chute": {
+  "solid_cm3": 30.1,
+  "grams": 38,
+  "bbox_print_mm": [
+   38.8,
+   179.2,
+   20.4
+  ]
+ },
+ "13_tower": {
+  "solid_cm3": 418.5,
+  "grams": 400,
+  "bbox_print_mm": [
+   140.0,
+   140.0,
+   230.5
+  ]
+ },
+ "14_housing_left": {
+  "solid_cm3": 48.5,
+  "grams": 48,
+  "bbox_print_mm": [
+   57.0,
+   64.0,
+   25.4
+  ]
+ },
+ "15_housing_right": {
+  "solid_cm3": 49.3,
+  "grams": 47,
+  "bbox_print_mm": [
+   57.0,
+   64.0,
+   25.4
+  ]
+ },
+ "16_rotor": {
+  "solid_cm3": 21.3,
+  "grams": 26,
+  "bbox_print_mm": [
+   43.3,
+   48.3,
+   41.0
+  ]
+ },
+ "17_flag_axle": {
+  "solid_cm3": 5.5,
+  "grams": 7,
+  "bbox_print_mm": [
+   30.0,
+   30.0,
+   22.3
+  ]
+ },
+ "18_wiper_flap": {
+  "solid_cm3": 0.8,
+  "grams": 1,
+  "bbox_print_mm": [
+   38.6,
+   12.3,
+   1.6
+  ]
+ },
+ "21_hall_bracket": {
+  "solid_cm3": 1.3,
+  "grams": 2,
+  "bbox_print_mm": [
+   11.0,
+   32.0,
+   8.4
+  ]
+ },
+ "19_hopper": {
+  "solid_cm3": 273.9,
+  "grams": 308,
+  "bbox_print_mm": [
+   140.0,
+   140.0,
+   155.0
+  ]
+ },
+ "20_hopper_lid": {
+  "solid_cm3": 163.1,
+  "grams": 140,
+  "bbox_print_mm": [
+   160.0,
+   168.0,
+   20.0
+  ]
+ },
+ "22_hood_skin_left": {
+  "solid_cm3": 114.1,
+  "grams": 145,
+  "bbox_print_mm": [
+   146.0,
+   211.2,
+   109.0
+  ]
+ },
+ "23_hood_skin_right": {
+  "solid_cm3": 113.6,
+  "grams": 144,
+  "bbox_print_mm": [
+   146.0,
+   211.2,
+   109.0
+  ]
+ },
+ "24_column_lower": {
+  "solid_cm3": 264.5,
+  "grams": 336,
+  "bbox_print_mm": [
+   160.0,
+   168.0,
+   228.0
+  ]
+ },
+ "25_column_upper": {
+  "solid_cm3": 234.2,
+  "grams": 297,
+  "bbox_print_mm": [
+   160.0,
+   168.0,
+   158.5
+  ]
+ }
+}
