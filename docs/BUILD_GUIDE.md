@@ -13,7 +13,7 @@ This is the one guide to follow from an empty desk to a feeder your cat eats fro
 | [`FEATURE_PHASES.md`](FEATURE_PHASES.md) | What each firmware phase turns on |
 | [`MVP_VALIDATION.md`](MVP_VALIDATION.md) | Sign-off checklist; record your results there |
 
-**How long:** about 60–80 hours of printing (≈3.4 kg of filament), plus 2–3 evenings of electronics and 1 evening of assembly and calibration. Start printing first; do the electronics while the printer runs.
+**How long:** about 130 hours of printing (14 plates) (≈3.4 kg of filament), plus 2–3 evenings of electronics and 1 evening of assembly and calibration. Start printing first; do the electronics while the printer runs.
 
 **Golden rule:** build the electronics on the bench and prove each part works **before** it goes inside the printed body. Every stage below ends with a check. Do not move on until it passes.
 
@@ -40,7 +40,7 @@ Make these three checks **before** you order, because they change what you buy o
 
 Then order everything in [`BOM.md`](BOM.md). The [Cutting the cost](BOM.md#cutting-the-cost) table lists safe substitutions from a parts bin. Long-lead items from AliExpress are the FDX-B reader, the M3 heat-set inserts and the 6 × 3 mm magnets, so order those first.
 
-**Filament:** 2 kg charcoal PETG, 2 kg oat matte PETG/ASA, 1 kg natural **food-safe** PETG, 1 kg any-colour PETG for hidden parts, and a TPU 95A sample.
+**Filament** (four spools, matching the [print plates](../mechanical/plates/PLATES.md#filament-per-spool)): 2 kg charcoal PETG (≈1.1 kg used), 2 kg oat matte PETG/ASA (≈1.75 kg used, so a third spool is cheap insurance against a failed print), 1 kg natural **food-safe** PETG (≈0.6 kg used), and a TPU 95A sample.
 
 ---
 
