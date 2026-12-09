@@ -44,5 +44,13 @@ constexpr unsigned long SERVO_DETACH_MS = 800;  // stop driving the servo after 
 constexpr const char* TZ_INFO = "CST6CDT,M3.2.0,M11.1.0";   // America/Chicago
 constexpr const char* NTP_1 = "pool.ntp.org";
 constexpr const char* NTP_2 = "time.nist.gov";
-constexpr int MAX_SCHEDULE = 8;
 constexpr int MAX_TAGS     = 8;
+
+// ---------------------------------------------------------------------------
+// RFID noise guard: drop reader frames while the stepper runs (its switching can
+// corrupt 134 kHz reads). The lid keeps its last state meanwhile.
+// ---------------------------------------------------------------------------
+constexpr bool RFID_IGNORE_WHILE_MOVING = true;
+
+// Web page on http://catfeeder.local (home LAN only, no login)
+constexpr const char* HOSTNAME = "catfeeder";

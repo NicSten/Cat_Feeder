@@ -180,7 +180,7 @@ The starter firmware is the PlatformIO project in [`firmware/feeder`](../firmwar
 pio run -e esp32dev -t upload          # build + flash over micro-USB
 pio device monitor                     # 115200 baud console
 pio run -e esp32dev_nowifi -t upload   # bench build, no Wi-Fi/schedule
-pio test -e native                     # host unit tests for the RFID parser
+pio test -e native                     # host unit tests: RFID parser, lid rule, schedule
 ```
 
 If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it starts writing.
@@ -193,7 +193,10 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 | `src/rotor.cpp` | Non-blocking half-step driver, hall homing, jam watchdog (no hall edge for 1.25 revs = fault) |
 | `src/lid.cpp` | Rate-limited servo motion (40°/s), detaches after each move so it does not hum |
 | `src/fdxb.cpp` | Parser for the reader's 30-byte frame with XOR checksum; prints the 15-digit chip number |
-| `src/main.cpp` | Schedule, button, RFID allow-list, lid rules, LED, serial console, settings saved in NVS |
+| `src/policy.cpp` | Lid decision rule and feeding schedule as pure code, unit-tested on the host |
+| `src/main.cpp` | Wiring it together: button, RFID allow-list, LED, serial console, web page, settings saved in NVS |
+
+**Web page:** with Wi-Fi set up, open `http://catfeeder.local` (or the IP that `status` prints) on your phone. It shows rotor, lid, portions fed today and the last chip, and has buttons for Feed now, Home, schedule add/clear, Learn chip, Forget chips, and lid Auto / Hold open / Hold closed. It has no login, so keep it on your home network.
 
 **Console commands** (type `help`): `status`, `home`, `feed N`, `jog N`, `spp N`, `hall`, `lid open|close|auto`, `servo DEG`, `learn`, `forget`, `sched add HH:MM N`, `sched clear`, `reboot`.
 
@@ -204,6 +207,7 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 - Short press on FEED = 1 portion. Hold 2 s = re-home (clears a jam fault).
 - Empty allow-list = every cat allowed. After `learn`, a chip not on the list closes the lid, but only if no allowed chip was read in the last 1 s. The lid reopens 5 s after the foreign chip is gone.
 - The stepper pauses while the lid moves, so the two motors never draw current together.
+- Reader frames are ignored while the rotor turns (`RFID_IGNORE_WHILE_MOVING`), so stepper noise can't produce false reads. The lid keeps its state during a feed.
 - LED: short heartbeat = OK, slow blink = no Wi-Fi, solid = moving, fast blink = fault.
 
 **Calibrate (once, with your kibble):**
@@ -213,7 +217,7 @@ If the upload stalls at `Connecting…`, hold BOOT on the DevKitC until it start
 3. Fill the hopper, `feed 32` into a container, weigh it. The rotor is volumetric (679 steps = exactly 60°), so only change `spp N` if you want a different effective portion.
 4. If the motor skips with a full hopper, lower `STEP_RATE_HZ` to 350.
 
-**Phase 2 code:** a small web page or MQTT for schedule and logs, a per-cat feed log, and the HX711 bowl scale to confirm a portion landed.
+**Phase 2 code:** MQTT or Home Assistant for logs, a per-cat feed log, and the HX711 bowl scale to confirm a portion landed.
 
 ## Risks and open items
 
