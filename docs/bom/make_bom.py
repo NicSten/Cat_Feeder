@@ -23,25 +23,25 @@ FIL_NAME = {"PETG": "PETG", "PETG-FS": "PETG, food-safe (natural)",
 PRINTED = [
     ("01_base_front", "Base front (plinth)", "PETG", "Charcoal", "Upright", 0.24, 4, "25 % gyroid", "Largest footprint, 218 × 219 mm. 5 ballast channels"),
     ("02_base_rear", "Base rear (electronics bay)", "PETG", "Charcoal", "Upside down", 0.24, 4, "25 %", "Button + LED holes in rear wall"),
-    ("03_base_rear_cover", "Bay cover", "PETG", "Any", "Flat", 0.2, 3, "30 %", "Vent slots; ULN2003 + PCB1 stick to it"),
-    ("04_rfid_cover", "RFID reader cover", "PETG", "Any", "Flat", 0.2, 3, "30 %", ""),
-    ("05_hood_shell", "Hood shell (canopy + left wall)", "PETG", "Any (hidden by skin)", "Left wall on bed", 0.2, 3, "20 %", "PETG or ASA"),
-    ("06_hood_side_right", "Hood right wall (servo mount)", "PETG", "Any (hidden)", "Inner face on bed", 0.2, 4, "40 %", "PETG or ASA"),
+    ("03_base_rear_cover", "Bay cover", "PETG-FS", "Natural (hidden; on plate P09)", "Flat", 0.2, 3, "30 %", "Vent slots; ULN2003 + PCB1 stick to it"),
+    ("04_rfid_cover", "RFID reader cover", "PETG", "Charcoal (hidden)", "Flat", 0.2, 3, "30 %", ""),
+    ("05_hood_shell", "Hood shell (canopy + left wall)", "MATTE", "Oat (hidden by skin)", "Left wall on bed", 0.2, 3, "20 %", "PETG or ASA"),
+    ("06_hood_side_right", "Hood right wall (servo mount)", "MATTE", "Oat (hidden)", "Inner face on bed", 0.2, 4, "40 %", "PETG or ASA"),
     ("07_coil_frame", "Coil frame / window bezel", "PETG", "Charcoal", "Back face on bed", 0.2, 3, "30 %", "Visible bezel; antenna groove"),
     ("08_coil_cover", "Coil cover", "PETG", "Charcoal", "Flat", 0.2, 2, "100 %", ""),
-    ("09_lid_shell", "Lid shell", "PETG", "Charcoal", "Left plate on bed", 0.2, 3, "30 %", "Visible when closed"),
-    ("10_lid_side_right", "Lid right plate", "PETG", "Charcoal", "Magnet face on bed", 0.2, 4, "50 %", "2 magnet pockets + dowel"),
-    ("11_servo_coupler", "Servo coupler", "PETG", "Any", "Cone face on bed", 0.12, 4, "100 %", "2 magnet pockets + dowel"),
+    ("09_lid_shell", "Lid shell", "MATTE", "Oat", "Left plate on bed", 0.2, 3, "30 %", "Visible when closed"),
+    ("10_lid_side_right", "Lid right plate", "MATTE", "Oat", "Magnet face on bed", 0.2, 4, "50 %", "2 magnet pockets + dowel; 3 countersunk M3 holes"),
+    ("11_servo_coupler", "Servo coupler", "PETG-FS", "Natural (on plate P09)", "Cone face on bed", 0.12, 4, "100 %", "2 magnet pockets + dowel"),
     ("12_chute", "Chute", "PETG-FS", "Natural", "Floor on bed", 0.2, 3, "20 %", "Food contact"),
-    ("13_tower", "Tower", "PETG", "Any (hidden by column)", "Deck on bed", 0.24, 3, "15 %", "230 mm tall"),
+    ("13_tower", "Tower", "PETG", "Charcoal (hidden by column)", "Deck on bed", 0.24, 3, "15 %", "230 mm tall"),
     ("14_housing_left", "Rotor housing left", "PETG-FS", "Natural", "Outer wall on bed", 0.16, 4, "40 %", "Food contact"),
     ("15_housing_right", "Rotor housing right", "PETG-FS", "Natural", "Outer wall on bed", 0.16, 4, "40 %", "Food contact; stepper mounts here"),
     ("16_rotor", "Rotor (6 × 7.39 mL)", "PETG-FS", "Natural", "Socket end on bed", 0.12, 4, "60 %", "Food contact; print 2 (spare)"),
-    ("17_flag_axle", "Flag axle", "PETG", "Any", "Flag on bed", 0.12, 4, "100 %", "Holds homing magnet"),
+    ("17_flag_axle", "Flag axle", "PETG-FS", "Natural (on plate P09)", "Flag on bed", 0.12, 4, "100 %", "Holds homing magnet"),
     ("18_wiper_flap", "Wiper flap", "TPU", "Any", "Flat", 0.2, 2, "100 %", "Food contact; TPU 95A"),
     ("19_hopper", "Hopper (2.0 L)", "PETG-FS", "Natural", "Upside down", 0.24, 2, "15 %", "Food contact; shows through level slot"),
     ("20_hopper_lid", "Cap (hopper lid)", "PETG", "Charcoal", "Top face on bed", 0.2, 3, "20 %", "Gasket channel + desiccant cage"),
-    ("21_hall_bracket", "Hall sensor bracket", "PETG", "Any", "Mounting face on bed", 0.16, 4, "100 %", ""),
+    ("21_hall_bracket", "Hall sensor bracket", "PETG-FS", "Natural (on plate P09)", "Mounting face on bed", 0.16, 4, "100 %", ""),
     ("22_hood_skin_left", "Hood skin left", "MATTE", "Oat", "Outer side face on bed", 0.16, 3, "15 %", "Glued to right half at centre seam"),
     ("23_hood_skin_right", "Hood skin right", "MATTE", "Oat", "Outer side face on bed", 0.16, 3, "15 %", "Light-bar slot"),
     ("24_column_lower", "Column lower sleeve", "MATTE", "Oat", "Upside down", 0.2, 3, "shell", "228 mm tall"),
@@ -59,13 +59,14 @@ HARDWARE = [
     (H, "", "M3 heat-set insert", 45, "pcs", "Ø4.0 hole × 6 deep, e.g. ruthex M3×5.7 (RX-M3x5.7)", "ruthex / Prusa / CNC Kitchen", 4.50, 10.00,
      "base front 9 (scarf 3, hood tabs 4, RFID cover 2), base rear 4 (bay cover), tower 4, housing 12, hood 10, hood skin 6; buy 100"),
     (H, "", "M2 heat-set insert", 6, "pcs", "Ø3.2 hole × 4 deep", "ruthex / AliExpress", 0.60, 6.00, "ESP32 standoffs 4, USB-C board 2"),
-    (H, "", "M3 × 8 socket head cap screw", 8, "pcs", "A2 stainless, ISO 4762", "M3 SHCS assortment", 0.40, 0, "bay cover 4, RFID cover 2, stepper 2"),
-    (H, "", "M3 × 10 socket head cap screw", 13, "pcs", "A2 stainless (lid plate: M3×10–12, check pilot depth)", "M3 SHCS assortment", 0.65, 0, "hall bracket 2, housing→deck 4, hood tabs→base 4, lid plate 3 (into Ø2.5 pilots, self-forming)"),
-    (H, "", "M3 × 12 socket head cap screw", 16, "pcs", "A2 stainless", "M3 SHCS assortment", 0.80, 0, "tower→base 4, hood right wall 6, hood skin 6"),
+    (H, "", "M3 × 6 socket head cap screw", 8, "pcs", "A2 stainless, ISO 4762", "M3 SHCS assortment", 0.40, 0, "RFID cover 2, stepper 2, housing→deck 4"),
+    (H, "", "M3 × 8 socket head cap screw", 20, "pcs", "A2 stainless, ISO 4762", "M3 SHCS assortment", 1.00, 0, "bay cover 4, tower→base 4, hall bracket 2, hood tabs→base 4, hood right wall 6"),
+    (H, "", "M3 × 10 countersunk screw", 3, "pcs", "A2 stainless, flat head 90°, ISO 10642 / DIN 7991", "M3 countersunk pack", 0.30, 4.00, "lid right plate → lid ribs (Ø2.5 pilots, self-forming); heads sit flush because the plate runs 1 mm from the hood wall"),
+    (H, "", "M3 × 12 socket head cap screw", 6, "pcs", "A2 stainless", "M3 SHCS assortment", 0.30, 0, "hood skin 6"),
     (H, "", "M3 × 12 nylon screw", 4, "pcs", "Nylon 6/6 pan or cheese head", "Amazon / AliExpress", 0.40, 5.00, "coil frame → hood; keeps metal out of the RFID field"),
     (H, "", "M3 × 16 socket head cap screw", 3, "pcs", "A2 stainless", "M3 SHCS assortment", 0.15, 0, "base scarf joint"),
     (H, "", "M3 × 25 socket head cap screw", 4, "pcs", "A2 stainless", "M3 SHCS assortment", 0.30, 0, "housing halves"),
-    (H, "", "M3 SHCS assortment kit", 1, "kit", "8/10/12/16/20/25 mm, ≥ 20 of each short length", "Amazon / AliExpress", 0, 12.00, "covers the M3 steel lines above; buy separately if lengths are missing"),
+    (H, "", "M3 SHCS assortment kit", 1, "kit", "6/8/10/12/16/20/25 mm, ≥ 20 each of 6 and 8 mm", "Amazon / AliExpress", 0, 12.00, "covers the M3 steel lines above; buy separately if lengths are missing"),
     (H, "", "M2 × 5 screw", 6, "pcs", "Pan or SHCS, steel", "M2 assortment", 0.30, 7.00, "ESP32 4, USB-C board 2"),
     (H, "", "M2 × 8 self-tapping screw", 2, "pcs", "Usually supplied with the servo", "Servo bag", 0, 0, "servo ears"),
     (H, "", "M5 × 20 screw + M5 nyloc + 2 washers", 1, "set", "A2 stainless", "Hardware store", 1.00, 3.00, "left lid pivot"),
@@ -87,13 +88,13 @@ HARDWARE = [
 
 E = "Electronics"
 ELECTRONICS = [  # mirrors docs/electronics-build-manual.md (rev B)
-    (E, "U1", "ESP32 DevKitC V4", 1, "pcs", "WROOM-32, 55 × 28 mm (fits CAD standoffs)", "Espressif via Digi-Key/Mouser, or AliExpress clone", 8.00, 8.00, "clone ~$5, genuine ~$10"),
+    (E, "U1", "ESP32 DevKitC V4", 1, "pcs", "WROOM-32 (not WROVER: GPIO16 is the RFID input), 38-pin, ≈55 × 28 mm", "Espressif via Digi-Key/Mouser, or AliExpress clone", 8.00, 8.00, "clone ~$5, genuine ~$10. Bay standoffs are M2 at 50 × 23 mm: check the listing photo for 4 corner holes; if the board has none, fix it to the standoffs with foam tape"),
     (E, "M1", "28BYJ-48 stepper, 5 V", 1, "pcs", "5-wire unipolar, JST-XH lead", "AliExpress / Amazon (kit with U2)", 2.50, 4.00, "kit price covers M1 + U2"),
     (E, "U2", "ULN2003 driver board", 1, "pcs", "35 × 32 mm, IN1–IN4", "Kit with M1", 1.50, 0, ""),
     (E, "M2", "MG90S micro servo", 1, "pcs", "Metal gear, 4.8–6 V; trim single-arm horn to 11 mm", "AliExpress / Amazon", 4.00, 4.00, "SG90 also fits"),
     (E, "H1", "A3144 hall switch", 1, "pcs", "TO-92, unipolar, open-collector", "AliExpress / Amazon (pack of 10)", 0.50, 4.00, "SS49E alternative"),
     (E, "U3", "134.2 kHz FDX-B reader + coil", 1, "pcs", "WL-134 style, TTL UART 9600, ISO 11784/85", "AliExpress / eBay", 12.00, 12.00, "check 5 V vs 9 V supply on the listing"),
-    (E, "J1", "USB-C 5 V breakout", 1, "pcs", "With 5.1 kΩ CC1/CC2 pull-downs, 2 × M2 holes at 13 mm", "AliExpress / Adafruit", 1.50, 4.00, "pack of 5"),
+    (E, "J1", "USB-C 5 V breakout", 1, "pcs", "With 5.1 kΩ CC1/CC2 pull-downs, 2 × M2 holes at 13 mm", "AliExpress / Adafruit", 1.50, 4.00, "pack of 5; check the 2 holes are ≈13 mm apart (CAD standoffs), else foam-tape it behind the cutout"),
     (E, "PS1", "USB-C power adapter + cable", 1, "pcs", "5 V 3 A (15 W) min, USB-C cable ~1.5 m", "Amazon", 12.00, 12.00, "any 5 V 3 A charger you own works"),
     (E, "U4", "MT3608 boost module", 1, "pcs", "Set to 9.0 V for the reader", "AliExpress / Amazon (pack)", 1.00, 5.00, "delete if the reader is 5 V"),
     (E, "F1", "PTC resettable fuse 2.5 A hold", 1, "pcs", "Bourns MF-R250 or equivalent", "Digi-Key / Mouser", 0.50, 0.50, ""),
@@ -138,6 +139,13 @@ for (pid, name, mat, colour, orient, layer, walls, infill, notes) in PRINTED:
                      spec=f"{FIL_NAME[mat]}, {colour}; {orient}; {layer} mm, {walls} walls, {infill}; supports off",
                      source=f"STL: mechanical/source → build.py out/stl/{pid}.stl", grams=g,
                      cost=round(cost, 2), buy="", notes=notes))
+# every part's spool must match the colour of the print plate it sits on
+_plates = json.load(open(os.path.join(DOCS, "..", "mechanical", "plates", "plates.json")))["plates"]
+_on_plate = {pt["part"]: pl["colour"].split(",")[0].split(" ")[0].lower() for pl in _plates for pt in pl["parts"]}
+for (pid, name, mat, colour, *_rest) in PRINTED:
+    want = "natural" if mat == "PETG-FS" else colour.split(" ")[0].lower()
+    assert pid in _on_plate, f"{pid} is on no print plate"
+    assert _on_plate[pid] in (want, "any"), f"{pid}: BOM says {want}, plate says {_on_plate[pid]}"
 total_g = sum(GRAMS[p[0]] * (1 + EXTRA_PRINT.get(p[0], 0)) for p in PRINTED)
 
 hw_cost = hw_buy = el_cost = el_buy = 0.0
@@ -205,12 +213,16 @@ for mat, col, g, need, n, c in spool_lines:
     else:
         L.append(f"| {mat} | {col} | {g:.0f} | {need:.0f} | {n} | {money(c)} |")
 L.append("")
-L.append("Charcoal = plinth, cap, bezel; oat = hood skins and column; natural food-safe PETG = everything kibble touches "
-         "(hopper, housing, rotor, chute). \"Any\" parts are hidden and can use leftovers. Swap matte PETG for ASA if the "
-         "feeder sits in sun.\n")
+L.append("Spools follow the print plates. Charcoal = plinth, cap, bezel, plus the hidden tower; oat = hood skins, lid, "
+         "column, plus the hidden hood shell; natural food-safe PETG = everything kibble touches (hopper, housing, rotor, "
+         "chute) plus the small metering-plate parts. Hidden parts can use any leftovers instead. Swap matte PETG for ASA "
+         "if the feeder sits in sun.\n")
 
 L.append("## 1. Printed parts\n")
-L.append("All parts print without supports and fit a 220 × 220 × 250 bed. Orientation is as exported by `build.py`.\n")
+L.append("All parts print without supports. Each part fits a 220 × 220 × 250 bed on its own, but the base front "
+         "(218 × 219 mm) leaves no room for a skirt or brim there, so plan on a 250 × 250 class bed or larger. The "
+         "ready-made batch plates in [mechanical/plates](../mechanical/plates/PLATES.md) assume 256 × 256 × 256 and set "
+         "the colour each part is printed in. Orientation is as exported by `build.py`.\n")
 L.append("| # | Part | Qty | Material / colour | Orientation | Layer / walls / infill | Print bbox (mm) | Filament | Cost | Notes |")
 L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 fj = json.load(open(os.path.join(HERE, "filament.json")))
@@ -235,9 +247,10 @@ def table(lines, title, intro):
     L.append("")
 
 
-n_m3 = 8 + 13 + 16 + 4 + 3 + 4
+n_m3 = 8 + 20 + 3 + 6 + 4 + 3 + 4
 table(HARDWARE, "2. Hardware",
-      f"Fastener counts come from the screw holes in the CAD and the assembly order in `mechanical/README.md`: "
+      f"Fastener counts come from the screw holes in the CAD and the assembly order in `mechanical/README.md`. Lengths "
+      f"were checked against each blind insert hole (6 mm deep) so no screw bottoms out: "
       f"{n_m3} M3 screws ({n_m3 - 4} steel + 4 nylon), 45 M3 + 6 M2 heat-set inserts. Buy ~10 % spare screws.")
 table(ELECTRONICS, "3. Electronics",
       "Same parts and reference designators as CF-E-001 and the build manual (rev B). Many passives come in "
@@ -247,7 +260,7 @@ table(ELECTRONICS, "3. Electronics",
 # (change, outlay saved, per-build saved, caveat)
 SAVINGS = [
     ("Budget PETG multi-packs (~$14–16/kg) for charcoal, hidden and oat parts instead of $18–22/kg brands",
-     3 * (18 - 14) + 2 * (22 - 16), (fil_by_mat.get(("PETG", "Charcoal"), 0) * 4 + fil_by_mat.get(("PETG", "Any"), 0) * 4
+     2 * (18 - 14) + 2 * (22 - 16), (fil_by_mat.get(("PETG", "Charcoal"), 0) * 4
                                     + fil_by_mat.get(("Matte PETG or ASA", "Oat"), 0) * 6) / 1000,
      "Keep a food-safe natural PETG for the hopper, housing, rotor and chute"),
     ("Skip the TPU spool: get a sample coil or print the 1 g wiper at a friend's / makerspace", 10, 0,

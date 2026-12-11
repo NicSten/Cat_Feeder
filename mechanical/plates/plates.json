@@ -259,14 +259,14 @@
    "name": "tower",
    "file": "P07_tower.3mf",
    "material": "PETG",
-   "colour": "oat (matte)",
+   "colour": "charcoal",
    "layers_mm": [
     0.24
    ],
    "grams": 400,
    "hours": 12.7,
    "max_height_mm": 230.5,
-   "note": "230 mm tall, deck on bed. Hidden by the column, so any colour works.",
+   "note": "230 mm tall, deck on bed. Hidden by the column, so any colour works; charcoal keeps both the charcoal and oat spools inside 2 kg each with margin.",
    "parts": [
     {
      "part": "13_tower",
@@ -298,7 +298,7 @@
    "grams": 346,
    "hours": 11.2,
    "max_height_mm": 155.0,
-   "note": "Food path. Stainless nozzle. Hopper upside down.",
+   "note": "Food path. Stainless nozzle. Hopper upside down: 155 mm tall on a thin rim, so add a 5 mm brim.",
    "parts": [
     {
      "part": "19_hopper",
@@ -544,7 +544,7 @@
    "grams": 336,
    "hours": 13.1,
    "max_height_mm": 228.0,
-   "note": "228 mm tall, upside down. Vase-like shell: watch for wobble near the top.",
+   "note": "228 mm tall, upside down, on a thin rim: add a 5\u20138 mm brim. Vase-like shell: watch for wobble near the top.",
    "parts": [
     {
      "part": "24_column_lower",

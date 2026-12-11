@@ -478,12 +478,10 @@ def make_hood_parts():
     for (yy, zz) in joints:
         shell = shell.cut(cyl_x(p["ins_m3_d"] / 2, HW - p["ins_m3_depth"], HW + 0.01, yy, zz))
         right = right.cut(cyl_x(p["m3_clear"] / 2, HW - 1, SIDE_OUT + 1, yy, zz))
-        right = right.cut(cyl_x(p["m3_head_d"] / 2, SIDE_OUT - p["m3_head_h"], SIDE_OUT + 1, yy, zz))
-    # servo: boss ring and ear posts on outside of right wall
-    boss = cyl_x(9.0, SIDE_OUT - 0.01, SIDE_OUT + 6.0, Qy, Qz).cut(cyl_x(5.3, SIDE_OUT - 1, SIDE_OUT + 7, Qy, Qz))
-    boss = boss.cut(cq.Workplane("YZ").circle(14.7).workplane(offset=9.4).circle(5.3).loft()
-                    .translate((HW - 0.01, Qy, Qz)))
-    right = right.union(boss)
+        # shallow 1.6 mm counterbore: leaves 2.4 mm under the head and suits M3x8 into the 6 mm insert
+        right = right.cut(cyl_x(p["m3_head_d"] / 2, SIDE_OUT - 1.6, SIDE_OUT + 1, yy, zz))
+    # servo ear posts on outside of right wall. (The old shaft boss ring was removed: the 45 deg coupler
+    # seat cuts through the wall under it, so it printed as a loose floating ring inside the horn clearance.)
     body_cz = Qz - p["servo_shaft_off"]
     ears = (body_cz + p["servo_ear_span"] / 2, body_cz - p["servo_ear_span"] / 2)
     top = p["servo_standoff_top"]
@@ -535,6 +533,10 @@ def lid_body(closed=True):
         yy, zz = Qy + r * math.cos(math.radians(a)), Qz + r * math.sin(math.radians(a))
         shell = shell.cut(cyl_x(1.25, x_in - t - 10, x_in, yy, zz))              # M3 thread-forming pilot
         right = right.cut(cyl_x(p["m3_clear"] / 2, x_in - t - 1, x_in + 1, yy, zz))
+        # 90 deg countersink for M3 flat-head screws: the plate face runs 1 mm from the hood wall,
+        # so a socket head would scrape it as the lid swings
+        right = right.cut(cq.Workplane("YZ").circle(1.7).workplane(offset=1.8).circle(3.5).loft()
+                          .translate((x_in - 1.79, yy, zz)))
     # soft rounded leading edge already blunt (2.4 mm); add 1 mm chamfer-like relief by fillet attempt
     if not closed:
         shell = rot_about_Q(shell, -p["lid_open_rot"])

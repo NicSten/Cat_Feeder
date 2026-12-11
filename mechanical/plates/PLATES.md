@@ -24,12 +24,12 @@ Times are rough: filament grams ÷ a typical PETG rate for the layer height, ±3
 | P04 | [P04_hopper_cap.3mf](P04_hopper_cap.3mf) | 20_hopper_lid | PETG | charcoal | 0.20 | 140 g | ~5.5 h | Top face on bed (45° chamfer). |
 | P05 | [P05_hood_and_lid.3mf](P05_hood_and_lid.3mf) | 05_hood_shell<br>09_lid_shell | PETG or ASA | oat (matte) | 0.20 | 316 g | ~12.3 h | Two tall parts, each lying on its left wall. |
 | P06 | [P06_hood_and_lid_sides.3mf](P06_hood_and_lid_sides.3mf) | 06_hood_side_right<br>10_lid_side_right | PETG or ASA | oat (matte) | 0.20 | 116 g | ~4.6 h | Two flat right-hand side plates. |
-| P07 | [P07_tower.3mf](P07_tower.3mf) | 13_tower | PETG | oat (matte) | 0.24 | 400 g | ~12.7 h | 230 mm tall, deck on bed. Hidden by the column, so any colour works. |
-| P08 | [P08_hopper_and_chute.3mf](P08_hopper_and_chute.3mf) | 19_hopper (0.24)<br>12_chute (0.20) | PETG, food-safe | natural, food-safe | 0.24 / 0.20 | 346 g | ~11.2 h | Food path. Stainless nozzle. Hopper upside down. |
+| P07 | [P07_tower.3mf](P07_tower.3mf) | 13_tower | PETG | charcoal | 0.24 | 400 g | ~12.7 h | 230 mm tall, deck on bed. Hidden by the column, so any colour works; charcoal keeps both the charcoal and oat spools inside 2 kg each with margin. |
+| P08 | [P08_hopper_and_chute.3mf](P08_hopper_and_chute.3mf) | 19_hopper (0.24)<br>12_chute (0.20) | PETG, food-safe | natural, food-safe | 0.24 / 0.20 | 346 g | ~11.2 h | Food path. Stainless nozzle. Hopper upside down: 155 mm tall on a thin rim, so add a 5 mm brim. |
 | P09 | [P09_metering_parts.3mf](P09_metering_parts.3mf) | 14_housing_left (0.16)<br>15_housing_right (0.16)<br>16_rotor_1 (0.12)<br>16_rotor_2 (0.12)<br>11_servo_coupler (0.12)<br>17_flag_axle (0.12)<br>21_hall_bracket (0.16)<br>03_base_rear_cover (0.20) | PETG, food-safe | natural, food-safe | 0.20 / 0.16 / 0.12 | 220 g | ~12.4 h | Precision plate, with a spare rotor. Set the rotors, coupler and flag axle to 0.12 mm per object, the housings and hall bracket to 0.16, the base cover to 0.16 or 0.20. The coupler, flag axle, hall bracket and base cover are not food parts; food-safe PETG is just the material already loaded. The base cover sits under the plinth, so colour does not show. |
 | P10 | [P10_hood_skin_left.3mf](P10_hood_skin_left.3mf) | 22_hood_skin_left | PETG or ASA | oat (matte) | 0.16 | 145 g | ~7.8 h | Outer face on bed. |
 | P11 | [P11_hood_skin_right.3mf](P11_hood_skin_right.3mf) | 23_hood_skin_right | PETG or ASA | oat (matte) | 0.16 | 144 g | ~7.7 h | Outer face on bed. |
-| P12 | [P12_column_lower.3mf](P12_column_lower.3mf) | 24_column_lower | PETG or ASA | oat (matte) | 0.20 | 336 g | ~13.1 h | 228 mm tall, upside down. Vase-like shell: watch for wobble near the top. |
+| P12 | [P12_column_lower.3mf](P12_column_lower.3mf) | 24_column_lower | PETG or ASA | oat (matte) | 0.20 | 336 g | ~13.1 h | 228 mm tall, upside down, on a thin rim: add a 5–8 mm brim. Vase-like shell: watch for wobble near the top. |
 | P13 | [P13_column_upper.3mf](P13_column_upper.3mf) | 25_column_upper | PETG or ASA | oat (matte) | 0.20 | 297 g | ~11.6 h | Upside down (top ring on bed). |
 | P14 | [P14_wiper_flaps.3mf](P14_wiper_flaps.3mf) | 18_wiper_flap_1<br>18_wiper_flap_2 | TPU 95A | any | 0.20 | 2 g | ~0.4 h | One flap plus one spare. Slow (≈25 mm/s) for TPU. |
 
@@ -37,8 +37,8 @@ Times are rough: filament grams ÷ a typical PETG rate for the layer height, ±3
 
 | Spool | Plates | Filament |
 |---|---|---|
-| charcoal PETG | P01, P02, P03, P04 | 1126 g |
-| oat (matte) PETG | P05, P06, P07, P10, P11, P12, P13 | 1754 g |
+| charcoal PETG | P01, P02, P03, P04, P07 | 1526 g |
+| oat (matte) PETG | P05, P06, P10, P11, P12, P13 | 1354 g |
 | natural food-safe PETG | P08, P09 | 566 g |
 | TPU 95A | P14 | 2 g |
 
