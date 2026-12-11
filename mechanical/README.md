@@ -33,7 +33,7 @@ python3 render.py out     # renders
 | Bowl | Standard stainless bowl, Ø115 top / Ø90 base / 40 deep (parameters) |
 | Lid | Pivots about the bowl-rim axis and rotates 68°. It closes from the top-rear, downward over the front |
 | Overall size | **218 W × 338 D × 417.5 H mm** (v1: 210 × 306 × 415) |
-| Largest print | Base front, 218 × 219 × 30. Column lower sleeve, 160 × 168 × 228 tall. Every part fits a 220 × 220 × 250 bed |
+| Largest print | Base front, 218 × 219 × 30. Column lower sleeve, 160 × 168 × 228 tall. Every part fits a 220 × 220 × 250 bed on its own (base front leaves no room for a skirt); batch plates assume 256 × 256 |
 | CMF (as rendered) | Oat matte PETG/ASA skins, charcoal plinth/cap/bezel, natural food-safe PETG hopper |
 
 ## How it works
@@ -50,7 +50,7 @@ Complete BOM with quantities, sources and costs: [`docs/BOM.md`](../docs/BOM.md)
 |---|---|---|
 | 45 | M3 heat-set insert, Ø4.0 hole × 6 deep (e.g. Ruthex M3×5.7) | base front 9, base rear 4, tower 4, housing 12, hood 10, hood skin 6 (v2) (full BOM with costs: `docs/BOM.md`) |
 | 4 | M2 heat-set insert (Ø3.2 × 4) | ESP32 standoffs. USB-C board uses 2 more |
-| ~46 | M3 SHCS, 8–25 mm (lengths noted below) | all joints (v2 adds 6 × M3×12 for the hood skin) |
+| 44 | M3 SHCS 6–25 mm + 3 × M3×10 countersunk (lengths noted below, matched to the 6 mm insert holes) | all joints (v2 adds 6 × M3×12 for the hood skin) |
 | 1 | 12 mm momentary push button + 5 mm LED | feed button + status LED in the plinth rear wall (v2 holes) |
 | 1 | M5 × 20 screw + nyloc + 2 washers | left lid pivot |
 | 1 | 3 × 10 mm steel dowel | lid / coupler centring |
@@ -99,10 +99,10 @@ Food-contact parts are the hopper, housing, rotor, chute and wiper. Use a food-s
 ## Assembly order
 1. Press in all heat-set inserts.
 2. **Bases:** join base_front and base_rear at the 45° scarf with 3 × M3×16 from below. Fill the ballast channels and tape them closed. Stick on the feet.
-3. **Electronics:** mount the ESP32 and USB-C board in the rear bay, then fit the cover (4 × M3×8). Mount the RFID reader in its front pocket, then the cover (2 × M3×8).
-4. **Metering:** put the rotor in housing_right, fit housing_left, and fasten 4 × M3×25 through from the left. Push the flag_axle through the left wall into the rotor D-socket. Fit the hall_bracket (2 × M3×10). Drop the TPU flap into its slot. Bolt the stepper to the right face (2 × M3×8).
-5. **Tower:** bolt the housing under the deck (4 × M3×10 from above), then fasten the tower to base_rear (4 × M3×12 from inside the bay).
-6. **Hood:** wind the coil in the coil_frame groove, press on the coil_cover, and bolt the frame to the hood_shell ledges (4 × M3×12). Put the bowl in its recess. Fit the lid (M5 pivot on the left). Seat the coupler with its magnets attracting the lid hub. Fit hood_side_right (6 × M3×12) and the servo. Screw the hood tabs to the base (4 × M3×10).
+3. **Electronics:** mount the ESP32 and USB-C board in the rear bay, then fit the cover (4 × M3×8). Mount the RFID reader in its front pocket, then the cover (2 × M3×6).
+4. **Metering:** put the rotor in housing_right, fit housing_left, and fasten 4 × M3×25 through from the left. Push the flag_axle through the left wall into the rotor D-socket. Fit the hall_bracket (2 × M3×8). Drop the TPU flap into its slot. Bolt the stepper to the right face (2 × M3×6).
+5. **Tower:** bolt the housing under the deck (4 × M3×6 from above), then fasten the tower to base_rear (4 × M3×8 from inside the bay).
+6. **Hood:** wind the coil in the coil_frame groove, press on the coil_cover, and bolt the frame to the hood_shell ledges (4 × M3×12). Put the bowl in its recess. Fit the lid right plate to the lid (3 × M3×10 countersunk, flush), then the lid (M5 pivot on the left). Seat the coupler with its magnets attracting the lid hub. Fit hood_side_right (6 × M3×8) and the servo. Screw the hood tabs to the base (4 × M3×8; short arm of an L-key for the two front tabs).
 7. **Chute:** slide the chute down through the hood's rear opening until it rests under the housing outlet.
 8. **Skins (v2):** glue the two hood_skin halves along the centre seam (CA or 2-part epoxy), lower the skin over the hood, and fasten it with 6 × M3×12 from below into its tab inserts. Drop column_lower over the tower into the plinth groove (no screws). Set the hopper on the deck, slide column_upper down over it until its lip sits in column_lower, then fit the cap.
 9. **Cleaning access:** cap → column_upper → hopper → column_lower all lift off without tools, which exposes the chute through the tower front, as in v1.
@@ -116,7 +116,7 @@ Food-contact parts are the hopper, housing, rotor, chute and wiper. Use a food-s
 | Lid sweep (9 positions, closed → open) vs every part | **0** |
 | Rotor sweep (7 positions over 60°) vs housing, tower, hopper | **0** |
 | Rotor vs TPU wiper | 6–9 mm³ engagement at 10–20° (intended wipe, 0.8 mm) |
-| Bed fit (220 × 220 × 250) | All parts fit |
+| Bed fit (220 × 220 × 250) | All parts fit singly (base front 218 × 219); plates need 256 × 256 |
 | Overhangs > 45° | ≈0 on every part. Horizontal holes are teardrops. column_upper reports 33 mm², which is the rounded top of the 22 mm level slot in a 2.4 mm wall |
 | Bridges | All ≤ 12.5 mm real span (feet pockets, 8 mm cable channels, Ø6.5 counterbores). The script reports 16.6 mm on base_front, but that is an L-shaped 8 mm channel junction measured as one region. On the hopper it reports 34 mm, which is a 1.9 mm² meshing sliver, not a real bridge. v2: base_rear reports 120 mm, which is the 2.9 mm-wide column groove on its bed face (real span 2.9 mm). column_upper reports 155 mm over 11 mm², which is a loft sliver |
 

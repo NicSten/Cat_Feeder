@@ -45,7 +45,7 @@
   ]
  },
  "06_hood_side_right": {
-  "solid_cm3": 80.6,
+  "solid_cm3": 80.4,
   "grams": 102,
   "bbox_print_mm": [
    136.0,
@@ -81,7 +81,7 @@
   ]
  },
  "10_lid_side_right": {
-  "solid_cm3": 11.2,
+  "solid_cm3": 11.1,
   "grams": 14,
   "bbox_print_mm": [
    90.8,

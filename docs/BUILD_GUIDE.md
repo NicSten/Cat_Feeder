@@ -21,7 +21,7 @@ This is the one guide to follow from an empty desk to a feeder your cat eats fro
 
 ## Stage 0: Tools and workspace
 
-- 3D printer with at least a 220 × 220 × 250 mm build volume, a hardened or stainless nozzle for food-safe PETG, and TPU capability (only for one 1 g part).
+- 3D printer with at least a 250 × 250 × 250 mm build volume (the base front is 218 × 219 mm, which technically fits 220 × 220 but leaves no room for a skirt; the ready-made plates assume 256 × 256), a hardened or stainless nozzle for food-safe PETG, and TPU capability (only for one 1 g part).
 - Soldering iron, plus a heat-set insert tip (M3 and M2) or a spare conical tip.
 - Multimeter. A bench power supply with current limit (5.0 V, up to 2.5 A) is strongly recommended for bring-up.
 - Hex keys 2.5 mm (M3) and 1.5 mm (M2), an 8 mm spanner for the M5 nyloc, flush cutters, wire strippers, crimper if you use Dupont or JST-XH.
@@ -40,7 +40,9 @@ Make these three checks **before** you order, because they change what you buy o
 
 Then order everything in [`BOM.md`](BOM.md). The [Cutting the cost](BOM.md#cutting-the-cost) table lists safe substitutions from a parts bin. Long-lead items from AliExpress are the FDX-B reader, the M3 heat-set inserts and the 6 × 3 mm magnets, so order those first.
 
-**Filament** (four spools, matching the [print plates](../mechanical/plates/PLATES.md#filament-per-spool)): 2 kg charcoal PETG (≈1.1 kg used), 2 kg oat matte PETG/ASA (≈1.75 kg used, so a third spool is cheap insurance against a failed print), 1 kg natural **food-safe** PETG (≈0.6 kg used), and a TPU 95A sample.
+**Filament** (four materials, matching the [print plates](../mechanical/plates/PLATES.md#filament-per-spool)): 2 kg charcoal PETG (≈1.5 kg used, including the hidden tower), 2 kg oat matte PETG/ASA (≈1.35 kg used), 1 kg natural **food-safe** PETG (≈0.6 kg used), and a TPU 95A sample. Each spool keeps ≥ 0.4 kg spare for a failed print.
+
+**Screws:** besides the M3 socket-head assortment (it must include **6 mm and 8 mm**, the lengths used most), buy 3 × **M3×10 countersunk** (flat head) screws for the lid plate and 4 × M3×12 nylon screws. Screw lengths are matched to the 6 mm deep insert holes; a longer screw bottoms out before it clamps.
 
 ---
 
@@ -58,13 +60,14 @@ Then order everything in [`BOM.md`](BOM.md). The [Cutting the cost](BOM.md#cutti
    | Spool | Plates |
    | --- | --- |
    | Natural **food-safe** PETG | P08 hopper + chute, P09 metering parts (housings, rotor + spare, coupler, flag axle, hall bracket, base cover) |
-   | Charcoal PETG | P01 base front, P02 base rear + RFID cover, P03 coil frame + cover, P04 cap |
-   | Oat matte PETG or ASA | P05 hood shell + lid, P06 hood and lid right plates, P07 tower, P10/P11 hood skins, P12/P13 column |
+   | Charcoal PETG | P01 base front, P02 base rear + RFID cover, P03 coil frame + cover, P04 cap, P07 tower (hidden) |
+   | Oat matte PETG or ASA | P05 hood shell + lid, P06 hood and lid right plates, P10/P11 hood skins, P12/P13 column |
    | TPU 95A | P14 wiper flap + spare |
 
 3. **Slicer settings.** Supports **OFF** for every part. Use the per-part layer height, walls and infill from the [print settings table](../mechanical/README.md#print-settings-all-parts-supports-off). Plates that mix layer heights (P02, P08, P09) list a height per part: set them as per-object settings in the slicer.
 4. **Print order.** Start with P08, P09 and P07 (food path, metering parts and tower): you need them first for the metering test in Stage 6. Print the skins last; they are cosmetic.
-5. **After printing:** remove brims, clean every hole with a drill bit by hand, and test-fit the rotor in the housing halves (it should spin freely with a little play). Keep food-contact parts clean and do not use release agents on them.
+5. **Brims:** add a 5–8 mm brim to the hopper (P08) and the lower column (P12); both stand tall on a thin rim.
+6. **After printing:** remove brims, clean every hole with a drill bit by hand, and test-fit the rotor in the housing halves (it should spin freely with a little play). Keep food-contact parts clean and do not use release agents on them.
 
 **Check:** 27 printed pieces (25 parts + spare rotor + spare wiper flap), nothing warped. Lay the base front and base rear together: the 45° scarf joint should close without a gap.
 
@@ -210,18 +213,18 @@ Unplug power before each step. Keep [CF-E-002](../electronics/drawings/CF-E-002_
 
 1. Put a **rotor (16)** into **housing right (15)**, close it with **housing left (14)**, and fasten with 4 × M3×25 from the left side.
 2. Push the **flag axle (17)** through the left wall into the rotor's D-socket.
-3. Fit the A3144 into the **hall bracket (21)**, flat face toward the flag, and screw the bracket to the left face (2 × M3×10). The sensor should sit about 2–3 mm from the magnet as it passes.
+3. Fit the A3144 into the **hall bracket (21)**, flat face toward the flag, and screw the bracket to the left face (2 × M3×8). The sensor should sit about 2–3 mm from the magnet as it passes.
 4. Drop the **TPU wiper (18)** into its slot at the inlet.
-5. Bolt the 28BYJ-48 to the right face (2 × M3×8). Its shaft engages the rotor.
+5. Bolt the 28BYJ-48 to the right face (2 × M3×6; longer screws push through the thin floor of the insert hole into the rotor bore). Its shaft engages the rotor.
 6. Fit the 30 cm motor extension lead.
 
 **Check:** turn the motor shaft by hand: the rotor turns, the wiper brushes the vanes lightly, nothing binds.
 
 ### 6.3 Tower
 
-1. Bolt the metering housing under the tower deck (4 × M3×10 from above).
+1. Bolt the metering housing under the tower deck (4 × M3×6 from above).
 2. Feed the stepper and hall cables (W1, W3) down through the Ø14 cable hole at the back of the tower **before** the tower goes on.
-3. Fasten the **tower (13)** to base rear with 4 × M3×12 from inside the bay.
+3. Fasten the **tower (13)** to base rear with 4 × M3×8 from inside the bay.
 4. Connect the motor and hall to the electronics. Run `home` and `feed 1` once with the cover off to confirm.
 
 ### 6.4 Hood, antenna, lid and servo
@@ -229,12 +232,12 @@ Unplug power before each step. Keep [CF-E-002](../electronics/drawings/CF-E-002_
 1. **Antenna:** for the first build, keep the stock reader coil and tape it inside the coil frame groove. Winding a custom loop is optional (see Stage 7). Bring the coil leads through the Ø5 hole to the reader pocket.
 2. Press the **coil cover (08)** onto the **coil frame (07)**, then fix the frame to the hood shell ledges with **4 × M3×12 nylon screws** (metal screws here cut RFID range).
 3. Put the stainless bowl in its recess in the base.
-4. Fit the **lid shell (09)** with its **lid right plate (10)** (3 × M3×10). Mount the lid's left side on the hood with the M5×20 pivot, washers and nyloc: snug, but the lid must still swing freely.
+4. Fit the **lid shell (09)** with its **lid right plate (10)** (3 × M3×10 **countersunk**: the plate runs 1 mm from the hood wall, so the heads must sit flush). Mount the lid's left side on the hood with the M5×20 pivot, washers and nyloc: snug, but the lid must still swing freely.
 5. Seat the **servo coupler (11)** on the lid hub so its magnets grab the lid plate magnets and the dowel centres it.
-6. Fit the **hood right wall (06)** with 6 × M3×12.
+6. Fit the **hood right wall (06)** with 6 × M3×8.
 7. **Servo:** trim a single-arm horn to 11 mm. Run `servo 20` (open), then push the horn into the coupler with the lid fully open. Screw the servo to the right wall with its 2 self-tapping screws. Drop its lead through the Ø8 hole into the base channel.
 8. Glue the 2 WS2812B pixels behind the light-bar slot with a diffuser strip in front (opal acrylic or natural PETG, ~64 × 8 × 2 mm). Run the light-bar cable (W8) with the servo cable.
-9. Screw the hood tabs to the base (4 × M3×10).
+9. Screw the hood tabs to the base (4 × M3×8). The two front tabs sit under the coil-frame ledge with about 20 mm of headroom: turn them with the short arm of a 2.5 mm L-key.
 10. Stick the TPU bumper strip on the lid's leading edge (recommended against pinching).
 
 **Check:** `lid close`, `lid open`, `lid auto`. The lid closes slowly, seals the bowl, and you can push it open by hand against the magnets without forcing the servo.
@@ -242,7 +245,7 @@ Unplug power before each step. Keep [CF-E-002](../electronics/drawings/CF-E-002_
 ### 6.5 Chute and close up
 
 1. Slide the **chute (12)** down through the hood's rear opening until it rests under the housing outlet.
-2. Tape the underside cable channel closed. Fit the RFID cover (2 × M3×8).
+2. Tape the underside cable channel closed. Fit the RFID cover (2 × M3×6).
 3. Check no wire touches the rotor, the flag or the lid sweep. Then fit the bay cover (4 × M3×8).
 
 ### 6.6 Skins (v2 exterior)
